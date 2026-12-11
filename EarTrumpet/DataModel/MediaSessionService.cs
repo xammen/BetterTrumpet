@@ -124,6 +124,7 @@ namespace EarTrumpet.DataModel
             _trackChangeDebounce.Tick += (_, __) =>
             {
                 _trackChangeDebounce.Stop();
+                Trace.WriteLine("MediaSessionService: Track changed");
                 InvalidateThumbnailCache();
                 MediaTrackChanged?.Invoke();
             };
@@ -376,7 +377,6 @@ namespace EarTrumpet.DataModel
         {
             if (!IsPinned(sender)) return;
 
-            Trace.WriteLine("MediaSessionService: Media properties changed (track change)");
             _dispatcher.BeginInvoke(new Action(() =>
             {
                 // Restart: one notification per burst, once the provider settled.

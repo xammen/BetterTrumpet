@@ -12,6 +12,9 @@ namespace EarTrumpet.UI.Themes
 {
     class BrushValueParser
     {
+        // Every themed element retries the same missing color; say so once.
+        private static readonly HashSet<string> s_tracedFailures = new HashSet<string>();
+
         public static SolidColorBrush Parse(DependencyObject element, string value)
         {
             try
@@ -153,7 +156,10 @@ namespace EarTrumpet.UI.Themes
                         // We don't expect to be here but are seeing on some machines that the template loading fails here.
                         // But it will succeed when the element Loaded is called.
                         ret = Colors.HotPink;
-                        Trace.WriteLine($"## BrushValueParser Parse FAILED ## '{value}' {element}");
+                        if (s_tracedFailures.Add(value))
+                        {
+                            Trace.WriteLine($"## BrushValueParser Parse FAILED ## '{value}' {element}");
+                        }
                     }
                 }
                 else

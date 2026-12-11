@@ -9,6 +9,7 @@ namespace EarTrumpet.Diagnosis
     /// Structured file-based trace listener with log rotation.
     /// Writes logs to disk for post-crash diagnosis.
     /// Rotation: max 5 files of 5MB each (25MB total cap).
+    /// Meant to be shared: user folder names are masked and repeated lines are counted, not repeated.
     /// 
     /// Log format:
     /// [2026-03-16 14:23:45.123] [INFO ] [UI] Starting BetterTrumpet v3.0.0
@@ -26,6 +27,8 @@ namespace EarTrumpet.Diagnosis
         private StreamWriter _writer;
         private string _currentFilePath;
         private long _currentFileSize;
+        private string _lastMessage;
+        private int _repeatCount;
 
         public FileTraceListener(string logDirectory, string baseFileName = "bettertrumpet")
         {
@@ -52,8 +55,41 @@ namespace EarTrumpet.Diagnosis
 
         public override void WriteLine(string message)
         {
-            if (_writer == null) return;
+            lock (_lock)
+            {
+                if (_writer == null) return;
 
+                try
+                {
+                    if (message == _lastMessage)
+                    {
+                        _repeatCount++;
+                        return;
+                    }
+
+                    WriteRepeatCount();
+                    _lastMessage = message;
+                    WriteEntry(PathSanitizer.ContainsUserPath(message) ? PathSanitizer.Sanitize(message) : message);
+                }
+                catch
+                {
+                    // Logging should never crash the app
+                }
+            }
+        }
+
+        private void WriteRepeatCount()
+        {
+            if (_repeatCount > 0)
+            {
+                var count = _repeatCount;
+                _repeatCount = 0;
+                WriteEntry($"(previous line repeated {count} more times)");
+            }
+        }
+
+        private void WriteEntry(string message)
+        {
             var threadId = Thread.CurrentThread.ManagedThreadId;
             var threadLabel = threadId == 1 ? "UI" : threadId.ToString().PadLeft(2, '0');
 
@@ -62,23 +98,13 @@ namespace EarTrumpet.Diagnosis
 
             var formatted = $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss.fff}] [{level}] [{threadLabel}] {message}";
 
-            lock (_lock)
-            {
-                try
-                {
-                    _writer.WriteLine(formatted);
-                    _writer.Flush();
-                    _currentFileSize += formatted.Length + Environment.NewLine.Length;
+            _writer.WriteLine(formatted);
+            _writer.Flush();
+            _currentFileSize += formatted.Length + Environment.NewLine.Length;
 
-                    if (_currentFileSize >= MaxFileSizeBytes)
-                    {
-                        RotateLogFile();
-                    }
-                }
-                catch
-                {
-                    // Logging should never crash the app
-                }
+            if (_currentFileSize >= MaxFileSizeBytes)
+            {
+                RotateLogFile();
             }
         }
 
@@ -98,6 +124,7 @@ namespace EarTrumpet.Diagnosis
             {
                 try
                 {
+                    if (_writer != null) WriteRepeatCount();
                     _writer?.Flush();
                 }
                 catch
@@ -163,6 +190,7 @@ namespace EarTrumpet.Diagnosis
             {
                 lock (_lock)
                 {
+                    if (_writer != null) WriteRepeatCount();
                     _writer?.Flush();
                     _writer?.Close();
                     _writer?.Dispose();

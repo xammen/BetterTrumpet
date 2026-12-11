@@ -467,7 +467,7 @@ namespace EarTrumpet.DataModel.WindowsAudio.Internal
 
         void IAudioSessionEvents.OnStateChanged(AudioSessionState NewState)
         {
-            Trace.WriteLine($"AudioDeviceSession OnStateChanged {NewState} {ExeName} {Id}");
+            Trace.WriteLine($"AudioDeviceSession OnStateChanged {NewState} {ExeName} pid={ProcessId}");
 
             _state = NewState;
 

@@ -7,6 +7,10 @@ namespace EarTrumpet.Diagnosis
 {
     internal static class PathSanitizer
     {
+        /// <summary>Cheap test for whether <see cref="Sanitize"/> could change anything.</summary>
+        public static bool ContainsUserPath(string text) =>
+            text != null && text.IndexOf(@"\Users\", StringComparison.OrdinalIgnoreCase) >= 0;
+
         public static string Sanitize(string text)
         {
             if (string.IsNullOrEmpty(text))
@@ -21,9 +25,18 @@ namespace EarTrumpet.Diagnosis
             text = ReplacePath(text, Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "%APPDATA%");
             text = ReplacePath(text, Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "%USERPROFILE%");
 
+            // Windows audio session ids spell the path as \Device\HarddiskVolume3\Users\name\...,
+            // which none of the folders above match. Replace the exact folder name first: it can
+            // contain spaces, where the pattern below stops.
+            var profile = Path.GetFileName(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile));
+            if (!string.IsNullOrEmpty(profile))
+            {
+                text = ReplaceIgnoreCase(text, $@"\Users\{profile}\", @"\Users\%USERNAME%\");
+            }
+
             return Regex.Replace(
                 text,
-                @"([A-Za-z]:\\Users\\)([^\\\/\s""']+)",
+                @"(\\Users\\)([^\\\/\s""']+)",
                 "$1%USERNAME%",
                 RegexOptions.IgnoreCase);
         }

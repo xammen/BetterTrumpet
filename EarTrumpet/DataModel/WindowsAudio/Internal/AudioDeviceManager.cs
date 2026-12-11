@@ -50,6 +50,7 @@ namespace EarTrumpet.DataModel.WindowsAudio.Internal
         private IMMDeviceEnumerator _enumerator;
         private IAudioDevice _default;
         private bool _isLoaded;
+        private string _lastTracedRoles;
         private readonly Dispatcher _dispatcher;
         private readonly AudioDeviceKind _kind;
         private readonly AudioPolicyConfig _policyConfigService;
@@ -128,7 +129,13 @@ namespace EarTrumpet.DataModel.WindowsAudio.Internal
             var consoleId = GetDefaultDeviceId(ERole.eConsole);
             var multimediaId = GetDefaultDeviceId(ERole.eMultimedia);
             TryFind(consoleId ?? multimediaId, out _default);
-            TraceLine($"QueryDefaultDevice roles console={consoleId} multimedia={multimediaId} communications={GetDefaultDeviceId(ERole.eCommunications)} resolved={_default?.Id ?? "(not added yet)"}");
+            var roles = $"QueryDefaultDevice roles console={consoleId} multimedia={multimediaId} communications={GetDefaultDeviceId(ERole.eCommunications)} resolved={_default?.Id ?? "(not added yet)"}";
+            if (roles != _lastTracedRoles)
+            {
+                // Windows announces each role separately, so most queries find nothing new.
+                _lastTracedRoles = roles;
+                TraceLine(roles);
+            }
 
             // Compare instances: a device removed and re-added keeps its id but is a new object.
             if (!ReferenceEquals(previous, _default))
@@ -305,11 +312,11 @@ namespace EarTrumpet.DataModel.WindowsAudio.Internal
 
         void IMMNotificationClient.OnPropertyValueChanged(string pwstrDeviceId, PROPERTYKEY key)
         {
-            TraceLine($"OnPropertyValueChanged {pwstrDeviceId} {key.fmtid},{key.pid}");
             if (TryFind(pwstrDeviceId, out IAudioDevice dev))
             {
                 if (PropertyKeys.PKEY_AudioEndPoint_Interface.Equals(key))
                 {
+                    TraceLine($"OnPropertyValueChanged {pwstrDeviceId} {key.fmtid},{key.pid}");
                     // We're racing with the system, the device may not be resolvable anymore.
                     try
                     {
