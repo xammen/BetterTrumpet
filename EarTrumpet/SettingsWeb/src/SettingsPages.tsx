@@ -17,6 +17,7 @@ import {
   FolderIcon,
   FolderPlusIcon,
   GithubIcon,
+  GlobeIcon,
   InfoIcon,
   KeyboardIcon,
   ListChecksIcon,
@@ -346,12 +347,15 @@ function HotkeyControl({ payload, id, value, capture }: { payload: SettingsPaylo
 
 // ── Pages ─────────────────────────────────────────────────────────────────────
 
-function GeneralPage({ payload, styles, action }: PageProps) {
+function GeneralPage({ payload, styles, setSetting, action }: PageProps) {
   const reduce = useReducedMotion();
   const hiddenApps = payload.collections.hiddenApps;
   const hiddenDevices = payload.collections.hiddenDevices;
+  // Option 0 follows Windows; the others are the shipped languages, in host order.
+  const languages = [{ code: "", name: t(payload, "languageSystem", "Same as Windows") }, ...payload.collections.languages];
   return <>
     <Section icon={<MonitorIcon size={18} />} title={t(payload, "startupTitle", "Startup")} anchor="startup" styles={styles}><ToggleRow payload={payload} styles={styles} settingKey="runAtStartup" label={t(payload, "runAtStartup", "Run at Windows startup")} /></Section>
+    <Section icon={<GlobeIcon size={18} />} title={t(payload, "languageTitle", "Language")} anchor="language" styles={styles}><SelectRow styles={styles} label={t(payload, "languageTitle", "Language")} description={t(payload, "languageDescription", "Takes effect the next time BetterTrumpet starts.")} value={Math.max(0, languages.findIndex(language => language.code === payload.values.uiLanguage))} options={languages.map((language, value) => ({ value, label: language.name }))} onChange={value => setSetting("uiLanguage", languages[value].code)} /></Section>
     <Section icon={<SettingsIcon size={18} />} title={t(payload, "trayTitle", "Notification icon")} description={t(payload, "trayDescription", "Tray icon appearance and behavior")} anchor="tray" styles={styles}><ToggleRow payload={payload} styles={styles} settingKey="useLegacyIcon" label={t(payload, "useLegacyIcon", "Use original icon")} /><ToggleRow payload={payload} styles={styles} settingKey="trayIconShowsDeviceType" label={t(payload, "trayDeviceType", "Show the output device type")} description={payload.values.useLegacyIcon ? t(payload, "requiresModernIcon", "Turn off the original icon to show the device type.") : t(payload, "trayDeviceTypeDescription", "Headphones or monitor icon based on the default output.")} disabled={Boolean(payload.values.useLegacyIcon)} /><ToggleRow payload={payload} styles={styles} settingKey="showAppTooltips" label={t(payload, "showAppTooltips", "Show icon tooltips")} description={t(payload, "showAppTooltipsDescription", "Show details while hovering app icons.")} /></Section>
     <Section icon={<MinusIcon size={18} />} anchor="hiddenApps" title={t(payload, "hiddenApps", "Hidden apps")} description={t(payload, "hiddenAppsDescription", "Restore apps hidden from the mixer.")} styles={styles}>
       <div className={styles.list}>

@@ -141,8 +141,7 @@ namespace EarTrumpet.UI.Views
             _surface.SetAxis(taskbar.Location);
             PositionWindowRelativeToTaskbar(taskbar);
 
-            // Focus the first device if available.
-            DevicesList.FindVisualChild<DeviceView>()?.FocusAndRemoveFocusVisual();
+            FocusDefaultDevice();
 
             if (!Themes.Manager.Current.AnimationsEnabled)
             {
@@ -166,6 +165,27 @@ namespace EarTrumpet.UI.Views
             BeginContentEntrance(transition);
             PresentWindow(belowTaskbar: travel > 0 && IsTaskbarOnFlyoutScreen(taskbar));
             _surface.AnimateTo(0, FlyoutMotion.OpenSurfaceMs, FlyoutMotion.Decelerate, null);
+        }
+
+        /// <summary>
+        /// Focuses the default device and scrolls it into view with as many of its apps as fit.
+        /// The expanded list puts it last, so with many devices it used to open below the fold (#79).
+        /// </summary>
+        private void FocusDefaultDevice()
+        {
+            var index = (_viewModel as FlyoutViewModel)?.DefaultDeviceIndex ?? -1;
+            var container = index < 0 ? null : DevicesList.ItemContainerGenerator.ContainerFromIndex(index) as FrameworkElement;
+            var device = container?.FindVisualChild<DeviceView>() ?? DevicesList.FindVisualChild<DeviceView>();
+            device?.FocusAndRemoveFocusVisual();
+
+            if (container != null)
+            {
+                // The window just took its size; the scroll range follows on layout.
+                UpdateLayout();
+                var top = container.TranslatePoint(new Point(), ContentGrid).Y;
+                var bottom = top + container.ActualHeight;
+                BaseVisual.ScrollToVerticalOffset(Math.Min(top, Math.Max(0, bottom - BaseVisual.ViewportHeight)));
+            }
         }
 
         /// <summary>

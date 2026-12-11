@@ -2,6 +2,7 @@ export type SettingValue = boolean | number | string;
 
 export type SettingKey =
   | "runAtStartup"
+  | "uiLanguage"
   | "useLegacyIcon"
   | "trayIconShowsDeviceType"
   | "showAppTooltips"
@@ -171,7 +172,13 @@ export interface ThemePreset {
   isCustom: boolean;
 }
 
+export interface LanguageOption {
+  code: string;
+  name: string;
+}
+
 export interface SettingsCollections {
+  languages: LanguageOption[];
   hiddenApps: HiddenApp[];
   hiddenDevices: HiddenDevice[];
   hotkeys: HotkeySetting[];

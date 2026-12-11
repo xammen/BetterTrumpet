@@ -453,6 +453,9 @@ private readonly Action _returnFocusToTray;
             }
         }
 
+        /// <summary>Position of the default device in <see cref="Devices"/>, or -1.</summary>
+        public int DefaultDeviceIndex => Devices.IndexOf(_mainViewModel.Default);
+
         public void ChangeState(FlyoutViewState state)
         {
             Trace.WriteLine($"FlyoutViewModel ChangeState {state}");

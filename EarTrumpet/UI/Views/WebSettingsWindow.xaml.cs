@@ -394,6 +394,15 @@ namespace EarTrumpet.UI.Views
                 case "useVolumeTickSound":
                     App.Settings.UseVolumeTickSound = valueElement.GetBoolean();
                     break;
+                case "uiLanguage":
+                    {
+                        var code = valueElement.GetString();
+                        if (UiLanguage.IsSupported(code))
+                        {
+                            App.Settings.UiLanguage = code;
+                        }
+                    }
+                    break;
                 case "tickSoundIndex":
                     {
                         var kind = valueElement.GetInt32();
@@ -745,6 +754,8 @@ namespace EarTrumpet.UI.Views
                     ["essentials"] = R("WebSettingsCategoryEssentials"), ["audio"] = R("WebSettingsCategoryAudio"),
                     ["experience"] = R("WebSettingsCategoryExperience"), ["application"] = R("AppCategoryTitle"),
                     ["startupTitle"] = R("SettingsStartup"), ["startupDescription"] = R("SettingsStartupDesc"),
+                    ["languageTitle"] = R("WebSettingsLanguage"), ["languageDescription"] = R("WebSettingsLanguageDesc"),
+                    ["languageSystem"] = R("WebSettingsLanguageSystem"),
                     ["runAtStartup"] = R("SettingsRunAtStartup"), ["trayTitle"] = R("SettingsTrayIcon"),
                     ["trayDescription"] = R("SettingsTrayIconDesc"), ["useLegacyIcon"] = R("SettingsUseLegacyEarTrumpetIcon"),
                     ["trayDeviceType"] = R("SettingsTrayIconDeviceType"), ["trayDeviceTypeDescription"] = R("SettingsTrayIconDeviceTypeDesc"),
@@ -881,6 +892,7 @@ namespace EarTrumpet.UI.Views
                 values = new
                 {
                     runAtStartup = App.Settings.RunAtStartup,
+                    uiLanguage = App.Settings.UiLanguage,
                     useLegacyIcon = App.Settings.UseLegacyIcon,
                     trayIconShowsDeviceType = App.Settings.TrayIconShowsDeviceType,
                     showAppTooltips = App.Settings.ShowAppTooltips,
@@ -925,6 +937,7 @@ namespace EarTrumpet.UI.Views
                 },
                 collections = new
                 {
+                    languages = UiLanguage.All.Select(language => new { code = language.Key, name = language.Value }),
                     hiddenApps = legacy?.HiddenApps.Select(item => new { item.DeviceId, item.AppId, item.ExeName, item.DisplayName, item.DeviceName }).Cast<object>() ?? Enumerable.Empty<object>(),
                     hiddenDevices = App.Settings.GetHiddenDevices().Select(item => new { item.DeviceId, item.DisplayName }),
                     hotkeys = BuildHotkeys(),

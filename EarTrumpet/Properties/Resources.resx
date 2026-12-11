@@ -2454,4 +2454,13 @@ Details: {0}</value>
   <data name="SettingsTickSoundSharp" xml:space="preserve">
     <value>Sharp</value>
   </data>
+  <data name="WebSettingsLanguage" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="WebSettingsLanguageDesc" xml:space="preserve">
+    <value>Takes effect the next time BetterTrumpet starts.</value>
+  </data>
+  <data name="WebSettingsLanguageSystem" xml:space="preserve">
+    <value>Same as Windows</value>
+  </data>
 </root>

@@ -36,6 +36,7 @@ namespace EarTrumpet.DataModel
                 ["ShowAppTooltips"] = settings.ShowAppTooltips,
                 ["IsTelemetryEnabled"] = settings.IsTelemetryEnabled,
                 ["RunAtStartup"] = settings.RunAtStartup,
+                ["UiLanguage"] = settings.UiLanguage,
 
                 // Audio
                 ["UseLogarithmicVolume"] = settings.UseLogarithmicVolume,
@@ -226,6 +227,7 @@ namespace EarTrumpet.DataModel
             TrySet(data, "UseLogarithmicVolume", (bool v) => settings.UseLogarithmicVolume = v);
             TrySet(data, "UseSmoothVolumeAnimation", (bool v) => settings.UseSmoothVolumeAnimation = v);
             TrySet(data, "UseVolumeTickSound", (bool v) => settings.UseVolumeTickSound = v);
+            TrySet(data, "UiLanguage", (string v) => { if (UiLanguage.IsSupported(v)) settings.UiLanguage = v; });
             TrySet(data, "TickSound", (int v) => { if (Enum.IsDefined(typeof(TickSoundKind), v)) settings.TickSound = (TickSoundKind)v; });
             TrySet(data, "MonkeyTickSoundUnlocked", (bool v) => settings.MonkeyTickSoundUnlocked = v);
             TrySet(data, "UseMonkeyTickSound", (bool v) => settings.UseMonkeyTickSound = v);

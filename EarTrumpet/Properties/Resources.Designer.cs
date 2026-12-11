@@ -507,6 +507,24 @@ namespace EarTrumpet.Properties {
             }
         }
 
+        public static string WebSettingsLanguage {
+            get {
+                return ResourceManager.GetString("WebSettingsLanguage", resourceCulture);
+            }
+        }
+
+        public static string WebSettingsLanguageDesc {
+            get {
+                return ResourceManager.GetString("WebSettingsLanguageDesc", resourceCulture);
+            }
+        }
+
+        public static string WebSettingsLanguageSystem {
+            get {
+                return ResourceManager.GetString("WebSettingsLanguageSystem", resourceCulture);
+            }
+        }
+
         public static string MediaPopupNoMedia {
             get {
                 return ResourceManager.GetString("MediaPopupNoMedia", resourceCulture);

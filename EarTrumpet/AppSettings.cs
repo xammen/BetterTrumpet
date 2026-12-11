@@ -1450,6 +1450,13 @@ namespace EarTrumpet
             set => _settings.Set("VolumeAnimationSpeed", value);
         }
 
+        /// <summary>Culture name of the interface language; empty follows Windows. Read at startup.</summary>
+        public string UiLanguage
+        {
+            get => _settings.Get("UiLanguage", string.Empty);
+            set => _settings.Set("UiLanguage", value ?? string.Empty);
+        }
+
         // Enable/disable volume tick sound effect
         public bool UseVolumeTickSound
         {

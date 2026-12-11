@@ -242,6 +242,7 @@ namespace EarTrumpet
 
             Settings = new AppSettings();
             _errorReporter = new ErrorReporter(Settings);
+            UiLanguage.Apply(Settings.UiLanguage);
             CrashHandler.Initialize();
 
             if (SingleInstanceAppMutex.TakeExclusivity())
