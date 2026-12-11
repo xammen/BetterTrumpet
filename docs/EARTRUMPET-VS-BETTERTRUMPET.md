@@ -295,10 +295,7 @@ Il n'existe pas dans le dépôt de benchmark reproductible démontrant que Bette
 
 ### BetterTrumpet
 
-- remplacement de Bugsnag par Sentry ;
-- Sentry activé uniquement après consentement utilisateur ;
-- `SendDefaultPii=false` ;
-- réinitialisation immédiate de Sentry lorsque le consentement change ;
+- suppression de Bugsnag : aucun rapport de crash n'est envoyé, tout reste dans les logs et bundles locaux ;
 - gestion globale des exceptions UI, AppDomain et tâches en arrière-plan ;
 - isolation des erreurs d'une fonction non critique pour éviter qu'elle fasse tomber toute l'application ;
 - logs structurés sur disque avec rotation ;
@@ -374,7 +371,7 @@ Une installation EarTrumpet via le Microsoft Store bénéficie du modèle de sig
 | Architecture publique | x86 | x86 |
 | Runtime distribué | Framework système/package | Self-contained en `Release|x86` |
 | Sérialisation applicative | Newtonsoft.Json | Newtonsoft.Json, avec davantage de schémas JSON |
-| Crash reporting | Bugsnag | Sentry 4.12.1 avec opt-in |
+| Crash reporting | Bugsnag | Aucun envoi, logs et bundles locaux |
 | GIF WPF | XamlAnimatedGif | XamlAnimatedGif |
 | Versioning | GitVersionTask ancien format | GitVersion.MsBuild 5.12.0 |
 | IPC CLI | Aucun serveur CLI comparable | Named pipe JSON UTF-8 |

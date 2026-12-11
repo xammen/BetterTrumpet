@@ -6,7 +6,7 @@
 
 ```powershell
 # Vérifier que TelemetryService.cs existe
-Test-Path "EarTrumpet\Services\TelemetryService.cs"  # → True
+Test-Path "EarTrumpet\DataModel\TelemetryService.cs"  # → True
 
 # Vérifier version assemblée
 & '.\Build\Debug\BetterTrumpet.exe' --version

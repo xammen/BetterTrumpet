@@ -116,7 +116,7 @@ database_id = "..." # Voir wrangler.toml
 
 ### Service TelemetryService.cs
 
-**Localisation :** `EarTrumpet/Services/TelemetryService.cs`
+**Localisation :** `EarTrumpet/DataModel/TelemetryService.cs`
 
 **Fonctionnalités :**
 - ✅ Respect opt-out (`IsTelemetryEnabled` setting)
@@ -149,7 +149,7 @@ _ = telemetry.SendStartupPingAsync(); // Fire-and-forget
 
 **Clé :** `HKCU:\Software\EarTrumpet\IsTelemetryEnabled`  
 **Format :** XML serialized boolean (WPF standard)  
-**Défaut :** `true` (opt-out, pas opt-in)
+**Défaut :** selon la région Windows (désactivé dans l'UE et au Royaume-Uni), désactivé en mode portable. L'installeur demande à la première installation.
 
 ```xml
 <?xml version="1.0" encoding="utf-16"?><boolean>true</boolean>
@@ -157,9 +157,9 @@ _ = telemetry.SendStartupPingAsync(); // Fire-and-forget
 
 **ID anonyme :**
 ```
-Clé: HKCU:\Software\EarTrumpet\TelemetryAnonymousId
+Fichier: %APPDATA%\BetterTrumpet\telemetry_id.txt (portable : config\telemetry_id.txt)
 Format: GUID string (ex: "02cce056-1a2b-3c4d-5e6f-7890abcdef12")
-Persistance: Permanent jusqu'à réinstall ou clear registry
+Persistance: Permanent jusqu'à suppression du fichier
 ```
 
 ---
@@ -423,7 +423,7 @@ done
 - [x] UI Privacy page avec toggle
 - [x] Type `isTelemetryEnabled` dans `types.ts`
 - [x] Backend binding dans `WebSettingsWindow.xaml.cs`
-- [x] Setting registry `IsTelemetryEnabled` défaut `true`
+- [x] Setting registry `IsTelemetryEnabled`, défaut selon la région (désactivé en portable)
 - [x] Tests validation payloads
 - [x] Tests opt-out fonctionnel
 - [x] Tests rate limiting
@@ -477,7 +477,7 @@ wrangler d1 export bettertrumpet-telemetry --remote --output=backup-$(date +%Y%m
 
 - **Setup Cloudflare :** `bettertrumpet-site/CLOUDFLARE.md` (section Telemetry)
 - **Schema SQL :** `bettertrumpet-site/migrations/0001_telemetry.sql`
-- **Service C# :** `EarTrumpet/Services/TelemetryService.cs`
+- **Service C# :** `EarTrumpet/DataModel/TelemetryService.cs`
 - **UI Privacy :** `EarTrumpet/SettingsWeb/src/pages/Privacy.tsx`
 - **Types TS :** `EarTrumpet/SettingsWeb/src/types.ts`
 

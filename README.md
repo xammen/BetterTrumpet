@@ -155,10 +155,10 @@ The full reference lives in [docs/CLI.md](docs/CLI.md).
 
 ## Privacy
 
-- **Diagnostic data** (one switch, off by default in the EU, on elsewhere): an anonymous ping at startup and crash reports through Sentry. No personal data is attached and nothing is sold. Change it anytime in Settings → Privacy.
-- **Update checks** ask the GitHub API for the latest release. They're a separate switch.
-- **The "What's new" feed** (news and polls) can be turned off in Settings → Privacy. Votes are anonymous.
+- **Anonymous usage ping** (one switch): at each launch, a random install ID, the app version, the Windows version and the time go to bettertrumpet.com. The installer asks on a fresh install. It starts off in the EU and the UK, and in the portable zip. Change it anytime in Settings → Privacy & data.
+- **Update checks** ask the GitHub API for the latest release every 6 hours. They're a separate switch, also on the installer's Privacy page.
 - **Diagnostic exports** are zip files you create yourself and review before sharing. Nothing is uploaded automatically.
+- Nothing else is sent: no crash reports, no analytics SDK.
 
 Details in [PRIVACY.md](PRIVACY.md).
 
