@@ -1,0 +1,82 @@
+name: Build release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # GitVersion needs full history and tags
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        id: dotnet
+        with:
+          dotnet-version: 8.0.x
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Read version
+        id: version
+        run: |
+          $version = (Select-String -Path GitVersion.yml -Pattern '^next-version:\s*(\S+)').Matches[0].Groups[1].Value
+          $iss = (Select-String -Path installer.iss -Pattern '^AppVersion=(\S+)').Matches[0].Groups[1].Value
+          if ($iss -ne $version) { throw "installer.iss AppVersion $iss does not match GitVersion.yml next-version $version" }
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne "v$version") { throw "Tag $env:GITHUB_REF_NAME does not match version $version" }
+          "version=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Build
+        run: |
+          dotnet new globaljson --sdk-version ${{ steps.dotnet.outputs.dotnet-version }} --force
+          dotnet build EarTrumpet\EarTrumpet.csproj -c Release -r win-x86 --self-contained -p:Platform=x86 -p:OutputPath=..\Build\Release -v:minimal
+
+      - name: Check build output
+        run: |
+          $version = '${{ steps.version.outputs.version }}'
+          $exe = (Get-Item Build\Release\BetterTrumpet.exe).VersionInfo
+          if ($exe.FileVersion -ne $version) { throw "BetterTrumpet.exe FileVersion is $($exe.FileVersion), expected $version" }
+          foreach ($file in 'Build\Release\coreclr.dll', 'Build\Release\SettingsWeb\index.html') {
+            if (-not (Test-Path $file)) { throw "Missing $file" }
+          }
+
+      # Code signing of BetterTrumpet.exe and BetterTrumpet.dll goes here, before packaging.
+
+      - name: Package portable zip
+        run: powershell -ExecutionPolicy Bypass -File build-portable.ps1
+
+      - name: Build installer
+        run: |
+          choco install innosetup -y --no-progress
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" installer.iss
+          if ($LASTEXITCODE -ne 0) { throw "ISCC failed with exit code $LASTEXITCODE" }
+
+      # Code signing of the setup exe goes here, before checksums.
+
+      - name: Write checksums
+        run: |
+          $version = '${{ steps.version.outputs.version }}'
+          $files = "dist\BetterTrumpet-$version-setup.exe", "dist\BetterTrumpet-$version-portable.zip"
+          $lines = @("BetterTrumpet $version - SHA256", '')
+          foreach ($file in $files) {
+            $lines += '{0,-34}{1}' -f (Split-Path $file -Leaf), (Get-FileHash $file -Algorithm SHA256).Hash
+          }
+          $lines | Set-Content "release-checksums-$version.txt"
+          Get-Content "release-checksums-$version.txt"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: BetterTrumpet-${{ steps.version.outputs.version }}
+          if-no-files-found: error
+          path: |
+            dist/BetterTrumpet-${{ steps.version.outputs.version }}-setup.exe
+            dist/BetterTrumpet-${{ steps.version.outputs.version }}-portable.zip
+            release-checksums-${{ steps.version.outputs.version }}.txt
