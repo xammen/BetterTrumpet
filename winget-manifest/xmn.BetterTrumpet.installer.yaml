@@ -14,7 +14,7 @@ InstallModes:
 Installers:
   - Architecture: x86
     InstallerUrl: https://github.com/xammen/BetterTrumpet/releases/download/v3.5.3/BetterTrumpet-3.5.3-setup.exe
-    InstallerSha256: E1CC1C4F67AD2C26725115C3900FA0D5B10672C495D87F022BABFB7AF6686ADA
+    InstallerSha256: 4983EB5F6C80C61412479C80A038D36CBF09F4F52A48215FD01FB11895E95657
     InstallerSwitches:
       Silent: /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-
       SilentWithProgress: /SILENT /SUPPRESSMSGBOXES /NORESTART /SP-
