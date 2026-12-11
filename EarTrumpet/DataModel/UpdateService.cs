@@ -231,6 +231,10 @@ namespace EarTrumpet.DataModel
             startupTimer.Tick += (_, __) =>
             {
                 startupTimer.Stop();
+                if (!_started)
+                {
+                    return;
+                }
                 CheckForUpdateAsync();
                 // Don't start recurring timer if updates are disabled
                 if (Channel != UpdateChannel.None)
@@ -246,6 +250,22 @@ namespace EarTrumpet.DataModel
         public void Stop()
         {
             _timer.Stop();
+            _started = false;
+        }
+
+        /// <summary>
+        /// Starts or stops the automatic checks to match the current settings, without a restart.
+        /// </summary>
+        public void ApplyAutoCheck(bool autoCheck)
+        {
+            if (autoCheck && Channel != UpdateChannel.None)
+            {
+                Start();
+            }
+            else
+            {
+                Stop();
+            }
         }
 
         /// <summary>

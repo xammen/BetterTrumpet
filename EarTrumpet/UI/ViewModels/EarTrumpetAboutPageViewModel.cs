@@ -67,6 +67,7 @@ namespace EarTrumpet.UI.ViewModels
             set
             {
                 _settings.AutoCheckForUpdates = value;
+                _updateService?.ApplyAutoCheck(value);
                 PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(AutoCheckForUpdates)));
             }
         }
@@ -84,8 +85,11 @@ namespace EarTrumpet.UI.ViewModels
                 if (_updateService != null)
                 {
                     _updateService.Channel = channel;
-                    // Re-check with the new filter
-                    _updateService.CheckForUpdateAsync();
+                    _updateService.ApplyAutoCheck(_settings.AutoCheckForUpdates);
+                    if (_settings.AutoCheckForUpdates && channel != DataModel.UpdateChannel.None)
+                    {
+                        _updateService.CheckForUpdateAsync();
+                    }
                 }
                 PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(UpdateChannelIndex)));
                 PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(UpdateChannelDescription)));

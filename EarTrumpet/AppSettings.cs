@@ -2174,7 +2174,7 @@ namespace EarTrumpet
                 return false;
             }
 
-            // installer.iss DefaultSendUsagePing mirrors this region list for the setup privacy page.
+            // installer.iss PingOffRegions mirrors this region list for the setup privacy page.
             // Discussion on what to include:
             // https://gist.github.com/henrik/1688572
             var europeanUnionRegions = new string[]
