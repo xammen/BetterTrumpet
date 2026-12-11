@@ -141,9 +141,6 @@
   <data name="TrayShowOnboarding" xml:space="preserve">
     <value>Relancer l'accueil</value>
   </data>
-  <data name="TrayWhatsNew" xml:space="preserve">
-    <value>Voir les nouveautés</value>
-  </data>
   <data name="TrayStarProject" xml:space="preserve">
     <value>Soutenir sur GitHub</value>
   </data>
@@ -487,12 +484,6 @@ Voulez-vous ouvrir [https://eartrumpet.app/jmp/fixfonts] maintenant?</value>
   </data>
   <data name="PrivacyCheckboxText" xml:space="preserve">
     <value>Envoyer les données de diagnostic pour améliorer BetterTrumpet</value>
-  </data>
-  <data name="PrivacyAnnouncementsText" xml:space="preserve">
-    <value>Annonces « Nouveautés »</value>
-  </data>
-  <data name="PrivacyAnnouncementsDesc" xml:space="preserve">
-    <value>Recevoir les actualités, sondages et questionnaires publiés dans la fenêtre « Nouveautés ».</value>
   </data>
   <data name="ActionAdditionalText" xml:space="preserve">
     <value>et</value>
@@ -1752,78 +1743,6 @@ Détails : {0}</value>
   <data name="ChangelogContinue" xml:space="preserve">
     <value>OK</value>
   </data>
-  <data name="TrayWhatsNewWithBadge" xml:space="preserve">
-    <value>Nouveautés ({0})</value>
-  </data>
-  <data name="AnnouncementsTitle" xml:space="preserve">
-    <value>Nouveautés</value>
-  </data>
-  <data name="AnnouncementsLive" xml:space="preserve">
-    <value>En direct</value>
-  </data>
-  <data name="AnnouncementsPageDescription" xml:space="preserve">
-    <value>Actualités, sondages et questionnaires de l'équipe BetterTrumpet.</value>
-  </data>
-  <data name="AnnouncementsLoading" xml:space="preserve">
-    <value>Chargement...</value>
-  </data>
-  <data name="AnnouncementsLoadErrorTitle" xml:space="preserve">
-    <value>Impossible de charger les nouveautés</value>
-  </data>
-  <data name="AnnouncementsLoadErrorDescription" xml:space="preserve">
-    <value>Une erreur est survenue lors du chargement des nouveautés. Veuillez réessayer.</value>
-  </data>
-  <data name="AnnouncementsRetryButton" xml:space="preserve">
-    <value>Réessayer</value>
-  </data>
-  <data name="AnnouncementsCloseButton" xml:space="preserve">
-    <value>Fermer</value>
-  </data>
-  <data name="AnnouncementsVoteButton" xml:space="preserve">
-    <value>Voter</value>
-  </data>
-  <data name="AnnouncementsChangeVote" xml:space="preserve">
-    <value>Modifier</value>
-  </data>
-  <data name="AnnouncementsLearnMore" xml:space="preserve">
-    <value>En savoir plus</value>
-  </data>
-  <data name="AnnouncementsVotesFormat" xml:space="preserve">
-    <value>{0} votes</value>
-  </data>
-  <data name="AnnouncementsYouVoted" xml:space="preserve">
-    <value>Votre choix</value>
-  </data>
-  <data name="AnnouncementsThanks" xml:space="preserve">
-    <value>Merci pour votre vote !</value>
-  </data>
-  <data name="AnnouncementsEmptyTitle" xml:space="preserve">
-    <value>Rien de neuf pour le moment</value>
-  </data>
-  <data name="AnnouncementsEmptyBody" xml:space="preserve">
-    <value>Les actualités, sondages et nouveautés apparaîtront ici.</value>
-  </data>
-  <data name="AnnouncementsTypeNews" xml:space="preserve">
-    <value>Actu</value>
-  </data>
-  <data name="AnnouncementsTypePoll" xml:space="preserve">
-    <value>Sondage</value>
-  </data>
-  <data name="AnnouncementsTypeSurvey" xml:space="preserve">
-    <value>Questionnaire</value>
-  </data>
-  <data name="AnnouncementsTypeAb" xml:space="preserve">
-    <value>A/B</value>
-  </data>
-  <data name="AnnouncementsTypeText" xml:space="preserve">
-    <value>Avis</value>
-  </data>
-  <data name="AnnouncementsSubmitButton" xml:space="preserve">
-    <value>Envoyer</value>
-  </data>
-  <data name="AnnouncementsTextPlaceholder" xml:space="preserve">
-    <value>Écrivez votre réponse...</value>
-  </data>
   <data name="PresetCategoryAll" xml:space="preserve">
     <value>Toutes</value>
   </data>
@@ -2161,13 +2080,13 @@ Détails : {0}</value>
     <value>Affichage</value>
   </data>
   <data name="WebSettingsPrivacySection" xml:space="preserve">
-    <value>Télémétrie et annonces</value>
+    <value>Ping d'utilisation anonyme</value>
   </data>
   <data name="WebSettingsPrivacySectionDesc" xml:space="preserve">
-    <value>Ce que BetterTrumpet peut envoyer, et ce qu'il peut vous afficher.</value>
+    <value>Ce que BetterTrumpet peut envoyer.</value>
   </data>
   <data name="WebSettingsPrivacyPageSubtitle" xml:space="preserve">
-    <value>Télémétrie, annonces et sauvegarde des paramètres.</value>
+    <value>Ping d'utilisation anonyme et sauvegarde des paramètres.</value>
   </data>
   <data name="WebSettingsHotkeyFlyoutDesc" xml:space="preserve">
     <value>Affiche le flyout de volume depuis n'importe où.</value>

@@ -1180,7 +1180,6 @@ function PrivacyPage({ payload, styles, action }: PageProps) {
   return <>
     <Section icon={<ShieldCheckIcon size={18} />} title={t(payload, "privacySection", "Data sharing")} description={t(payload, "privacySectionDescription", "Choose what BetterTrumpet may send or receive.")} anchor="telemetry" styles={styles}>
       <ToggleRow payload={payload} styles={styles} settingKey="isTelemetryEnabled" label={t(payload, "privacy", "Send diagnostic data to help improve BetterTrumpet")} description={t(payload, "privacyDescription", "Send anonymous reports: ID, app version, OS, timestamp. No personal data.")} />
-      <ToggleRow payload={payload} styles={styles} settingKey="announcementsEnabled" label={t(payload, "whatsNewFeed", "What's-new announcements")} description={t(payload, "whatsNewFeedDesc", "Receive news, polls and surveys pushed into the What's new window.")} />
       <div className={mergeClasses(styles.actionRow, "bt-row-separated")}>
         <Button appearance="subtle" icon={<ExternalLinkIcon size={16} />} iconPosition="after" onClick={() => action("openUrl", { url: "https://bettertrumpet.com/privacy/telemetry" })}>{t(payload, "privacyPolicy", "View privacy policy")}</Button>
       </div>

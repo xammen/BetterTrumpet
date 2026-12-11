@@ -88,8 +88,11 @@ Source: "Build\Release\vi-VN\*"; DestDir: "{app}\vi-VN"; Flags: ignoreversion re
 Source: "Build\Release\zh-CN\*"; DestDir: "{app}\zh-CN"; Flags: ignoreversion recursesubdirs
 Source: "Build\Release\zh-TW\*"; DestDir: "{app}\zh-TW"; Flags: ignoreversion recursesubdirs
 Source: "Build\Release\SettingsWeb\*"; DestDir: "{app}\SettingsWeb"; Flags: ignoreversion recursesubdirs
-Source: "Build\Release\AnnouncementsWeb\*"; DestDir: "{app}\AnnouncementsWeb"; Flags: ignoreversion recursesubdirs
 Source: "Build\Release\runtimes\*"; DestDir: "{app}\runtimes"; Flags: ignoreversion recursesubdirs
+
+[InstallDelete]
+; Left by 3.5.2 and earlier: the removed What's new page.
+Type: filesandordirs; Name: "{app}\AnnouncementsWeb"
 
 [Icons]
 Name: "{group}\BetterTrumpet"; Filename: "{app}\BetterTrumpet.exe"

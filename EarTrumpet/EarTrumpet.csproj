@@ -182,24 +182,4 @@
           SkipUnchangedFiles="true" />
   </Target>
 
-  <!-- The announcements page is a static HTML file copied beside the app.
-       WebView2 loads it locally; the C# side fetches the remote JSON feed. -->
-  <Target Name="CopyAnnouncementsWebAssets"
-          AfterTargets="Build"
-          Condition="'$(DesignTimeBuild)' != 'true' and $([System.String]::Copy('$(MSBuildProjectName)').EndsWith('_wpftmp')) != 'true'">
-    <ItemGroup>
-      <AnnouncementsWebAsset Include="$(ProjectDir)AnnouncementsWeb\**\*" />
-      <AnnouncementsWebAsset Include="$(ProjectDir)Assets\icon.png" />
-    </ItemGroup>
-    <!-- OutputPath passed on the command line may lack a trailing slash
-         (e.g. -p:OutputPath=..\Build\Release), which used to drop the bundle
-         into Build\ReleaseSettingsWeb and ship packages without it. -->
-    <PropertyGroup>
-      <_BtWebOutDir>$([MSBuild]::EnsureTrailingSlash('$(OutputPath)'))</_BtWebOutDir>
-    </PropertyGroup>
-    <Copy SourceFiles="@(AnnouncementsWebAsset)"
-          DestinationFiles="@(AnnouncementsWebAsset->'$(_BtWebOutDir)AnnouncementsWeb\%(RecursiveDir)%(Filename)%(Extension)')"
-          SkipUnchangedFiles="true" />
-  </Target>
-
 </Project>

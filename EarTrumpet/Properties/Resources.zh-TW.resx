@@ -671,9 +671,6 @@
   <data name="TrayShowOnboarding" xml:space="preserve">
     <value>顯示新手上路</value>
   </data>
-  <data name="TrayWhatsNew" xml:space="preserve">
-    <value>最新動態</value>
-  </data>
   <data name="TrayStarProject" xml:space="preserve">
     <value>在 GitHub 上加星</value>
   </data>

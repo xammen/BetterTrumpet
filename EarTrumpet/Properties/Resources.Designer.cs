@@ -717,12 +717,6 @@ namespace EarTrumpet.Properties {
             }
         }
 
-        public static string TrayWhatsNew {
-            get {
-                return ResourceManager.GetString("TrayWhatsNew", resourceCulture);
-            }
-        }
-
         public static string TrayStarProject {
             get {
                 return ResourceManager.GetString("TrayStarProject", resourceCulture);
@@ -1666,17 +1660,6 @@ namespace EarTrumpet.Properties {
                 return ResourceManager.GetString("PrivacyCheckboxText", resourceCulture);
             }
         }
-        public static string PrivacyAnnouncementsText {
-            get {
-                return ResourceManager.GetString("PrivacyAnnouncementsText", resourceCulture);
-            }
-        }
-        public static string PrivacyAnnouncementsDesc {
-            get {
-                return ResourceManager.GetString("PrivacyAnnouncementsDesc", resourceCulture);
-            }
-        }
-        
         /// <summary>
         ///   Looks up a localized string similar to Privacy policy.
         /// </summary>
@@ -3270,78 +3253,6 @@ namespace EarTrumpet.Properties {
         }
         public static string ChangelogContinue {
             get { return ResourceManager.GetString("ChangelogContinue", resourceCulture); }
-        }
-        public static string TrayWhatsNewWithBadge {
-            get { return ResourceManager.GetString("TrayWhatsNewWithBadge", resourceCulture); }
-        }
-        public static string AnnouncementsTitle {
-            get { return ResourceManager.GetString("AnnouncementsTitle", resourceCulture); }
-        }
-        public static string AnnouncementsLive {
-            get { return ResourceManager.GetString("AnnouncementsLive", resourceCulture); }
-        }
-        public static string AnnouncementsPageDescription {
-            get { return ResourceManager.GetString("AnnouncementsPageDescription", resourceCulture); }
-        }
-        public static string AnnouncementsLoading {
-            get { return ResourceManager.GetString("AnnouncementsLoading", resourceCulture); }
-        }
-        public static string AnnouncementsLoadErrorTitle {
-            get { return ResourceManager.GetString("AnnouncementsLoadErrorTitle", resourceCulture); }
-        }
-        public static string AnnouncementsLoadErrorDescription {
-            get { return ResourceManager.GetString("AnnouncementsLoadErrorDescription", resourceCulture); }
-        }
-        public static string AnnouncementsRetryButton {
-            get { return ResourceManager.GetString("AnnouncementsRetryButton", resourceCulture); }
-        }
-        public static string AnnouncementsCloseButton {
-            get { return ResourceManager.GetString("AnnouncementsCloseButton", resourceCulture); }
-        }
-        public static string AnnouncementsVoteButton {
-            get { return ResourceManager.GetString("AnnouncementsVoteButton", resourceCulture); }
-        }
-        public static string AnnouncementsChangeVote {
-            get { return ResourceManager.GetString("AnnouncementsChangeVote", resourceCulture); }
-        }
-        public static string AnnouncementsLearnMore {
-            get { return ResourceManager.GetString("AnnouncementsLearnMore", resourceCulture); }
-        }
-        public static string AnnouncementsVotesFormat {
-            get { return ResourceManager.GetString("AnnouncementsVotesFormat", resourceCulture); }
-        }
-        public static string AnnouncementsYouVoted {
-            get { return ResourceManager.GetString("AnnouncementsYouVoted", resourceCulture); }
-        }
-        public static string AnnouncementsThanks {
-            get { return ResourceManager.GetString("AnnouncementsThanks", resourceCulture); }
-        }
-        public static string AnnouncementsEmptyTitle {
-            get { return ResourceManager.GetString("AnnouncementsEmptyTitle", resourceCulture); }
-        }
-        public static string AnnouncementsEmptyBody {
-            get { return ResourceManager.GetString("AnnouncementsEmptyBody", resourceCulture); }
-        }
-        public static string AnnouncementsTypeNews {
-            get { return ResourceManager.GetString("AnnouncementsTypeNews", resourceCulture); }
-        }
-        public static string AnnouncementsTypePoll {
-            get { return ResourceManager.GetString("AnnouncementsTypePoll", resourceCulture); }
-        }
-        public static string AnnouncementsTypeSurvey {
-            get { return ResourceManager.GetString("AnnouncementsTypeSurvey", resourceCulture); }
-        }
-        public static string AnnouncementsTypeAb {
-            get { return ResourceManager.GetString("AnnouncementsTypeAb", resourceCulture); }
-        }
-        public static string AnnouncementsTypeText {
-            get { return ResourceManager.GetString("AnnouncementsTypeText", resourceCulture); }
-        }
-        public static string AnnouncementsSubmitButton {
-            get { return ResourceManager.GetString("AnnouncementsSubmitButton", resourceCulture); }
-        }
-        public static string AnnouncementsTextPlaceholder {
-            get { return ResourceManager.GetString("AnnouncementsTextPlaceholder", resourceCulture); }
         }
         public static string PresetCategoryAll {
             get { return ResourceManager.GetString("PresetCategoryAll", resourceCulture); }

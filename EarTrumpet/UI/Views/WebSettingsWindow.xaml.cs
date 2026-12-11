@@ -501,9 +501,6 @@ namespace EarTrumpet.UI.Views
                 case "isTelemetryEnabled" when privacy != null:
                     privacy.IsTelemetryEnabled = valueElement.GetBoolean();
                     break;
-                case "announcementsEnabled":
-                    App.Settings.AnnouncementsEnabled = valueElement.GetBoolean();
-                    break;
                 case "autoCheckForUpdates" when updates != null:
                     updates.AutoCheckForUpdates = valueElement.GetBoolean();
                     break;
@@ -832,7 +829,6 @@ namespace EarTrumpet.UI.Views
                     ["installUpdate"] = R("SettingsInstallUpdate"), ["privacyPageTitle"] = R("PrivacySettingsPageText"),
                     ["privacyPageSubtitle"] = R("WebSettingsPrivacyPageSubtitle"), ["privacy"] = R("PrivacyCheckboxText"),
                     ["privacyDescription"] = R("SettingsTelemetryDesc"), ["privacyPolicy"] = R("PrivacyPolicyText"),
-                    ["whatsNewFeed"] = R("PrivacyAnnouncementsText"), ["whatsNewFeedDesc"] = R("PrivacyAnnouncementsDesc"),
                     ["settingsData"] = R("SettingsExportImport"),
                     ["settingsDataDescription"] = R("SettingsExportImportDesc"), ["exportSettings"] = R("SettingsExportSettings"),
                     ["importSettings"] = R("SettingsImportSettings"),
@@ -930,7 +926,6 @@ namespace EarTrumpet.UI.Views
                     textColor = colors?.TextColorHex ?? App.Settings.TextColor.ToString(),
                     accentGlowColor = colors?.AccentGlowColorHex ?? App.Settings.AccentGlowColor.ToString(),
                     isTelemetryEnabled = App.Settings.IsTelemetryEnabled,
-                    announcementsEnabled = App.Settings.AnnouncementsEnabled,
                     autoCheckForUpdates = App.Settings.AutoCheckForUpdates,
                     updateChannelIndex = (int)App.Settings.UpdateNotifyChannel,
                     useMonkeyTickSound = App.Settings.UseMonkeyTickSound,
