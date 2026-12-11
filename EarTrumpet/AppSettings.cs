@@ -2168,6 +2168,13 @@ namespace EarTrumpet
 
         private bool IsTelemetryEnabledByDefault()
         {
+            // A portable zip has no installer page to show the privacy policy, so it never pings unasked.
+            if (StorageFactory.IsPortableMode)
+            {
+                return false;
+            }
+
+            // installer.iss DefaultSendUsagePing mirrors this region list for the setup privacy page.
             // Discussion on what to include:
             // https://gist.github.com/henrik/1688572
             var europeanUnionRegions = new string[]
