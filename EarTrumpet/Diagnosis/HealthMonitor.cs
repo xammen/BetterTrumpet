@@ -14,7 +14,6 @@ namespace EarTrumpet.Diagnosis
     ///   - User handles: warn at 5000, critical at 8000
     /// 
     /// When critical thresholds are exceeded, logs an alert.
-    /// In v3 Phase 3, these will also be reported to Sentry as breadcrumbs.
     /// </summary>
     static class HealthMonitor
     {

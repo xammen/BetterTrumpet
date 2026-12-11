@@ -1352,10 +1352,6 @@ namespace EarTrumpet
             set => _settings.Set("hasShownFirstRun", value);
         }
 
-        public event Action TelemetryConsentChanged;
-
-        public bool HasStoredTelemetryConsent => _settings.HasKey("IsTelemetryEnabled");
-
         public bool IsTelemetryEnabled
         {
             get
@@ -1365,14 +1361,7 @@ namespace EarTrumpet
             set
             {
                 _settings.Set("IsTelemetryEnabled", value);
-                TelemetryConsentChanged?.Invoke();
             }
-        }
-
-        public string TelemetryAnonymousId
-        {
-            get => _settings.Get("TelemetryAnonymousId", string.Empty);
-            set => _settings.Set("TelemetryAnonymousId", value);
         }
 
         public bool HasCompletedOnboarding

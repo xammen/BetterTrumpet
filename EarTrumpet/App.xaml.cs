@@ -239,7 +239,7 @@ namespace EarTrumpet
             PackageName = PackageHelper.GetFamilyName(HasIdentity);
 
             Settings = new AppSettings();
-            _errorReporter = new ErrorReporter(Settings);
+            _errorReporter = new ErrorReporter();
             UiLanguage.Apply(Settings.UiLanguage);
             CrashHandler.Initialize();
 
