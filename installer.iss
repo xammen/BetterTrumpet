@@ -189,11 +189,13 @@ var
   PolicyLink: TNewLinkLabel;
 begin
   // Fresh installs only: an upgrade or an existing choice keeps what the app already uses.
+  // /PRIVACY=1 shows the page anyway, to test it on a machine that already has BetterTrumpet.
   ShowPrivacyPage :=
-    not RegValueExists(HKEY_CURRENT_USER, SettingsKey, 'IsTelemetryEnabled') and
-    not RegValueExists(HKEY_CURRENT_USER, SettingsKey, 'AutoCheckForUpdates') and
-    not RegKeyExists(HKEY_CURRENT_USER, UninstallKey) and
-    not RegKeyExists(HKEY_LOCAL_MACHINE, UninstallKey);
+    (ExpandConstant('{param:PRIVACY|0}') = '1') or
+    (not RegValueExists(HKEY_CURRENT_USER, SettingsKey, 'IsTelemetryEnabled') and
+     not RegValueExists(HKEY_CURRENT_USER, SettingsKey, 'AutoCheckForUpdates') and
+     not RegKeyExists(HKEY_CURRENT_USER, UninstallKey) and
+     not RegKeyExists(HKEY_LOCAL_MACHINE, UninstallKey));
 
   PrivacyPage := CreateCustomPage(wpSelectTasks, CustomMessage('PrivacyTitle'), CustomMessage('PrivacySubtitle'));
 
