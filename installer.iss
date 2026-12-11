@@ -48,6 +48,18 @@ english.OptionsGroup=Options:
 french.OptionsGroup=Options :
 english.LaunchAfterInstall=Launch BetterTrumpet
 french.LaunchAfterInstall=Lancer BetterTrumpet
+english.PrivacyTitle=Privacy
+french.PrivacyTitle=Confidentialite
+english.PrivacySubtitle=What BetterTrumpet sends over the internet, and how to turn it off.
+french.PrivacySubtitle=Ce que BetterTrumpet envoie sur Internet, et comment le desactiver.
+english.PrivacySummary=Anonymous usage ping: each time BetterTrumpet starts, it sends a random install ID, the app version, the Windows version, the time and the event name "app_start" to bettertrumpet.com (hosted on Cloudflare). It only counts active installs and says nothing about you, your devices or your apps.%n%nUpdate checks: every 6 hours BetterTrumpet asks GitHub for the latest release. An update downloads from GitHub only when you click Install.%n%nNothing else is sent. You can change both choices later in Settings.
+french.PrivacySummary=Ping d'utilisation anonyme : a chaque demarrage, BetterTrumpet envoie un identifiant d'installation aleatoire, la version de l'app, la version de Windows, l'heure et le nom d'evenement "app_start" a bettertrumpet.com (heberge chez Cloudflare). Il sert seulement a compter les installations actives et ne dit rien de vous, de vos peripheriques ou de vos applications.%n%nMises a jour : toutes les 6 heures, BetterTrumpet demande a GitHub la derniere version. Une mise a jour n'est telechargee depuis GitHub que si vous cliquez sur Installer.%n%nRien d'autre n'est envoye. Vous pourrez changer ces deux choix dans les Parametres.
+english.PrivacyPolicyLink=Read the full privacy policy
+french.PrivacyPolicyLink=Lire la politique de confidentialite complete
+english.PrivacySendPing=Send the anonymous usage ping
+french.PrivacySendPing=Envoyer le ping d'utilisation anonyme
+english.PrivacyAutoCheckUpdates=Check for updates automatically
+french.PrivacyAutoCheckUpdates=Verifier automatiquement les mises a jour
 
 [Files]
 Source: "Build\Release\BetterTrumpet.exe"; DestDir: "{app}"; Flags: ignoreversion
@@ -114,6 +126,112 @@ Filename: "{app}\BetterTrumpet.exe"; Flags: nowait postinstall skipifnotsilent
 Filename: "taskkill"; Parameters: "/F /IM BetterTrumpet.exe"; Flags: runhidden; RunOnceId: "KillApp"
 
 [Code]
+const
+  SettingsKey = 'Software\EarTrumpet';
+  UninstallKey = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\BetterTrumpet_is1';
+  PrivacyPolicyUrl = 'https://github.com/xammen/BetterTrumpet/blob/master/PRIVACY.md';
+  // Same list as AppSettings.IsTelemetryEnabledByDefault: the ping starts off in these regions.
+  PingOffRegions = ',AT,BE,BG,HR,CY,CZ,DK,EE,FI,FR,DE,GR,HU,IE,IT,LV,LT,LU,MT,NL,PL,PT,RO,SK,SI,ES,SE,GB,GF,GP,MQ,ME,YT,RE,MF,GI,AX,PM,GL,BL,SX,AW,CW,WF,PF,NC,TF,AI,BM,IO,VG,KY,FK,MS,PN,SH,GS,TC,AD,LI,MC,SM,VA,JE,GG,';
+  GEOCLASS_NATION = 16;
+  GEO_ISO2 = 4;
+
+function GetUserGeoID(GeoClass: LongInt): LongInt;
+  external 'GetUserGeoID@kernel32.dll stdcall';
+function GetGeoInfo(Location: LongInt; GeoType: LongInt; Data: String; DataLength: Integer; LangId: Word): Integer;
+  external 'GetGeoInfoW@kernel32.dll stdcall';
+
+// Two-letter code of the Windows "Country or region" setting, which the app reads through
+// Windows.Globalization.GeographicRegion. Empty when Windows has no region set.
+function UserRegionCode: String;
+var
+  Buffer: String;
+  CharCount: Integer;
+begin
+  Buffer := StringOfChar(#0, 16);
+  CharCount := GetGeoInfo(GetUserGeoID(GEOCLASS_NATION), GEO_ISO2, Buffer, 16, 0);
+  if CharCount > 1 then
+    Result := Uppercase(Copy(Buffer, 1, CharCount - 1))
+  else
+    Result := '';
+end;
+
+function PingOnByDefaultIn(Region: String): Boolean;
+begin
+  Result := Pos(',' + Region + ',', PingOffRegions) = 0;
+end;
+
+// The values RegistrySettingsBag reads: bool settings are REG_SZ holding XmlSerializer output.
+function SerializedBool(Value: Boolean): String;
+begin
+  if Value then
+    Result := '<?xml version="1.0" encoding="utf-16"?><boolean>true</boolean>'
+  else
+    Result := '<?xml version="1.0" encoding="utf-16"?><boolean>false</boolean>';
+end;
+
+var
+  PrivacyPage: TWizardPage;
+  SendUsagePingCheck: TNewCheckBox;
+  AutoCheckUpdatesCheck: TNewCheckBox;
+  ShowPrivacyPage: Boolean;
+  PrivacyPageShown: Boolean;
+
+procedure PrivacyPolicyLinkClick(Sender: TObject; const Link: string; LinkType: TSysLinkType);
+var
+  ErrorCode: Integer;
+begin
+  ShellExecAsOriginalUser('open', Link, '', '', SW_SHOWNORMAL, ewNoWait, ErrorCode);
+end;
+
+procedure InitializeWizard;
+var
+  Summary: TNewStaticText;
+  PolicyLink: TNewLinkLabel;
+begin
+  // Fresh installs only: an upgrade or an existing choice keeps what the app already uses.
+  ShowPrivacyPage :=
+    not RegValueExists(HKEY_CURRENT_USER, SettingsKey, 'IsTelemetryEnabled') and
+    not RegValueExists(HKEY_CURRENT_USER, SettingsKey, 'AutoCheckForUpdates') and
+    not RegKeyExists(HKEY_CURRENT_USER, UninstallKey) and
+    not RegKeyExists(HKEY_LOCAL_MACHINE, UninstallKey);
+
+  PrivacyPage := CreateCustomPage(wpSelectTasks, CustomMessage('PrivacyTitle'), CustomMessage('PrivacySubtitle'));
+
+  Summary := TNewStaticText.Create(PrivacyPage);
+  Summary.AutoSize := False;
+  Summary.WordWrap := True;
+  Summary.Width := PrivacyPage.SurfaceWidth;
+  Summary.Caption := CustomMessage('PrivacySummary');
+  Summary.Parent := PrivacyPage.Surface;
+  Summary.AdjustHeight;
+
+  PolicyLink := TNewLinkLabel.Create(PrivacyPage);
+  PolicyLink.Top := Summary.Top + Summary.Height + ScaleY(8);
+  PolicyLink.Caption := '<a href="' + PrivacyPolicyUrl + '">' + CustomMessage('PrivacyPolicyLink') + '</a>';
+  PolicyLink.UseVisualStyle := True;
+  PolicyLink.OnLinkClick := @PrivacyPolicyLinkClick;
+  PolicyLink.Parent := PrivacyPage.Surface;
+
+  SendUsagePingCheck := TNewCheckBox.Create(PrivacyPage);
+  SendUsagePingCheck.Top := PolicyLink.Top + PolicyLink.Height + ScaleY(12);
+  SendUsagePingCheck.Width := PrivacyPage.SurfaceWidth;
+  SendUsagePingCheck.Caption := CustomMessage('PrivacySendPing');
+  SendUsagePingCheck.Checked := PingOnByDefaultIn(UserRegionCode);
+  SendUsagePingCheck.Parent := PrivacyPage.Surface;
+
+  AutoCheckUpdatesCheck := TNewCheckBox.Create(PrivacyPage);
+  AutoCheckUpdatesCheck.Top := SendUsagePingCheck.Top + SendUsagePingCheck.Height + ScaleY(4);
+  AutoCheckUpdatesCheck.Width := PrivacyPage.SurfaceWidth;
+  AutoCheckUpdatesCheck.Caption := CustomMessage('PrivacyAutoCheckUpdates');
+  AutoCheckUpdatesCheck.Checked := True;
+  AutoCheckUpdatesCheck.Parent := PrivacyPage.Surface;
+end;
+
+function ShouldSkipPage(PageID: Integer): Boolean;
+begin
+  Result := (PageID = PrivacyPage.ID) and not ShowPrivacyPage;
+end;
+
 // Kill running instance before install
 function PrepareToInstall(var NeedsRestart: Boolean): String;
 var
@@ -171,6 +289,9 @@ var
   TaskCaption: string;
   ItemCaption: string;
 begin
+  if CurPageID = PrivacyPage.ID then
+    PrivacyPageShown := True;
+
   if (CurPageID = wpSelectTasks) and not PathTaskInitialised then
   begin
     PathTaskInitialised := True;
@@ -198,12 +319,21 @@ begin
   end;
 end;
 
-// Only act when the user saw the checkbox pre-checked and cleared it: silent installs
-// (winget, Chocolatey, auto-update) never show the page and must leave PATH alone.
+// Only act on what the user saw: silent installs (winget, Chocolatey, auto-update) never
+// show these pages, so they leave PATH and the privacy settings alone.
 procedure CurStepChanged(CurStep: TSetupStep);
 begin
-  if (CurStep = ssPostInstall) and PathWasAlreadyPresent and not WizardIsTaskSelected('addtopath') then
+  if CurStep <> ssPostInstall then
+    exit;
+
+  if PathWasAlreadyPresent and not WizardIsTaskSelected('addtopath') then
     RemoveDirFromPath(ExpandConstant('{app}'));
+
+  if PrivacyPageShown and not WizardSilent then
+  begin
+    RegWriteStringValue(HKEY_CURRENT_USER, SettingsKey, 'IsTelemetryEnabled', SerializedBool(SendUsagePingCheck.Checked));
+    RegWriteStringValue(HKEY_CURRENT_USER, SettingsKey, 'AutoCheckForUpdates', SerializedBool(AutoCheckUpdatesCheck.Checked));
+  end;
 end;
 
 // Remove from PATH + clean BetterTrumpet registry on uninstall
@@ -214,6 +344,6 @@ begin
     RemoveDirFromPath(ExpandConstant('{app}'));
 
     // Clean all BetterTrumpet settings (so reinstall triggers onboarding)
-    RegDeleteKeyIncludingSubkeys(HKEY_CURRENT_USER, 'Software\EarTrumpet');
+    RegDeleteKeyIncludingSubkeys(HKEY_CURRENT_USER, SettingsKey);
   end;
 end;
