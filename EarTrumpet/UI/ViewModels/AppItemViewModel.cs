@@ -65,6 +65,8 @@ namespace EarTrumpet.UI.ViewModels
         public ObservableCollection<IAppItemViewModel> ChildApps { get; private set; }
 
         public bool IsMovable => !_session.IsSystemSoundsSession &&
+                                  // Routing ourselves hides the real system default from us.
+                                  ProcessId != Environment.ProcessId &&
                                   Environment.OSVersion.IsAtLeast(OSVersions.RS4);
         public string PersistedOutputDevice => _session.Parent.Parent is IAudioDeviceManagerWindowsAudio ?
             ((IAudioDeviceManagerWindowsAudio)_session.Parent.Parent).GetDefaultEndPoint(ProcessId) : "";
