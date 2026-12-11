@@ -253,9 +253,6 @@ nul
 /bettertrumpet-next/
 /bettertrumpet-site/
 
-# Cloudflare Worker local cache
-votes-worker/.wrangler/
-
 # Never-committed onboarding web WIP (excluded from build via csproj)
 /EarTrumpet/OnboardingWeb/
 /EarTrumpet/UI/Views/WebOnboardingWindow.xaml
