@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a problem with EarTrumpet or related add-on
+description: Report a problem with BetterTrumpet
 body:
   - type: textarea
     id: summary
@@ -17,8 +17,8 @@ body:
   - type: input
     id: eartrumpet_version
     attributes:
-      label: EarTrumpet version
-      description: Right-click the EarTrumpet icon, then click Settings > General > About.
+      label: BetterTrumpet version
+      description: Right-click the BetterTrumpet tray icon, then click Open settings > About.
     validations:
       required: true
   - type: input

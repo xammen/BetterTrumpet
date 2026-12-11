@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Runtime.InteropServices.WindowsRuntime;
@@ -46,10 +47,19 @@ namespace EarTrumpet.DataModel
         private LegacyMediaPlayerService _legacyService;
         private string _lastTracedSessionId;
 
+        // Every session we listen to, replaced only when Windows says the list changed.
+        private volatile TrackedMediaSession[] _sessions = Array.Empty<TrackedMediaSession>();
+
+        // App id of the session Windows calls current. Kept as an id because every
+        // GetCurrentSession() call returns a new object.
+        private volatile string _currentAppId;
+
+        private int _playbackUpdateQueued;
+
         // The one session the popup shows and controls. Re-chosen on the UI thread whenever
         // sessions or playback states change; events from other sessions are ignored, so a
         // background tab can no longer swap the title, artwork or controls under the user.
-        private volatile GlobalSystemMediaTransportControlsSession _pinnedSession;
+        private volatile TrackedMediaSession _pinnedSession;
 
         // Providers raise MediaPropertiesChanged several times per track (title, then artwork...).
         private readonly DispatcherTimer _trackChangeDebounce;
@@ -186,7 +196,7 @@ namespace EarTrumpet.DataModel
             {
                 try
                 {
-                    return GetCurrentSession()?.SourceAppUserModelId;
+                    return GetCurrentSession()?.AppId;
                 }
                 catch (Exception ex)
                 {
@@ -225,7 +235,8 @@ namespace EarTrumpet.DataModel
                         // Completes on a background thread; session choice and its timer live on the UI thread.
                         _dispatcher.BeginInvoke(new Action(() =>
                         {
-                            SubscribeToAllSessions();
+                            RefreshSessions();
+                            RefreshCurrentAppId();
                             UpdatePlaybackState();
                         }));
                         
@@ -253,7 +264,7 @@ namespace EarTrumpet.DataModel
             Trace.WriteLine("MediaSessionService: Current session changed");
             _dispatcher.BeginInvoke(new Action(() =>
             {
-                SubscribeToAllSessions();
+                RefreshCurrentAppId();
                 UpdatePlaybackState();
             }));
         }
@@ -263,66 +274,105 @@ namespace EarTrumpet.DataModel
             Trace.WriteLine("MediaSessionService: Sessions changed");
             _dispatcher.BeginInvoke(new Action(() =>
             {
-                SubscribeToAllSessions();
+                RefreshSessions();
+                RefreshCurrentAppId();
                 UpdatePlaybackState();
             }));
         }
 
-        private void SubscribeToAllSessions()
+        // UI thread only.
+        private void RefreshSessions()
         {
+            var previous = _sessions;
+            TrackedMediaSession[] latest;
             try
             {
                 var sessionList = _sessionManager?.GetSessions();
                 if (sessionList == null) return;
 
-                GlobalSystemMediaTransportControlsSession[] sessions;
-                try
+                var found = new List<TrackedMediaSession>();
+                for (int i = 0; i < sessionList.Count; i++)
                 {
-                    sessions = new GlobalSystemMediaTransportControlsSession[sessionList.Count];
-                    for (int i = 0; i < sessionList.Count; i++)
-                        sessions[i] = sessionList[i];
-                }
-                catch { return; }
-
-                foreach (var session in sessions)
-                {
+                    var session = sessionList[i];
                     try
                     {
-                        // Unsubscribe first to avoid duplicates
-                        session.PlaybackInfoChanged -= OnPlaybackInfoChanged;
-                        session.PlaybackInfoChanged += OnPlaybackInfoChanged;
-                        session.MediaPropertiesChanged -= OnMediaPropertiesChanged;
-                        session.MediaPropertiesChanged += OnMediaPropertiesChanged;
-                        session.TimelinePropertiesChanged -= OnTimelinePropertiesChanged;
-                        session.TimelinePropertiesChanged += OnTimelinePropertiesChanged;
+                        found.Add(Array.Find(previous, tracked => tracked.Session.Equals(session)) ?? new TrackedMediaSession(session, previous));
                     }
                     catch (Exception ex)
                     {
-                        Trace.WriteLine($"MediaSessionService: Error subscribing to session - {ex.Message}");
+                        // Closed between listing and reading it; Windows will report the change.
+                        Trace.WriteLine($"MediaSessionService: Skipped a session - {ex.Message}");
                     }
                 }
+                latest = found.ToArray();
             }
             catch (Exception ex)
             {
-                Trace.WriteLine($"MediaSessionService: Error in SubscribeToAllSessions - {ex.Message}");
+                Trace.WriteLine($"MediaSessionService: Error reading sessions - {ex.Message}");
+                return;
+            }
+
+            _sessions = latest;
+
+            foreach (var session in previous)
+            {
+                if (Array.IndexOf(latest, session) >= 0) continue;
+                session.PlaybackChanged -= OnPlaybackChanged;
+                session.TrackChanged -= OnTrackChanged;
+                session.TimelineChanged -= OnTimelineChanged;
+                session.Stop();
+            }
+
+            foreach (var session in latest)
+            {
+                if (Array.IndexOf(previous, session) >= 0) continue;
+                session.PlaybackChanged += OnPlaybackChanged;
+                session.TrackChanged += OnTrackChanged;
+                session.TimelineChanged += OnTimelineChanged;
+                try
+                {
+                    session.Start();
+                }
+                catch (Exception ex)
+                {
+                    Trace.WriteLine($"MediaSessionService: Error subscribing to session - {ex.Message}");
+                }
             }
         }
 
-        private void OnPlaybackInfoChanged(GlobalSystemMediaTransportControlsSession sender, PlaybackInfoChangedEventArgs args)
+        private void RefreshCurrentAppId()
         {
-            _dispatcher.BeginInvoke(new Action(() => UpdatePlaybackState()));
+            try
+            {
+                _currentAppId = _sessionManager?.GetCurrentSession()?.SourceAppUserModelId;
+            }
+            catch
+            {
+                _currentAppId = null;
+            }
         }
 
-        private void OnTimelinePropertiesChanged(GlobalSystemMediaTransportControlsSession sender, TimelinePropertiesChangedEventArgs args)
+        private void OnPlaybackChanged(TrackedMediaSession sender)
         {
-            if (!IsPinned(sender)) return;
+            // Providers raise this in bursts; one pending refresh covers them all.
+            if (System.Threading.Interlocked.Exchange(ref _playbackUpdateQueued, 1) != 0) return;
+            _dispatcher.BeginInvoke(new Action(() =>
+            {
+                System.Threading.Interlocked.Exchange(ref _playbackUpdateQueued, 0);
+                UpdatePlaybackState();
+            }));
+        }
+
+        private void OnTimelineChanged(TrackedMediaSession sender)
+        {
+            if (TimelineChanged == null || !IsPinned(sender)) return;
             _dispatcher.BeginInvoke(new Action(() =>
             {
                 TimelineChanged?.Invoke();
             }));
         }
 
-        private void OnMediaPropertiesChanged(GlobalSystemMediaTransportControlsSession sender, MediaPropertiesChangedEventArgs args)
+        private void OnTrackChanged(TrackedMediaSession sender)
         {
             if (!IsPinned(sender)) return;
 
@@ -335,85 +385,35 @@ namespace EarTrumpet.DataModel
             }));
         }
 
-        private bool IsPinned(GlobalSystemMediaTransportControlsSession session) => SameSession(_pinnedSession, session);
+        private bool IsPinned(TrackedMediaSession session) => SameSession(_pinnedSession, session);
 
-        // The projection may hand out a new wrapper for the same session, so fall back to the app id.
-        private static bool SameSession(GlobalSystemMediaTransportControlsSession a, GlobalSystemMediaTransportControlsSession b)
+        // An app that restarts its session gets a new object, but it is still the same player to the user.
+        private static bool SameSession(TrackedMediaSession a, TrackedMediaSession b)
         {
             if (a == null || b == null) return false;
-            if (ReferenceEquals(a, b)) return true;
-            try
-            {
-                return string.Equals(a.SourceAppUserModelId, b.SourceAppUserModelId, StringComparison.OrdinalIgnoreCase);
-            }
-            catch
-            {
-                return false;
-            }
-        }
-
-        private GlobalSystemMediaTransportControlsSession[] GetSessionsSnapshot()
-        {
-            try
-            {
-                var sessionList = _sessionManager?.GetSessions();
-                if (sessionList == null) return Array.Empty<GlobalSystemMediaTransportControlsSession>();
-
-                var sessions = new GlobalSystemMediaTransportControlsSession[sessionList.Count];
-                for (int i = 0; i < sessionList.Count; i++)
-                    sessions[i] = sessionList[i];
-                return sessions;
-            }
-            catch
-            {
-                return Array.Empty<GlobalSystemMediaTransportControlsSession>();
-            }
-        }
-
-        private static bool IsPlaying(GlobalSystemMediaTransportControlsSession session)
-        {
-            try
-            {
-                return session?.GetPlaybackInfo()?.PlaybackStatus == GlobalSystemMediaTransportControlsSessionPlaybackStatus.Playing;
-            }
-            catch
-            {
-                return false;
-            }
+            return ReferenceEquals(a, b) || string.Equals(a.AppId, b.AppId, StringComparison.OrdinalIgnoreCase);
         }
 
         /// <summary>
         /// Playing beats paused; among playing sessions the pinned one stays, then the one Windows
         /// calls current. With nothing playing, the pinned session stays (so Play resumes it).
         /// </summary>
-        private GlobalSystemMediaTransportControlsSession ChooseSession(GlobalSystemMediaTransportControlsSession[] sessions)
+        private TrackedMediaSession ChooseSession(TrackedMediaSession[] sessions)
         {
-            GlobalSystemMediaTransportControlsSession pinned = null;
-            foreach (var session in sessions)
-            {
-                if (SameSession(_pinnedSession, session)) { pinned = session; break; }
-            }
+            var pinned = Array.Find(sessions, session => SameSession(_pinnedSession, session));
+            if (pinned?.IsPlaying == true) return pinned;
 
-            bool pinnedAlive = pinned != null;
-            if (pinnedAlive && IsPlaying(pinned)) return pinned;
+            var appId = _currentAppId;
+            var current = appId == null ? null : Array.Find(sessions, session => string.Equals(session.AppId, appId, StringComparison.OrdinalIgnoreCase));
+            if (current?.IsPlaying == true) return current;
 
-            GlobalSystemMediaTransportControlsSession current = null;
-            try { current = _sessionManager?.GetCurrentSession(); } catch { }
-            if (IsPlaying(current)) return current;
-
-            foreach (var session in sessions)
-            {
-                if (IsPlaying(session)) return session;
-            }
-
-            if (pinnedAlive) return pinned;
-            return current ?? (sessions.Length > 0 ? sessions[0] : null);
+            return Array.Find(sessions, session => session.IsPlaying) ?? pinned ?? current ?? (sessions.Length > 0 ? sessions[0] : null);
         }
 
         // UI thread only.
         private void RefreshPinnedSession()
         {
-            var chosen = ChooseSession(GetSessionsSnapshot());
+            var chosen = ChooseSession(_sessions);
             bool same = SameSession(chosen, _pinnedSession) || (chosen == null && _pinnedSession == null);
             _pinnedSession = chosen;
             if (same) return;
@@ -452,15 +452,7 @@ namespace EarTrumpet.DataModel
             }
         }
 
-        private bool CheckIfAnyMediaPlaying()
-        {
-            foreach (var session in GetSessionsSnapshot())
-            {
-                if (IsPlaying(session)) return true;
-            }
-
-            return false;
-        }
+        private bool CheckIfAnyMediaPlaying() => Array.Exists(_sessions, session => session.IsPlaying);
 
         /// <summary>
         /// Forces a refresh of the playback state. Useful for polling.
@@ -474,15 +466,15 @@ namespace EarTrumpet.DataModel
         /// The session the popup shows and controls (see <see cref="ChooseSession"/>). Before the
         /// first refresh, or from a background thread racing it, falls back to choosing on the spot.
         /// </summary>
-        private GlobalSystemMediaTransportControlsSession GetCurrentSession()
+        private TrackedMediaSession GetCurrentSession()
         {
-            return _pinnedSession ?? ChooseSession(GetSessionsSnapshot());
+            return _pinnedSession ?? ChooseSession(_sessions);
         }
 
         // Logged only when the choice changes; logging every lookup flooded the log (#69).
-        private void TraceSelectedSession(GlobalSystemMediaTransportControlsSession session)
+        private void TraceSelectedSession(TrackedMediaSession session)
         {
-            var id = session?.SourceAppUserModelId;
+            var id = session?.AppId;
             if (!string.Equals(id, _lastTracedSessionId, StringComparison.Ordinal))
             {
                 _lastTracedSessionId = id;
@@ -505,14 +497,13 @@ namespace EarTrumpet.DataModel
                     return;
                 }
 
-                var playbackInfo = session.GetPlaybackInfo();
-                if (playbackInfo?.PlaybackStatus == GlobalSystemMediaTransportControlsSessionPlaybackStatus.Playing)
+                if (session.IsPlaying)
                 {
-                    var _ = session.TryPauseAsync();
+                    var _ = session.Session.TryPauseAsync();
                 }
                 else
                 {
-                    var _ = session.TryPlayAsync();
+                    var _ = session.Session.TryPlayAsync();
                 }
             }
             catch (Exception ex)
@@ -531,7 +522,7 @@ namespace EarTrumpet.DataModel
             try
             {
                 var session = GetCurrentSession();
-                if (session != null) { var _ = session.TryPlayAsync(); }
+                if (session != null) { var _ = session.Session.TryPlayAsync(); }
             }
             catch (Exception ex)
             {
@@ -547,7 +538,7 @@ namespace EarTrumpet.DataModel
             try
             {
                 var session = GetCurrentSession();
-                if (session != null) { var _ = session.TryPauseAsync(); }
+                if (session != null) { var _ = session.Session.TryPauseAsync(); }
             }
             catch (Exception ex)
             {
@@ -565,7 +556,7 @@ namespace EarTrumpet.DataModel
                 var session = GetCurrentSession();
                 if (session != null) 
                 { 
-                    var _ = session.TrySkipNextAsync(); 
+                    var _ = session.Session.TrySkipNextAsync(); 
                 }
                 else
                 {
@@ -589,7 +580,7 @@ namespace EarTrumpet.DataModel
                 var session = GetCurrentSession();
                 if (session != null) 
                 { 
-                    var _ = session.TrySkipPreviousAsync(); 
+                    var _ = session.Session.TrySkipPreviousAsync(); 
                 }
                 else
                 {
@@ -618,7 +609,7 @@ namespace EarTrumpet.DataModel
                 }
 
                 GlobalSystemMediaTransportControlsSessionMediaProperties mediaProps = null;
-                var operation = session.TryGetMediaPropertiesAsync();
+                var operation = session.Session.TryGetMediaPropertiesAsync();
                 using var waitHandle = new System.Threading.ManualResetEventSlim(false);
                 operation.Completed = (info, status) =>
                 {
@@ -700,7 +691,7 @@ namespace EarTrumpet.DataModel
                     return GetLegacyPlayerIcon();
 
                 // Get media properties (timeout 1.5s — reduced from 2s)
-                var propsOp = session.TryGetMediaPropertiesAsync();
+                var propsOp = session.Session.TryGetMediaPropertiesAsync();
                 using var propsWait = new System.Threading.ManualResetEventSlim(false);
                 propsOp.Completed = (_, __) => SetQuietly(propsWait);
                 if (propsOp.Status == AsyncStatus.Started)
@@ -802,7 +793,7 @@ namespace EarTrumpet.DataModel
                     return null;
                 }
 
-                var sourceAppId = session.SourceAppUserModelId;
+                var sourceAppId = session.AppId;
                 if (string.IsNullOrEmpty(sourceAppId))
                     return null;
 
@@ -880,22 +871,21 @@ namespace EarTrumpet.DataModel
                     return;
                 }
 
-                var timeline = session.GetTimelineProperties();
+                var timeline = session.Timeline;
                 if (timeline == null) return;
 
-                duration = timeline.EndTime - timeline.StartTime;
-                position = timeline.Position - timeline.StartTime;
+                duration = timeline.End - timeline.Start;
+                position = timeline.Position - timeline.Start;
 
                 // SMTC reports the position as of LastUpdatedTime, which providers refresh only
                 // every few seconds (sometimes much later). Bring it to now while playing.
-                var playback = session.GetPlaybackInfo();
-                if (playback?.PlaybackStatus == GlobalSystemMediaTransportControlsSessionPlaybackStatus.Playing &&
-                    timeline.LastUpdatedTime > DateTimeOffset.MinValue)
+                var playback = session.Playback;
+                if (playback?.IsPlaying == true && timeline.LastUpdated > DateTimeOffset.MinValue)
                 {
-                    var elapsed = DateTimeOffset.Now - timeline.LastUpdatedTime;
+                    var elapsed = DateTimeOffset.Now - timeline.LastUpdated;
                     if (elapsed > TimeSpan.Zero)
                     {
-                        position += TimeSpan.FromTicks((long)(elapsed.Ticks * (playback.PlaybackRate ?? 1.0)));
+                        position += TimeSpan.FromTicks((long)(elapsed.Ticks * playback.Rate));
                     }
                 }
 
@@ -920,22 +910,18 @@ namespace EarTrumpet.DataModel
 
             try
             {
-                var session = GetCurrentSession();
-                if (session == null) return;
+                var playback = GetCurrentSession()?.Playback;
+                if (playback == null) return;
 
-                var playbackInfo = session.GetPlaybackInfo();
-                if (playbackInfo == null) return;
+                shuffleSupported = playback.CanShuffle;
+                repeatSupported = playback.CanRepeat;
 
-                var controls = playbackInfo.Controls;
-                shuffleSupported = controls.IsShuffleEnabled;
-                repeatSupported = controls.IsRepeatEnabled;
-
-                isShuffleEnabled = playbackInfo.IsShuffleActive;
+                isShuffleEnabled = playback.IsShuffleActive;
 
                 // Convert repeat mode to simple bool
-                if (playbackInfo.AutoRepeatMode.HasValue)
+                if (playback.RepeatMode.HasValue)
                 {
-                    isRepeatEnabled = playbackInfo.AutoRepeatMode.Value != Windows.Media.MediaPlaybackAutoRepeatMode.None;
+                    isRepeatEnabled = playback.RepeatMode.Value != Windows.Media.MediaPlaybackAutoRepeatMode.None;
                 }
             }
             catch (Exception ex)
@@ -954,9 +940,8 @@ namespace EarTrumpet.DataModel
                 var session = GetCurrentSession();
                 if (session == null) return;
 
-                var playbackInfo = session.GetPlaybackInfo();
-                bool currentShuffle = playbackInfo?.IsShuffleActive ?? false;
-                var _ = session.TryChangeShuffleActiveAsync(!currentShuffle);
+                bool currentShuffle = session.Playback?.IsShuffleActive ?? false;
+                var _ = session.Session.TryChangeShuffleActiveAsync(!currentShuffle);
             }
             catch (Exception ex)
             {
@@ -974,8 +959,7 @@ namespace EarTrumpet.DataModel
                 var session = GetCurrentSession();
                 if (session == null) return;
 
-                var playbackInfo = session.GetPlaybackInfo();
-                var currentMode = playbackInfo?.AutoRepeatMode ?? Windows.Media.MediaPlaybackAutoRepeatMode.None;
+                var currentMode = session.Playback?.RepeatMode ?? Windows.Media.MediaPlaybackAutoRepeatMode.None;
 
                 // Cycle: None -> List -> Track -> None
                 Windows.Media.MediaPlaybackAutoRepeatMode newMode;
@@ -992,7 +976,7 @@ namespace EarTrumpet.DataModel
                         break;
                 }
 
-                var _ = session.TryChangeAutoRepeatModeAsync(newMode);
+                var _ = session.Session.TryChangeAutoRepeatModeAsync(newMode);
             }
             catch (Exception ex)
             {
@@ -1010,8 +994,7 @@ namespace EarTrumpet.DataModel
                 var session = GetCurrentSession();
                 if (session == null) return 0;
 
-                var playbackInfo = session.GetPlaybackInfo();
-                var mode = playbackInfo?.AutoRepeatMode ?? Windows.Media.MediaPlaybackAutoRepeatMode.None;
+                var mode = session.Playback?.RepeatMode ?? Windows.Media.MediaPlaybackAutoRepeatMode.None;
 
                 switch (mode)
                 {
@@ -1040,7 +1023,7 @@ namespace EarTrumpet.DataModel
                     return _legacyService != null;
                 }
 
-                return await session.TryChangePlaybackPositionAsync(position.Ticks);
+                return await session.Session.TryChangePlaybackPositionAsync(position.Ticks);
             }
             catch (Exception ex)
             {
