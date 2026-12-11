@@ -293,9 +293,6 @@
   <data name="PrivacyPolicyText" xml:space="preserve">
     <value>Gizlilik politikası</value>
   </data>
-  <data name="PrivacyCheckboxText" xml:space="preserve">
-    <value>Çökme verisini EarTrumpet ekibine gönder</value>
-  </data>
   <data name="ActionAdditionalText" xml:space="preserve">
     <value>ve</value>
   </data>

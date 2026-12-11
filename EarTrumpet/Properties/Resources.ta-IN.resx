@@ -293,7 +293,4 @@
   <data name="PrivacyPolicyText" xml:space="preserve">
     <value>தனியுரிமைக் கொள்கை</value>
   </data>
-  <data name="PrivacyCheckboxText" xml:space="preserve">
-    <value>EarTrumpet குழுவிற்குச் செயலிழப்புத் தரவை அனுப்பவும்</value>
-  </data>
 </root>

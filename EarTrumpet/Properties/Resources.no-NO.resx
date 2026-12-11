@@ -293,9 +293,6 @@
   <data name="PrivacyPolicyText" xml:space="preserve">
     <value>Retningslinjer for personvern</value>
   </data>
-  <data name="PrivacyCheckboxText" xml:space="preserve">
-    <value>Send krasjdata til EarTrumpet-teamet</value>
-  </data>
 
   <!-- Actions add-on -->
   <data name="ActionAdditionalText" xml:space="preserve">

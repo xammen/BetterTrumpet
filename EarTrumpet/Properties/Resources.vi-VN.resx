@@ -293,9 +293,6 @@ Mở [https://eartrumpet.app/jmp/fixfonts] ngay?</value>
   <data name="PrivacyPolicyText" xml:space="preserve">
     <value>Chính sách riêng tư</value>
   </data>
-  <data name="PrivacyCheckboxText" xml:space="preserve">
-    <value>Gửi dữ liệu sự cố tới đội EarTrumpet</value>
-  </data>
   <data name="ActionAdditionalText" xml:space="preserve">
     <value>và</value>
   </data>

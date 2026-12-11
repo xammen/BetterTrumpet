@@ -292,9 +292,6 @@ Accedir a [https://eartrumpet.app/jmp/fixfonts] ara?</value>
   <data name="PrivacyPolicyText" xml:space="preserve">
     <value>Política de privacitat</value>
   </data>
-  <data name="PrivacyCheckboxText" xml:space="preserve">
-    <value>Enviar informació d'errors a l'equip de EarTrumpet</value>
-  </data>
   <data name="ActionAdditionalText" xml:space="preserve">
     <value>i</value>
   </data>

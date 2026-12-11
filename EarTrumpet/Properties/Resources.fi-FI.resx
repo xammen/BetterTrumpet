@@ -293,9 +293,6 @@ Avaa [https://eartrumpet.app/jmp/fixfonts] nyt?</value>
   <data name="PrivacyPolicyText" xml:space="preserve">
     <value>Tietosuojakäytäntö</value>
   </data>
-  <data name="PrivacyCheckboxText" xml:space="preserve">
-    <value>Lähetä kaatumistiedot EarTrumpet tiimille</value>
-  </data>
 
   <!-- Actions add-on -->
   <data name="ActionAdditionalText" xml:space="preserve">

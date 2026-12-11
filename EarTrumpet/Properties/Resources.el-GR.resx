@@ -293,9 +293,6 @@
   <data name="PrivacyPolicyText" xml:space="preserve">
     <value>Πολιτική απορρήτου</value>
   </data>
-  <data name="PrivacyCheckboxText" xml:space="preserve">
-    <value>Αποστολή δεδομένων κατάρρευσης στην ομάδα EarTrumpet</value>
-  </data>
 
   <!-- Actions add-on -->
   <data name="ActionAdditionalText" xml:space="preserve">

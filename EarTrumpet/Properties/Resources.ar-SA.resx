@@ -293,9 +293,6 @@
   <data name="PrivacyPolicyText" xml:space="preserve">
     <value>سياسة الخصوصية</value>
   </data>
-  <data name="PrivacyCheckboxText" xml:space="preserve">
-    <value>إرسال بيانات تحطم إلى فريق إيرترامبيت</value>
-  </data>
 
   <!-- Actions add-on -->
   <data name="ActionAdditionalText" xml:space="preserve">

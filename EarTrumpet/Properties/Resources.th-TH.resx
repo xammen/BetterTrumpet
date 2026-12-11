@@ -293,9 +293,6 @@
   <data name="PrivacyPolicyText" xml:space="preserve">
     <value>นโยบายความเป็นส่วนตัว</value>
   </data>
-  <data name="PrivacyCheckboxText" xml:space="preserve">
-    <value>ส่งข้อมูลการพังของแอปไปที่ทีมของ EarTrumpet</value>
-  </data>
   <data name="ActionAdditionalText" xml:space="preserve">
     <value>และ</value>
   </data>

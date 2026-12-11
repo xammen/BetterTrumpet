@@ -293,9 +293,6 @@
   <data name="PrivacyPolicyText" xml:space="preserve">
     <value>Политика конфиденциальности</value>
   </data>
-  <data name="PrivacyCheckboxText" xml:space="preserve">
-    <value>Отправить данные об ошибке разработчикам EarTrumpet</value>
-  </data>
   <data name="ActionAdditionalText" xml:space="preserve">
     <value>и</value>
   </data>

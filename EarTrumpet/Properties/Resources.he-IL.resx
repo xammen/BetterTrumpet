@@ -293,9 +293,6 @@
   <data name="PrivacyPolicyText" xml:space="preserve">
     <value>מדיניות פרטיות</value>
   </data>
-  <data name="PrivacyCheckboxText" xml:space="preserve">
-    <value>שלח מידע על קריסה לצוות של EarTrumpet</value>
-  </data>
   <data name="ActionAdditionalText" xml:space="preserve">
     <value>וגם</value>
   </data>

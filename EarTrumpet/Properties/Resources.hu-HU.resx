@@ -293,7 +293,4 @@ Most megnyitja a [https://eartrumpet.app/jmp/fixfonts] fájlt?</value>
   <data name="PrivacyPolicyText" xml:space="preserve">
     <value>Adatvédelmi nyilatkozat</value>
   </data>
-  <data name="PrivacyCheckboxText" xml:space="preserve">
-    <value>Összeomlási jelentések továbbítása az EarTrumpet készítőinek</value>
-  </data>
 </root>

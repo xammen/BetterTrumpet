@@ -1653,7 +1653,7 @@ namespace EarTrumpet.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Send crash data to the EarTrumpet team.
+        ///   Looks up a localized string similar to Send an anonymous usage ping.
         /// </summary>
         public static string PrivacyCheckboxText {
             get {
@@ -3110,15 +3110,6 @@ namespace EarTrumpet.Properties {
         public static string OnboardingSubtitlePrivacy {
             get { return ResourceManager.GetString("OnboardingSubtitlePrivacy", resourceCulture); }
         }
-        public static string OnboardingCrashReports {
-            get { return ResourceManager.GetString("OnboardingCrashReports", resourceCulture); }
-        }
-        public static string OnboardingCrashReportsDesc {
-            get { return ResourceManager.GetString("OnboardingCrashReportsDesc", resourceCulture); }
-        }
-        public static string OnboardingCrashReportsInfo {
-            get { return ResourceManager.GetString("OnboardingCrashReportsInfo", resourceCulture); }
-        }
         public static string OnboardingTelemetryValueTitle {
             get { return ResourceManager.GetString("OnboardingTelemetryValueTitle", resourceCulture); }
         }
@@ -3217,9 +3208,6 @@ namespace EarTrumpet.Properties {
         }
         public static string OnboardingDone {
             get { return ResourceManager.GetString("OnboardingDone", resourceCulture); }
-        }
-        public static string OnboardingTelemetryReassurance {
-            get { return ResourceManager.GetString("OnboardingTelemetryReassurance", resourceCulture); }
         }
         public static string UpdateTextInstalling {
             get { return ResourceManager.GetString("UpdateTextInstalling", resourceCulture); }

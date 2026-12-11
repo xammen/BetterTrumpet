@@ -498,7 +498,7 @@ Open [https://eartrumpet.app/jmp/fixfonts] now?</value>
     <value>Privacy policy</value>
   </data>
   <data name="PrivacyCheckboxText" xml:space="preserve">
-    <value>Send crash data to help improve BetterTrumpet</value>
+    <value>Send an anonymous usage ping</value>
   </data>
   <data name="ActionAdditionalText" xml:space="preserve">
     <value>and</value>
@@ -1417,12 +1417,6 @@ Open [https://eartrumpet.app/jmp/fixfonts] now?</value>
   <data name="SettingsAboutSubtitle" xml:space="preserve">
     <value>Version info, telemetry, and diagnostics.</value>
   </data>
-  <data name="SettingsSendDiagnostics" xml:space="preserve">
-    <value>Send diagnostic data to improve BetterTrumpet</value>
-  </data>
-  <data name="SettingsSendDiagnosticsDesc" xml:space="preserve">
-    <value>Send anonymous crash reports and usage statistics. No personal data is collected.</value>
-  </data>
   <data name="DiagnosticsExportSuccessTitle" xml:space="preserve">
     <value>Diagnostic report ready</value>
   </data>
@@ -1532,7 +1526,7 @@ Details: {0}</value>
     <value>Install update</value>
   </data>
   <data name="SettingsTelemetryDesc" xml:space="preserve">
-    <value>Send anonymous crash reports and usage statistics to improve BetterTrumpet. No personal data is collected.</value>
+    <value>Once per launch, sends a random install ID, the app version, the Windows version and the time to bettertrumpet.com. Nothing else is sent.</value>
   </data>
   <data name="SettingsTelemetryEnabled" xml:space="preserve">
     <value>Enabled</value>
@@ -1663,28 +1657,19 @@ Details: {0}</value>
     <value>Privacy</value>
   </data>
   <data name="OnboardingSubtitlePrivacy" xml:space="preserve">
-    <value>Crash reports are technical only, and they are what let us fix real bugs faster.</value>
-  </data>
-  <data name="OnboardingCrashReports" xml:space="preserve">
-    <value>Crash reports</value>
-  </data>
-  <data name="OnboardingCrashReportsDesc" xml:space="preserve">
-    <value>Recommended for crash, bug, and memory leak diagnostics</value>
-  </data>
-  <data name="OnboardingCrashReportsInfo" xml:space="preserve">
-    <value>This helps us fix bugs without ever collecting private data.</value>
+    <value>Choose whether BetterTrumpet sends one anonymous ping per launch.</value>
   </data>
   <data name="OnboardingTelemetryValueTitle" xml:space="preserve">
-    <value>Help us catch crashes and memory leaks</value>
+    <value>Help us count active installs</value>
   </data>
   <data name="OnboardingTelemetryValueDesc" xml:space="preserve">
-    <value>These reports include technical diagnostics such as stack traces, OS version, and app state. We never sell your data.</value>
+    <value>Each launch sends a random install ID, the app version and the Windows version. No crash data, no personal data.</value>
   </data>
   <data name="OnboardingTelemetryConfirmTitle" xml:space="preserve">
-    <value>Disable crash reports?</value>
+    <value>Turn off the usage ping?</value>
   </data>
   <data name="OnboardingTelemetryConfirmDesc" xml:space="preserve">
-    <value>Keeping them on helps us fix crashes, bugs, and memory leaks in live builds. Reports are used only to improve BetterTrumpet.</value>
+    <value>The ping only tells us how many people run each version. You can turn it back on in Settings &gt; Privacy.</value>
   </data>
   <data name="OnboardingTelemetryKeepEnabled" xml:space="preserve">
     <value>Keep enabled</value>
@@ -1772,9 +1757,6 @@ Details: {0}</value>
   </data>
   <data name="OnboardingDone" xml:space="preserve">
     <value>Done!</value>
-  </data>
-  <data name="OnboardingTelemetryReassurance" xml:space="preserve">
-    <value>We understand. We never sell your data — crash reports only contain technical info (stack traces, OS version) to help us fix bugs and optimize performance.</value>
   </data>
   <data name="UpdateTextInstalling" xml:space="preserve">
     <value>Installing update...</value>

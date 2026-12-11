@@ -293,7 +293,4 @@
   <data name="PrivacyPolicyText" xml:space="preserve">
     <value>개인정보 취급방침</value>
   </data>
-  <data name="PrivacyCheckboxText" xml:space="preserve">
-    <value>EarTrumpet 팀에게 오류 데이터 전송</value>
-  </data>
 </root>

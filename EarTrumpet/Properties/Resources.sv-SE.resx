@@ -293,9 +293,6 @@
   <data name="PrivacyPolicyText" xml:space="preserve">
     <value>Integritetspolicy</value>
   </data>
-  <data name="PrivacyCheckboxText" xml:space="preserve">
-    <value>Skicka kraschdata till EarTrumpet-teamet</value>
-  </data>
   <data name="ActionAdditionalText" xml:space="preserve">
     <value>och</value>
   </data>

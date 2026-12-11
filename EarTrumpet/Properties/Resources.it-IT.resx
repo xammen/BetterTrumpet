@@ -293,9 +293,6 @@ Aprire [https://eartrumpet.app/jmp/fixfonts] ora?</value>
   <data name="PrivacyPolicyText" xml:space="preserve">
     <value>Informativa sulla privacy</value>
   </data>
-  <data name="PrivacyCheckboxText" xml:space="preserve">
-    <value>Invia i dati sugli arresti anomali al team EarTrumpet</value>
-  </data>
   <data name="ActionAdditionalText" xml:space="preserve">
     <value>e</value>
   </data>

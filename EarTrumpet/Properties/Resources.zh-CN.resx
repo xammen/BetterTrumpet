@@ -293,9 +293,6 @@
   <data name="PrivacyPolicyText" xml:space="preserve">
     <value>隐私政策</value>
   </data>
-  <data name="PrivacyCheckboxText" xml:space="preserve">
-    <value>发送崩溃数据以帮助改进 BetterTrumpet</value>
-  </data>
   <data name="ActionAdditionalText" xml:space="preserve">
     <value>和</value>
   </data>
@@ -1346,12 +1343,6 @@
   <data name="SettingsAboutSubtitle" xml:space="preserve">
     <value>版本信息、遥测和诊断。</value>
   </data>
-  <data name="SettingsSendDiagnostics" xml:space="preserve">
-    <value>发送诊断数据以改进 BetterTrumpet</value>
-  </data>
-  <data name="SettingsSendDiagnosticsDesc" xml:space="preserve">
-    <value>发送匿名崩溃报告和使用统计。不收集任何个人数据。</value>
-  </data>
   <data name="DiagnosticsExportSuccessTitle" xml:space="preserve">
     <value>诊断报告已就绪</value>
   </data>
@@ -1408,9 +1399,6 @@
   </data>
   <data name="SettingsInstallUpdate" xml:space="preserve">
     <value>安装更新</value>
-  </data>
-  <data name="SettingsTelemetryDesc" xml:space="preserve">
-    <value>发送匿名崩溃报告和使用统计以改进 BetterTrumpet。不收集任何个人数据。</value>
   </data>
   <data name="SettingsTelemetryEnabled" xml:space="preserve">
     <value>已启用</value>
@@ -1538,30 +1526,6 @@
   <data name="OnboardingPrivacy" xml:space="preserve">
     <value>隐私</value>
   </data>
-  <data name="OnboardingSubtitlePrivacy" xml:space="preserve">
-    <value>崩溃报告仅包含技术信息，它们帮助我们更快修复真实 Bug。</value>
-  </data>
-  <data name="OnboardingCrashReports" xml:space="preserve">
-    <value>崩溃报告</value>
-  </data>
-  <data name="OnboardingCrashReportsDesc" xml:space="preserve">
-    <value>推荐用于崩溃、Bug 和内存泄漏诊断</value>
-  </data>
-  <data name="OnboardingCrashReportsInfo" xml:space="preserve">
-    <value>这帮助我们修复 Bug，且绝不收集私人数据。</value>
-  </data>
-  <data name="OnboardingTelemetryValueTitle" xml:space="preserve">
-    <value>帮助我们捕获崩溃和内存泄漏</value>
-  </data>
-  <data name="OnboardingTelemetryValueDesc" xml:space="preserve">
-    <value>这些报告包含技术诊断信息，如堆栈跟踪、操作系统版本和应用状态。我们绝不会出售你的数据。</value>
-  </data>
-  <data name="OnboardingTelemetryConfirmTitle" xml:space="preserve">
-    <value>禁用崩溃报告？</value>
-  </data>
-  <data name="OnboardingTelemetryConfirmDesc" xml:space="preserve">
-    <value>保持启用可帮助我们在正式版本中修复崩溃、Bug 和内存泄漏。报告仅用于改进 BetterTrumpet。</value>
-  </data>
   <data name="OnboardingTelemetryKeepEnabled" xml:space="preserve">
     <value>保持启用</value>
   </data>
@@ -1648,9 +1612,6 @@
   </data>
   <data name="OnboardingDone" xml:space="preserve">
     <value>完成！</value>
-  </data>
-  <data name="OnboardingTelemetryReassurance" xml:space="preserve">
-    <value>我们理解。我们绝不会出售你的数据——崩溃报告仅包含技术信息（堆栈跟踪、操作系统版本），帮助我们修复 Bug 和优化性能。</value>
   </data>
   <data name="UpdateTextDownloading" xml:space="preserve">
     <value>正在下载更新...</value>

@@ -293,9 +293,6 @@ Deschide [https://eartrumpet.app/jmp/fixfonts] acum?</value>
   <data name="PrivacyPolicyText" xml:space="preserve">
     <value>Politica de confidențialitate</value>
   </data>
-  <data name="PrivacyCheckboxText" xml:space="preserve">
-    <value>Trimite datele de eroare echipei EarTrumpet</value>
-  </data>
   <data name="ActionAdditionalText" xml:space="preserve">
     <value>şi</value>
   </data>

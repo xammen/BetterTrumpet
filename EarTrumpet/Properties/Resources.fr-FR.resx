@@ -483,7 +483,7 @@ Voulez-vous ouvrir [https://eartrumpet.app/jmp/fixfonts] maintenant?</value>
     <value>Politique de confidentialité</value>
   </data>
   <data name="PrivacyCheckboxText" xml:space="preserve">
-    <value>Envoyer les données de diagnostic pour améliorer BetterTrumpet</value>
+    <value>Envoyer un ping d'utilisation anonyme</value>
   </data>
   <data name="ActionAdditionalText" xml:space="preserve">
     <value>et</value>
@@ -1351,12 +1351,6 @@ Voulez-vous ouvrir [https://eartrumpet.app/jmp/fixfonts] maintenant?</value>
   <data name="SettingsAboutSubtitle" xml:space="preserve">
     <value>Informations, télémétrie et diagnostics.</value>
   </data>
-  <data name="SettingsSendDiagnostics" xml:space="preserve">
-    <value>Envoyer les données de diagnostic pour améliorer BetterTrumpet</value>
-  </data>
-  <data name="SettingsSendDiagnosticsDesc" xml:space="preserve">
-    <value>Rapports de crash anonymes et statistiques d'utilisation. Aucune donnée personnelle collectée.</value>
-  </data>
   <data name="DiagnosticsExportSuccessTitle" xml:space="preserve">
     <value>Rapport de diagnostic prêt</value>
   </data>
@@ -1466,7 +1460,7 @@ Détails : {0}</value>
     <value>Mettre à jour</value>
   </data>
   <data name="SettingsTelemetryDesc" xml:space="preserve">
-    <value>Envoyer des rapports de crash anonymes et des statistiques d'utilisation pour améliorer BetterTrumpet. Aucune donnée personnelle n'est collectée.</value>
+    <value>À chaque lancement, envoie un identifiant d'installation aléatoire, la version de l'app, la version de Windows et l'heure à bettertrumpet.com. Rien d'autre n'est envoyé.</value>
   </data>
   <data name="SettingsTelemetryEnabled" xml:space="preserve">
     <value>Activé</value>
@@ -1597,28 +1591,19 @@ Détails : {0}</value>
     <value>Confidentialité</value>
   </data>
   <data name="OnboardingSubtitlePrivacy" xml:space="preserve">
-    <value>Les rapports de crash sont techniques, et ils nous permettent de corriger les vrais bugs plus vite.</value>
-  </data>
-  <data name="OnboardingCrashReports" xml:space="preserve">
-    <value>Rapports de crash</value>
-  </data>
-  <data name="OnboardingCrashReportsDesc" xml:space="preserve">
-    <value>Recommandé pour diagnostiquer crashs, bugs et fuites mémoire</value>
-  </data>
-  <data name="OnboardingCrashReportsInfo" xml:space="preserve">
-    <value>Cela nous aide à corriger les bugs sans jamais collecter de données privées.</value>
+    <value>Choisissez si BetterTrumpet envoie un ping anonyme à chaque lancement.</value>
   </data>
   <data name="OnboardingTelemetryValueTitle" xml:space="preserve">
-    <value>Aidez-nous à repérer crashs et fuites mémoire</value>
+    <value>Aidez-nous à compter les installations actives</value>
   </data>
   <data name="OnboardingTelemetryValueDesc" xml:space="preserve">
-    <value>Ces rapports contiennent des diagnostics techniques comme les stack traces, la version Windows et l'état de l'app. Nous ne revendons aucune donnée.</value>
+    <value>Chaque lancement envoie un identifiant d'installation aléatoire, la version de l'app et la version de Windows. Aucune donnée de plantage, aucune donnée personnelle.</value>
   </data>
   <data name="OnboardingTelemetryConfirmTitle" xml:space="preserve">
-    <value>Désactiver les rapports de crash ?</value>
+    <value>Désactiver le ping d'utilisation ?</value>
   </data>
   <data name="OnboardingTelemetryConfirmDesc" xml:space="preserve">
-    <value>Les garder actifs nous aide à corriger les crashs, bugs et fuites mémoire dans les versions publiques. Les rapports servent uniquement à améliorer BetterTrumpet.</value>
+    <value>Le ping nous dit seulement combien de personnes utilisent chaque version. Vous pourrez le réactiver dans Paramètres &gt; Confidentialité.</value>
   </data>
   <data name="OnboardingTelemetryKeepEnabled" xml:space="preserve">
     <value>Garder activé</value>
@@ -1706,9 +1691,6 @@ Détails : {0}</value>
   </data>
   <data name="OnboardingDone" xml:space="preserve">
     <value>C'est fait !</value>
-  </data>
-  <data name="OnboardingTelemetryReassurance" xml:space="preserve">
-    <value>On comprend. Nous ne vendons aucune donnée — les rapports de crash contiennent uniquement des infos techniques (stack traces, version OS) pour corriger les bugs et optimiser les performances.</value>
   </data>
   <data name="UpdateTextInstalling" xml:space="preserve">
     <value>Installation de la mise à jour...</value>

@@ -293,9 +293,6 @@
   <data name="PrivacyPolicyText" xml:space="preserve">
     <value>隱私權政策</value>
   </data>
-  <data name="PrivacyCheckboxText" xml:space="preserve">
-    <value>傳送當機資料以協助改進 BetterTrumpet</value>
-  </data>
   <data name="ActionAdditionalText" xml:space="preserve">
     <value>且</value>
   </data>
@@ -1346,12 +1343,6 @@
   <data name="SettingsAboutSubtitle" xml:space="preserve">
     <value>版本資訊、遙測和診斷。</value>
   </data>
-  <data name="SettingsSendDiagnostics" xml:space="preserve">
-    <value>傳送診斷資料以改進 BetterTrumpet</value>
-  </data>
-  <data name="SettingsSendDiagnosticsDesc" xml:space="preserve">
-    <value>傳送匿名當機報告和使用統計。不收集任何個人資料。</value>
-  </data>
   <data name="DiagnosticsExportSuccessTitle" xml:space="preserve">
     <value>診斷報告已就緒</value>
   </data>
@@ -1408,9 +1399,6 @@
   </data>
   <data name="SettingsInstallUpdate" xml:space="preserve">
     <value>安裝更新</value>
-  </data>
-  <data name="SettingsTelemetryDesc" xml:space="preserve">
-    <value>傳送匿名當機報告和使用統計以改進 BetterTrumpet。不收集任何個人資料。</value>
   </data>
   <data name="SettingsTelemetryEnabled" xml:space="preserve">
     <value>已啟用</value>
@@ -1538,30 +1526,6 @@
   <data name="OnboardingPrivacy" xml:space="preserve">
     <value>隱私</value>
   </data>
-  <data name="OnboardingSubtitlePrivacy" xml:space="preserve">
-    <value>當機報告僅包含技術資訊，它們幫助我們更快修復真實 Bug。</value>
-  </data>
-  <data name="OnboardingCrashReports" xml:space="preserve">
-    <value>當機報告</value>
-  </data>
-  <data name="OnboardingCrashReportsDesc" xml:space="preserve">
-    <value>推薦用於當機、Bug 和記憶體洩漏診斷</value>
-  </data>
-  <data name="OnboardingCrashReportsInfo" xml:space="preserve">
-    <value>這幫助我們修復 Bug，且絕不收集私人資料。</value>
-  </data>
-  <data name="OnboardingTelemetryValueTitle" xml:space="preserve">
-    <value>幫助我們捕獲當機和記憶體洩漏</value>
-  </data>
-  <data name="OnboardingTelemetryValueDesc" xml:space="preserve">
-    <value>這些報告包含技術診斷資訊，如堆疊追蹤、作業系統版本和應用程式狀態。我們絕不會出售你的資料。</value>
-  </data>
-  <data name="OnboardingTelemetryConfirmTitle" xml:space="preserve">
-    <value>停用當機報告？</value>
-  </data>
-  <data name="OnboardingTelemetryConfirmDesc" xml:space="preserve">
-    <value>保持啟用可幫助我們在正式版本中修復當機、Bug 和記憶體洩漏。報告僅用於改進 BetterTrumpet。</value>
-  </data>
   <data name="OnboardingTelemetryKeepEnabled" xml:space="preserve">
     <value>保持啟用</value>
   </data>
@@ -1648,9 +1612,6 @@
   </data>
   <data name="OnboardingDone" xml:space="preserve">
     <value>完成！</value>
-  </data>
-  <data name="OnboardingTelemetryReassurance" xml:space="preserve">
-    <value>我們理解。我們絕不會出售你的資料——當機報告僅包含技術資訊（堆疊追蹤、作業系統版本），幫助我們修復 Bug 和最佳化效能。</value>
   </data>
   <data name="UpdateTextDownloading" xml:space="preserve">
     <value>正在下載更新...</value>

@@ -12,7 +12,7 @@ namespace EarTrumpet.DataModel
     /// <summary>
     /// Anonymous usage telemetry service.
     /// Sends a single "app_start" ping to track active installations.
-    /// Respects user opt-out via Settings → About → "Help improve BetterTrumpet".
+    /// Respects user opt-out via Settings → Privacy & data → "Send an anonymous usage ping".
     /// </summary>
     public class TelemetryService
     {

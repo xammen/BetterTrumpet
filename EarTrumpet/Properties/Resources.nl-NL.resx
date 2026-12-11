@@ -293,9 +293,6 @@ Wil je [https://eartrumpet.app/jmp/fixfonts] openen om het probleem op te lossen
   <data name="PrivacyPolicyText" xml:space="preserve">
     <value>Privacybeleid</value>
   </data>
-  <data name="PrivacyCheckboxText" xml:space="preserve">
-    <value>Stuur foutgegevens naar het EarTrumpet-team</value>
-  </data>
   <data name="ActionAdditionalText" xml:space="preserve">
     <value>en</value>
   </data>

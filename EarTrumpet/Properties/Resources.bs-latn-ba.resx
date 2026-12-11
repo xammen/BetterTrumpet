@@ -293,9 +293,6 @@ Otvoriti [https://eartrumpet.app/jmp/fixfonts] sad?</value>
   <data name="PrivacyPolicyText" xml:space="preserve">
     <value>Pravila o privatnosti</value>
   </data>
-  <data name="PrivacyCheckboxText" xml:space="preserve">
-    <value>Pošalji podatke o rušenju EarTrumpet timu</value>
-  </data>
   <data name="ActionAdditionalText" xml:space="preserve">
     <value>i</value>
   </data>
