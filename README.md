@@ -30,6 +30,7 @@
   <a href="#features">Features</a> ·
   <a href="#cli">CLI</a> ·
   <a href="#privacy">Privacy</a> ·
+  <a href="#code-signing-policy">Code signing</a> ·
   <a href="#build-from-source">Build</a> ·
   <a href="#community">Community</a>
 </p>
@@ -58,7 +59,7 @@ It started as a fork of [EarTrumpet](https://github.com/File-New-Project/EarTrum
 
 Requires Windows 10 (1809 or later) or Windows 11. The settings window uses the Microsoft Edge WebView2 runtime, which ships with Windows 11 and up-to-date Windows 10.
 
-> **Windows Defender or SmartScreen complaining?** The builds aren't code-signed yet, so new releases sometimes trip a machine-learning heuristic (a false positive). Each release ships a `release-checksums-X.Y.Z.txt` so you can check the SHA-256 of what you downloaded. Signing is on the way, see the [code signing policy](#code-signing-policy).
+> **Windows Defender or SmartScreen complaining?** The builds aren't code-signed yet, so new releases sometimes trip a machine-learning heuristic (a false positive). Each release ships a `release-checksums-X.Y.Z.txt` so you can check the SHA-256 of what you downloaded. Signing is on the way, see the [code signing policy](#code-signing-policy). Once signing is active, Windows release binaries will be signed through this policy.
 
 ## Features
 
@@ -186,12 +187,13 @@ The app lands in `Build\Release\BetterTrumpet.exe`. `build-portable.ps1` makes t
 
 Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
 
+- **Authors:** [xammen](https://github.com/xammen)
 - **Committers and reviewers:** [xammen](https://github.com/xammen)
 - **Approvers:** [xammen](https://github.com/xammen)
 
-Contributions from others (pull requests) are reviewed by xammen before merge. Release binaries are built by [GitHub Actions](.github/workflows/build.yml) from this repository.
+Contributions from others (pull requests) are reviewed by xammen before merge. Release binaries are built by [GitHub Actions](.github/workflows/build.yml) from this repository. Each signing request is manually approved by an approver before signing. Only BetterTrumpet's own binaries are signed; bundled third-party runtime files keep their original signatures.
 
-Privacy: see [PRIVACY.md](PRIVACY.md).
+Privacy: see [PRIVACY.md](PRIVACY.md). Full policy: [bettertrumpet.com/code-signing](https://bettertrumpet.com/code-signing).
 
 ## Community
 
