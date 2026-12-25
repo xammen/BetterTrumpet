@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   build:
@@ -48,7 +49,38 @@ jobs:
             if (-not (Test-Path $file)) { throw "Missing $file" }
           }
 
-      # Code signing of BetterTrumpet.exe and BetterTrumpet.dll goes here, before packaging.
+      - name: Upload app binaries for signing
+        id: upload-app-binaries
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: BetterTrumpet-app-binaries
+          if-no-files-found: error
+          path: |
+            Build/Release/BetterTrumpet.exe
+            Build/Release/BetterTrumpet.dll
+
+      - name: Sign app binaries
+        uses: signpath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb # v3.3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: 95420f69-6d9a-45bb-ad35-3ea4cc5eb47e
+          project-slug: BetterTrumpet
+          signing-policy-slug: test-signing
+          artifact-configuration-slug: app-binaries
+          github-artifact-id: ${{ steps.upload-app-binaries.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: Build\Release
+
+      - name: Verify app binary signatures
+        run: |
+          foreach ($file in 'Build\Release\BetterTrumpet.exe', 'Build\Release\BetterTrumpet.dll') {
+            $signature = Get-AuthenticodeSignature $file
+            $signed = [bool]$signature.SignerCertificate -and ($signature.Status -ne 'NotSigned')
+            if (-not $signed) {
+              throw "$file is not signed (Status=$($signature.Status))"
+            }
+            Write-Host "$file Status=$($signature.Status) Signer=$($signature.SignerCertificate.Subject)"
+          }
 
       - name: Package portable zip
         run: powershell -ExecutionPolicy Bypass -File build-portable.ps1
@@ -59,7 +91,36 @@ jobs:
           & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" installer.iss
           if ($LASTEXITCODE -ne 0) { throw "ISCC failed with exit code $LASTEXITCODE" }
 
-      # Code signing of the setup exe goes here, before checksums.
+      - name: Upload installer for signing
+        id: upload-installer
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: BetterTrumpet-installer
+          if-no-files-found: error
+          path: dist/BetterTrumpet-${{ steps.version.outputs.version }}-setup.exe
+
+      - name: Sign installer
+        uses: signpath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb # v3.3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: 95420f69-6d9a-45bb-ad35-3ea4cc5eb47e
+          project-slug: BetterTrumpet
+          signing-policy-slug: test-signing
+          artifact-configuration-slug: installer
+          github-artifact-id: ${{ steps.upload-installer.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: dist
+
+      - name: Verify installer signature
+        run: |
+          $version = '${{ steps.version.outputs.version }}'
+          $file = "dist\BetterTrumpet-$version-setup.exe"
+          $signature = Get-AuthenticodeSignature $file
+          $signed = [bool]$signature.SignerCertificate -and ($signature.Status -ne 'NotSigned')
+          if (-not $signed) {
+            throw "$file is not signed (Status=$($signature.Status))"
+          }
+          Write-Host "$file Status=$($signature.Status) Signer=$($signature.SignerCertificate.Subject)"
 
       - name: Write checksums
         run: |
