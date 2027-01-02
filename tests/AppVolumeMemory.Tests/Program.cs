@@ -20,6 +20,13 @@ internal static class Program
             Check(Desktop(@"c:\one\game.exe") != Desktop(@"c:\two\game.exe"));
             Check(Desktop(@"c:\riot\LeagueClient.exe") != Desktop(@"c:\riot\Game\League of Legends.exe"));
         });
+        Test("an app that updates into a new versioned folder keeps its volume", () =>
+        {
+            Equal(Desktop(@"C:\Users\me\AppData\Local\Discord\app-1.0.9180\Discord.exe"),
+                Desktop(@"C:\Users\me\AppData\Local\Discord\app-1.0.9200\Discord.exe"));
+            Check(Desktop(@"c:\discord\app-1.0.1\discord.exe") != Desktop(@"c:\slack\app-1.0.1\discord.exe"));
+            Check(Desktop(@"c:\app-one\game.exe") != Desktop(@"c:\app-two\game.exe"));
+        });
         Test("packaged identity survives package version changes", () =>
         {
             Equal(AppVolumeMemory.CreateKey(false, "package_v1", "family!app", "package_v1"),

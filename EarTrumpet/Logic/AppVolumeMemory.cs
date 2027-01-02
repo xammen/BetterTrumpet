@@ -1,4 +1,5 @@
 using System;
+using System.Text.RegularExpressions;
 
 namespace EarTrumpet.Logic
 {
@@ -19,6 +20,9 @@ namespace EarTrumpet.Logic
     /// </summary>
     public sealed class AppVolumeMemory
     {
+        // Discord, Slack and other Squirrel apps install every update in a new "app-1.2.3" folder.
+        private static readonly Regex s_versionedFolder = new Regex(@"\\app-\d[^\\]*\\", RegexOptions.CultureInvariant);
+
         private readonly IAppVolumeStore _store;
         private readonly Func<bool> _isEnabled;
         private readonly ProcessClaims _launches;
@@ -44,9 +48,13 @@ namespace EarTrumpet.Logic
                 kind = "fallback:";
             }
 
-            return string.IsNullOrWhiteSpace(identity)
-                ? null
-                : kind + identity.Trim().Replace('/', '\\').ToLowerInvariant();
+            if (string.IsNullOrWhiteSpace(identity))
+            {
+                return null;
+            }
+
+            identity = identity.Trim().Replace('/', '\\').ToLowerInvariant();
+            return kind + (isDesktopApp ? s_versionedFolder.Replace(identity, @"\app\") : identity);
         }
 
         public void Remember(string appKey, float volume)

@@ -2379,4 +2379,22 @@ Détails : {0}</value>
   <data name="WebSettingsLanguageSystem" xml:space="preserve">
     <value>Comme Windows</value>
   </data>
+  <data name="AboutDeveloper" xml:space="preserve">
+    <value>Développé par xammen</value>
+  </data>
+  <data name="AboutFork" xml:space="preserve">
+    <value>Fork d’EarTrumpet (merci pour votre super travail !)</value>
+  </data>
+  <data name="CheckForUpdatesText" xml:space="preserve">
+    <value>Rechercher des mises à jour</value>
+  </data>
+  <data name="CheckingForUpdatesText" xml:space="preserve">
+    <value>Recherche de mises à jour...</value>
+  </data>
+  <data name="UpdateAvailableText" xml:space="preserve">
+    <value>Mise à jour disponible : {0}</value>
+  </data>
+  <data name="NoUpdatesAvailableText" xml:space="preserve">
+    <value>Vous êtes à jour !</value>
+  </data>
 </root>

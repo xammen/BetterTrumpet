@@ -1,4 +1,5 @@
-﻿using EarTrumpet.Interop;
+﻿using EarTrumpet.Extensions;
+using EarTrumpet.Interop;
 using System;
 using System.Diagnostics;
 using System.IO;
@@ -77,6 +78,10 @@ namespace EarTrumpet.DataModel.AppInformation.Internal
 
                 var shellItem = Shell32.SHCreateItemInKnownFolder(FolderIds.AppsFolder, Shell32.KF_FLAG_DONT_VERIFY, appId, typeof(IShellItem2).GUID);
                 DisplayName = shellItem.GetString(ref PropertyKeys.PKEY_ItemNameDisplay);
+            }
+            catch (COMException ex) when (ex.Is(HRESULT.ERROR_NOT_FOUND))
+            {
+                // Normal for an app without a Start menu entry: the name comes from its window or exe.
             }
             catch (COMException ex)
             {
