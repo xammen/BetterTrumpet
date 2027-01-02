@@ -32,6 +32,12 @@ namespace EarTrumpet.UI.Views
                 EarTrumpet.Properties.Resources.ChangelogSubtitle,
                 App.PackageVersion);
 
+            // After an update the installer starts us in the background, where this would open behind
+            // the window in use and never be seen. Stay on top until the first click or Close.
+            Topmost = true;
+            PreviewMouseDown += (_, __) => Topmost = false;
+            ContentRendered += (_, __) => Trace.WriteLine($"ChangelogWindow: Shown, ButterSmooth={showButterSmooth}");
+
             if (!showButterSmooth)
             {
                 ButterSmoothCard.Visibility = Visibility.Collapsed;
@@ -42,22 +48,9 @@ namespace EarTrumpet.UI.Views
             }
         }
 
-        // ButterSmooth runs on 64-bit Intel/AMD Windows 11 only, and there is no point in
-        // announcing it to someone who is already using it.
-        public static bool CanRunButterSmooth()
-        {
-            if (Environment.OSVersion.Version.Build < 22000 || RuntimeInformation.OSArchitecture != Architecture.X64)
-            {
-                return false;
-            }
-
-            var running = Process.GetProcessesByName("ButterSmooth");
-            foreach (var process in running)
-            {
-                process.Dispose();
-            }
-            return running.Length == 0;
-        }
+        // ButterSmooth runs on 64-bit Intel/AMD Windows 11 only.
+        public static bool CanRunButterSmooth() =>
+            Environment.OSVersion.Version.Build >= 22000 && RuntimeInformation.OSArchitecture == Architecture.X64;
 
         private void TurnButterOnce()
         {
