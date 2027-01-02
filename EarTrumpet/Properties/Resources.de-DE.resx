@@ -1644,7 +1644,7 @@ Details: {0}</value>
     <value>Aktualisieren (v{0})</value>
   </data>
   <data name="ChangelogTitle" xml:space="preserve">
-    <value>BetterTrumpet ist auf dem neuesten Stand</value>
+    <value>BetterTrumpet ist aktuell</value>
   </data>
   <data name="ChangelogSubtitle" xml:space="preserve">
     <value>Version {0} ist jetzt installiert.</value>

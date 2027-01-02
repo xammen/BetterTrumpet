@@ -1647,7 +1647,7 @@
     <value>バージョン {0} がインストールされました。</value>
   </data>
   <data name="ChangelogThanks" xml:space="preserve">
-    <value>ダウンロード数が 30,000 を超えました。ありがとうございます!</value>
+    <value>30,000 ダウンロードを突破。ありがとう！</value>
   </data>
   <data name="ChangelogReadLetter" xml:space="preserve">
     <value>私からの手紙を読む</value>

@@ -93,6 +93,7 @@
                         <TextBlock Text="{x:Static resx:Resources.ChangelogTitle}"
                                    FontFamily="Segoe UI Variable Display, Segoe UI"
                                    FontSize="20"
+                                   TextWrapping="Wrap"
                                    FontWeight="SemiBold"
                                    Foreground="{StaticResource OnboardingText}"/>
                         <TextBlock x:Name="VersionMessage"
