@@ -216,24 +216,24 @@ namespace EarTrumpet.DataModel.WindowsAudio.Internal
         /// </summary>
         internal void ApplyRememberedVolume(bool isNewStream)
         {
-            if (_volumeMemoryKey == null || State == SessionState.Expired ||
-                !_volumeMemory.TryRecallForLaunch(_volumeMemoryKey, ProcessId, isNewStream, out var rememberedVolume))
-            {
-                return;
-            }
-
-            // App rules come first. The flyout applies Lock, Launch and folder defaults only when an
-            // app first appears, not when a new process joins an app already shown, so restoring
-            // here would leave that process at the remembered volume instead of the rule's.
-            if (App.Settings != null &&
-                (App.Settings.GetAppRule(ExeName)?.HasVolumeRule == true || App.Settings.TryGetFolderVolume(AppId, out _)))
-            {
-                Trace.WriteLine($"AudioDeviceSession RestoreRememberedVolume skipped, app rule {ExeName} pid={ProcessId}");
-                return;
-            }
-
             try
             {
+                if (_volumeMemoryKey == null || State == SessionState.Expired ||
+                    !_volumeMemory.TryRecallForLaunch(_volumeMemoryKey, ProcessId, isNewStream, out var rememberedVolume))
+                {
+                    return;
+                }
+
+                // App rules come first. The flyout applies Lock, Launch and folder defaults only when an
+                // app first appears, not when a new process joins an app already shown, so restoring
+                // here would leave that process at the remembered volume instead of the rule's.
+                if (App.Settings != null &&
+                    (App.Settings.GetAppRule(ExeName)?.HasVolumeRule == true || App.Settings.TryGetFolderVolume(AppId, out _)))
+                {
+                    Trace.WriteLine($"AudioDeviceSession RestoreRememberedVolume skipped, app rule {ExeName} pid={ProcessId}");
+                    return;
+                }
+
                 Trace.WriteLine($"AudioDeviceSession RestoreRememberedVolume {ExeName} pid={ProcessId} volume={rememberedVolume}");
                 // Automatic context: no undo step, no re-save, mute state untouched.
                 SetVolumeScalar(rememberedVolume, AutomaticVolumeWriteContext.Id, updateMute: false);
