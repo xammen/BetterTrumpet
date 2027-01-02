@@ -420,7 +420,7 @@
     <value>Активная программа</value>
   </data>
   <data name="HotkeyTrigger_AddText" xml:space="preserve">
-    <value>Нажато {Hotkey}</value>
+    <value>Нажата горячая клавиша</value>
   </data>
   <data name="HotkeyTrigger_EmptyText" xml:space="preserve">
     <value>(выберите горячую клавишу)</value>

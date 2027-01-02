@@ -64,7 +64,7 @@ namespace EarTrumpet.DataModel
                     try { Directory.Delete(dir, true); } catch { }
                 }
 
-                foreach (var zip in Directory.GetFiles(temp, "BetterTrumpet-*-portable.zip"))
+                foreach (var zip in Directory.GetFiles(temp, "BetterTrumpet-*-portable*.zip"))
                 {
                     try { File.Delete(zip); } catch { }
                 }
