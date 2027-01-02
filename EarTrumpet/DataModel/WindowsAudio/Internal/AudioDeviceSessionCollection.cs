@@ -40,7 +40,6 @@ namespace EarTrumpet.DataModel.WindowsAudio.Internal
         private volatile bool _isReleased;
         private int _resyncGeneration;
         private bool _resyncActive;
-        private bool _resyncAttemptInProgress;
         private bool _pendingReactivate;
         private bool _resyncFollowUpRequested;
 
@@ -120,7 +119,6 @@ namespace EarTrumpet.DataModel.WindowsAudio.Internal
                 _isReleased = true;
                 _resyncGeneration++;
                 _resyncActive = false;
-                _resyncAttemptInProgress = false;
                 _pendingReactivate = false;
                 _resyncFollowUpRequested = false;
                 managerToUnregister = _sessionManager;
@@ -286,15 +284,12 @@ namespace EarTrumpet.DataModel.WindowsAudio.Internal
 
                 if (_resyncActive)
                 {
-                    if (_resyncAttemptInProgress)
-                    {
-                        _resyncFollowUpRequested = true;
-                    }
+                    // Never dropped: the next attempt covers it, or the loop starts a new pass on exit.
+                    _resyncFollowUpRequested = true;
                     return;
                 }
 
                 _resyncActive = true;
-                _resyncAttemptInProgress = false;
                 _resyncFollowUpRequested = false;
                 generation = ++_resyncGeneration;
                 token = _releaseCts.Token;
@@ -326,7 +321,6 @@ namespace EarTrumpet.DataModel.WindowsAudio.Internal
                             return;
                         }
 
-                        _resyncAttemptInProgress = true;
                         _resyncFollowUpRequested = false;
                         reactivate = _pendingReactivate || _sessionManager == null;
                         _pendingReactivate = false;
@@ -345,14 +339,12 @@ namespace EarTrumpet.DataModel.WindowsAudio.Internal
                         bool runFollowUp;
                         lock (_syncLock)
                         {
-                            _resyncAttemptInProgress = false;
                             if (_isReleased || generation != _resyncGeneration)
                             {
                                 return;
                             }
 
                             runFollowUp = _resyncFollowUpRequested && followUpPasses < MaxFollowUpPasses;
-                            _resyncFollowUpRequested = false;
                         }
 
                         if (runFollowUp)
@@ -368,7 +360,6 @@ namespace EarTrumpet.DataModel.WindowsAudio.Internal
 
                     lock (_syncLock)
                     {
-                        _resyncAttemptInProgress = false;
                         if (_isReleased || generation != _resyncGeneration)
                         {
                             return;
@@ -392,15 +383,25 @@ namespace EarTrumpet.DataModel.WindowsAudio.Internal
             }
             finally
             {
+                bool reschedule = false;
+                bool rescheduleReactivate = false;
                 lock (_syncLock)
                 {
                     if (generation == _resyncGeneration)
                     {
+                        // A disconnect or invalidation that arrived after the last attempt started
+                        // may have dropped sessions this pass never saw: run a fresh pass for it.
+                        reschedule = _resyncFollowUpRequested && !_isReleased;
+                        rescheduleReactivate = _pendingReactivate;
                         _resyncActive = false;
-                        _resyncAttemptInProgress = false;
                         _pendingReactivate = false;
                         _resyncFollowUpRequested = false;
                     }
+                }
+
+                if (reschedule)
+                {
+                    ScheduleResync(rescheduleReactivate);
                 }
             }
         }
