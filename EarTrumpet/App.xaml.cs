@@ -241,6 +241,7 @@ namespace EarTrumpet
             PackageName = PackageHelper.GetFamilyName(HasIdentity);
 
             Settings = new AppSettings();
+            Settings.ChooseRememberAppVolumesDefault();
             VolumeMemory = new AppVolumeMemory(
                 new SettingsAppVolumeStore(StorageFactory.GetSettings()),
                 () => Settings.RememberAppVolumes,

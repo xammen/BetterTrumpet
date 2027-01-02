@@ -1362,8 +1362,18 @@ namespace EarTrumpet
         // Off: AppVolumeMemory neither records slider changes nor restores volumes on app launch.
         public bool RememberAppVolumes
         {
-            get => _settings.Get("RememberAppVolumes", true);
+            get => _settings.Get("RememberAppVolumes", false);
             set => _settings.Set("RememberAppVolumes", value);
+        }
+
+        // On for new installs, off for people who update: their volumes must not start moving by
+        // themselves. Must run before the first launch writes hasShownFirstRun and LastSeenVersion.
+        public void ChooseRememberAppVolumesDefault()
+        {
+            if (!_settings.HasKey("RememberAppVolumes"))
+            {
+                RememberAppVolumes = !HasShownFirstRun && string.IsNullOrEmpty(LastSeenVersion);
+            }
         }
 
         public bool HasShownFirstRun
