@@ -25,11 +25,10 @@
 [Setup]
 ; One AppId for all three architectures, the value Inno derived from AppName before it was
 ; set explicitly, so existing installs keep their uninstall entry (BetterTrumpet_is1).
-; A per-user install (the default) upgrades in place across architectures: its uninstall key,
-; Run value and PATH entry live under HKCU\Software, which WOW64 does not redirect, and
-; {autopf} is {userpf} for every architecture. An all-users install does not: x86 registers
-; under HKLM\...\Wow6432Node in "Program Files (x86)", x64/arm64 under the 64-bit view in
-; "Program Files". Switching architecture on an all-users install means uninstalling first.
+; x64 and arm64 both install in 64-bit mode and upgrade each other in place. Between x86
+; (32-bit mode) and them there is no in-place upgrade: Inno keeps 32-bit and 64-bit uninstall
+; logs apart, and all-users uninstall keys live in different registry views. PrepareToInstall
+; refuses that case (OtherModeInstallExists) instead of leaving two uninstallers behind.
 AppId=BetterTrumpet
 AppName=BetterTrumpet
 AppVersion=3.5.3
@@ -98,6 +97,13 @@ english.PrivacySendPing=Send the anonymous usage ping
 french.PrivacySendPing=Envoyer le ping d'utilisation anonyme
 english.PrivacyAutoCheckUpdates=Check for updates automatically
 french.PrivacyAutoCheckUpdates=Verifier automatiquement les mises a jour
+#ifdef ArchIn64BitMode
+english.CrossArchInstalled=BetterTrumpet is already installed as the 32-bit (x86) build, which this 64-bit setup cannot upgrade in place.%n%nTo keep updating it, use the x86 setup (BetterTrumpet-version-setup.exe). To switch to the 64-bit build, uninstall BetterTrumpet first (this resets its settings), then run this setup again.
+french.CrossArchInstalled=BetterTrumpet est deja installe en version 32 bits (x86), que cette installation 64 bits ne peut pas mettre a jour.%n%nPour continuer a le mettre a jour, utilisez l'installation x86 (BetterTrumpet-version-setup.exe). Pour passer a la version 64 bits, desinstallez d'abord BetterTrumpet (ses parametres seront reinitialises), puis relancez cette installation.
+#else
+english.CrossArchInstalled=BetterTrumpet is already installed for all users as a 64-bit build, which this 32-bit (x86) setup cannot upgrade.%n%nTo update it, use the 64-bit setup (BetterTrumpet-version-setup-x64.exe or -arm64.exe). To switch to the x86 build, uninstall BetterTrumpet first, then run this setup again.
+french.CrossArchInstalled=BetterTrumpet est deja installe pour tous les utilisateurs en version 64 bits, que cette installation 32 bits (x86) ne peut pas mettre a jour.%n%nPour le mettre a jour, utilisez l'installation 64 bits (BetterTrumpet-version-setup-x64.exe ou -arm64.exe). Pour passer a la version x86, desinstallez d'abord BetterTrumpet, puis relancez cette installation.
+#endif
 
 [Files]
 Source: "{#BuildDir}\BetterTrumpet.exe"; DestDir: "{app}"; Flags: ignoreversion
@@ -207,6 +213,56 @@ begin
     Result := '<?xml version="1.0" encoding="utf-16"?><boolean>false</boolean>';
 end;
 
+#ifdef ArchIn64BitMode
+// PE machine type of an exe (0x014C for x86), or 0 when it cannot be read.
+function ExeMachine(Path: String): Integer;
+var
+  Stream: TFileStream;
+  Buf: AnsiString;
+  PeOffset: Integer;
+begin
+  Result := 0;
+  if not FileExists(Path) then
+    exit;
+  try
+    Stream := TFileStream.Create(Path, fmOpenRead or fmShareDenyNone);
+    try
+      SetLength(Buf, 4);
+      Stream.Seek($3C, soFromBeginning);
+      Stream.ReadBuffer(Buf, 4);
+      PeOffset := Ord(Buf[1]) or (Ord(Buf[2]) shl 8) or (Ord(Buf[3]) shl 16);
+      Stream.Seek(PeOffset + 4, soFromBeginning);
+      SetLength(Buf, 2);
+      Stream.ReadBuffer(Buf, 2);
+      Result := Ord(Buf[1]) or (Ord(Buf[2]) shl 8);
+    finally
+      Stream.Free;
+    end;
+  except
+    Result := 0;
+  end;
+end;
+#endif
+
+// True when BetterTrumpet is installed in the other install mode (32-bit x86 vs 64-bit x64/arm64).
+// Inno keeps 32-bit and 64-bit uninstall logs apart, so installing over it would leave a second
+// uninstall entry (all-users: the uninstall keys sit in different registry views) or, per user,
+// an orphaned uninstaller and files the new uninstaller does not know about.
+function OtherModeInstallExists: Boolean;
+begin
+  Result := False;
+  if not IsWin64 then
+    exit;
+  if Is64BitInstallMode then
+    Result := RegKeyExists(HKLM32, UninstallKey)
+  else
+    Result := RegKeyExists(HKLM64, UninstallKey);
+#ifdef ArchIn64BitMode
+  // Per-user installs share one HKCU uninstall key across modes: look at the installed exe.
+  Result := Result or (ExeMachine(ExpandConstant('{app}\BetterTrumpet.exe')) = $014C);
+#endif
+end;
+
 var
   PrivacyPage: TWizardPage;
   SendUsagePingCheck: TNewCheckBox;
@@ -277,6 +333,11 @@ function PrepareToInstall(var NeedsRestart: Boolean): String;
 var
   ResultCode: Integer;
 begin
+  if OtherModeInstallExists then
+  begin
+    Result := CustomMessage('CrossArchInstalled');
+    exit;
+  end;
   Exec('taskkill', '/F /IM BetterTrumpet.exe', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
   Result := '';
 end;
