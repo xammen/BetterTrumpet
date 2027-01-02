@@ -1078,7 +1078,7 @@ namespace EarTrumpet
             return vm;
         }
 
-        private Window CreateMixerExperience() => new FullWindow { DataContext = new FullWindowViewModel(CollectionViewModel) };
+        private Window CreateMixerExperience() => new FullWindow { DataContext = new FullWindowViewModel(CollectionViewModel, Settings) };
 
         private void AbsoluteVolumeIncrement()
         {

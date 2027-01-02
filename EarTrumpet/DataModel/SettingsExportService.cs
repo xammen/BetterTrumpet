@@ -93,6 +93,7 @@ namespace EarTrumpet.DataModel
 
                 ["MixerWindowWidth"] = settings.MixerWindowWidth,
                 ["MixerWindowHeight"] = settings.MixerWindowHeight,
+                ["MixerShowDefaultDeviceOnly"] = settings.MixerShowDefaultDeviceOnly,
                 ["NotifyOnDefaultDeviceChange"] = settings.NotifyOnDefaultDeviceChange,
                 ["UseFocusLostVolume"] = settings.UseFocusLostVolume,
                 ["FocusLostAttenuatePercent"] = settings.FocusLostAttenuatePercent,
@@ -266,6 +267,7 @@ namespace EarTrumpet.DataModel
             TrySet(data, "QuickTrumpetNotificationSeconds", (int v) => settings.QuickTrumpetNotificationSeconds = v);
             TrySet(data, "MixerWindowWidth", (double v) => settings.MixerWindowWidth = v);
             TrySet(data, "MixerWindowHeight", (double v) => settings.MixerWindowHeight = v);
+            TrySet(data, "MixerShowDefaultDeviceOnly", (bool v) => settings.MixerShowDefaultDeviceOnly = v);
             TrySet(data, "NotifyOnDefaultDeviceChange", (bool v) => settings.NotifyOnDefaultDeviceChange = v);
             TrySet(data, "UseFocusLostVolume", (bool v) => settings.UseFocusLostVolume = v);
             TrySet(data, "FocusLostAttenuatePercent", (int v) => settings.FocusLostAttenuatePercent = v);
