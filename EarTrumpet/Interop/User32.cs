@@ -78,7 +78,7 @@ namespace EarTrumpet.Interop
         {
             public WindowCompositionAttribute Attribute;
             public IntPtr Data;
-            public int SizeOfData;
+            public IntPtr SizeOfData; // SIZE_T
         }
 
         [StructLayout(LayoutKind.Sequential)]
@@ -395,21 +395,22 @@ namespace EarTrumpet.Interop
         [DllImport("user32.dll", PreserveSig = true)]
         public static extern IntPtr SendMessage(IntPtr hWnd, int wMsg, IntPtr wParam, IntPtr lParam);
 
-        public delegate int HookProc(int nCode, IntPtr wParam, IntPtr lParam);
+        // HHOOK and LRESULT are pointer-sized.
+        public delegate IntPtr HookProc(int nCode, IntPtr wParam, IntPtr lParam);
 
         [DllImport("user32.dll", PreserveSig = true)]
-        public static extern int SetWindowsHookEx(
+        public static extern IntPtr SetWindowsHookEx(
             int idHook,
             HookProc lpfn,
             IntPtr hInstance,
             int threadId);
 
         [DllImport("user32.dll", PreserveSig = true)]
-        public static extern bool UnhookWindowsHookEx(int idHook);
+        public static extern bool UnhookWindowsHookEx(IntPtr hhk);
 
         [DllImport("user32.dll", PreserveSig = true)]
-        public static extern int CallNextHookEx(
-            int idHook,
+        public static extern IntPtr CallNextHookEx(
+            IntPtr hhk,
             int nCode,
             IntPtr wParam,
             IntPtr lParam);

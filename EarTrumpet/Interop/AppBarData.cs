@@ -11,6 +11,6 @@ namespace EarTrumpet.Interop
         public uint uCallbackMessage;
         public AppBarEdge uEdge;
         public RECT rect;
-        public int lParam;
+        public IntPtr lParam;
     }
 }
