@@ -7,7 +7,7 @@ namespace EarTrumpet.Interop
     public struct PROPERTYKEY
     {
         public Guid fmtid;
-        public UIntPtr pid;
+        public uint pid; // DWORD. As UIntPtr the struct was 24 bytes on 64-bit (native: 20), so a key passed by value read 4 stray bytes into pid.
 
         public override bool Equals(object obj)
         {

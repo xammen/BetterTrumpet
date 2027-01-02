@@ -6,6 +6,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Net.Http;
+using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using System.Windows.Threading;
 
@@ -293,7 +294,7 @@ namespace EarTrumpet.DataModel
                 ReleaseNotes = body;
                 LastCheckTime = DateTime.Now;
 
-                // Find the setup .exe and portable .zip asset URLs
+                // Find the setup .exe and portable .zip asset URLs for our architecture.
                 _setupDownloadUrl = null;
                 _portableDownloadUrl = null;
                 _setupSha256 = null;
@@ -301,16 +302,14 @@ namespace EarTrumpet.DataModel
                 var assets = json["assets"] as JArray;
                 if (assets != null)
                 {
-                    var setupAsset = assets.FirstOrDefault(a =>
-                        (a["name"]?.ToString() ?? "").EndsWith("-setup.exe", StringComparison.OrdinalIgnoreCase));
+                    var setupAsset = FindAsset(assets, "-setup" + ArchAssetSuffix + ".exe");
                     if (setupAsset != null)
                     {
                         _setupDownloadUrl = setupAsset["browser_download_url"]?.ToString();
                         _setupSha256 = ParseSha256Digest(setupAsset["digest"]?.ToString());
                     }
 
-                    var portableAsset = assets.FirstOrDefault(a =>
-                        (a["name"]?.ToString() ?? "").EndsWith("-portable.zip", StringComparison.OrdinalIgnoreCase));
+                    var portableAsset = FindAsset(assets, "-portable" + ArchAssetSuffix + ".zip");
                     if (portableAsset != null)
                     {
                         _portableDownloadUrl = portableAsset["browser_download_url"]?.ToString();
@@ -348,6 +347,36 @@ namespace EarTrumpet.DataModel
                 IsChecking = false;
             }
         }
+
+        /// <summary>
+        /// Release-asset suffix for the architecture this process is running as. x86 keeps the
+        /// historical unsuffixed name ("BetterTrumpet-3.6.0-setup.exe"); x64 and arm64 assets
+        /// carry "-x64"/"-arm64" after the kind ("-setup-x64.exe", "-portable-arm64.zip"), so
+        /// each install updates to a binary of its own architecture. The suffix must follow the
+        /// kind: 3.5.3 and older pick the first asset ending in "-setup.exe"/"-portable.zip",
+        /// and only the x86 names end that way.
+        /// This is deliberately the *process* architecture, not the machine's: an x86 install
+        /// running under ARM64 emulation keeps updating to x86 rather than swapping the user's
+        /// install out from under them for a different binary. Migrating to a native build is a
+        /// manual reinstall. A release without our architecture's asset offers no silent update,
+        /// only the release page, rather than crossing architectures.
+        /// </summary>
+        private static string ArchAssetSuffix
+        {
+            get
+            {
+                switch (RuntimeInformation.ProcessArchitecture)
+                {
+                    case Architecture.X64: return "-x64";
+                    case Architecture.Arm64: return "-arm64";
+                    default: return "";
+                }
+            }
+        }
+
+        private static JToken FindAsset(JArray assets, string nameEnd) =>
+            assets.FirstOrDefault(a =>
+                (a["name"]?.ToString() ?? "").EndsWith(nameEnd, StringComparison.OrdinalIgnoreCase));
 
         /// <summary>
         /// Determines if the remote version is relevant given the user's channel preference.
@@ -402,7 +431,7 @@ namespace EarTrumpet.DataModel
 
             try
             {
-                var fileName = $"BetterTrumpet-{LatestVersion}-setup.exe";
+                var fileName = $"BetterTrumpet-{LatestVersion}-setup{ArchAssetSuffix}.exe";
                 tempPath = Path.Combine(Path.GetTempPath(), fileName);
 
                 Trace.WriteLine($"UpdateService: Downloading {_setupDownloadUrl} → {tempPath}");
@@ -483,7 +512,7 @@ namespace EarTrumpet.DataModel
 
             try
             {
-                zipPath = Path.Combine(Path.GetTempPath(), $"BetterTrumpet-{LatestVersion}-portable.zip");
+                zipPath = Path.Combine(Path.GetTempPath(), $"BetterTrumpet-{LatestVersion}-portable{ArchAssetSuffix}.zip");
                 extractDir = Path.Combine(Path.GetTempPath(), $"BetterTrumpet-{LatestVersion}-update");
 
                 Trace.WriteLine($"UpdateService: Portable mode — downloading {_portableDownloadUrl} → {zipPath}");

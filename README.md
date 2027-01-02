@@ -165,7 +165,7 @@ Details in [PRIVACY.md](PRIVACY.md).
 
 ## Build from source
 
-You need the .NET 8 SDK and Node.js (npm builds the settings UI during the build). The app is x86.
+You need the .NET 8 SDK and Node.js (npm builds the settings UI during the build). Releases ship x86, x64 and arm64 builds.
 
 ```powershell
 git clone https://github.com/xammen/BetterTrumpet
@@ -174,6 +174,8 @@ dotnet build EarTrumpet\EarTrumpet.csproj -c Release -r win-x86 --self-contained
 ```
 
 The app lands in `Build\Release\BetterTrumpet.exe`. `build-portable.ps1` makes the portable zip, and `installer.iss` builds the installer with [Inno Setup 6](https://jrsoftware.org/isinfo.php).
+
+For x64 or arm64, build with `-r win-x64 -p:Platform=x64 -p:OutputPath="..\Build\Release-x64"` (or `arm64` in all three places), then run `build-portable.ps1 -Arch x64` and `ISCC /DArch=x64 installer.iss`. Build the project, not the solution: `EarTrumpet.ColorTool` and `EarTrumpet.Package` are x86-only.
 
 | Area | Stack |
 | --- | --- |

@@ -78,7 +78,7 @@ namespace EarTrumpet.Interop
         {
             public WindowCompositionAttribute Attribute;
             public IntPtr Data;
-            public int SizeOfData;
+            public IntPtr SizeOfData; // SIZE_T
         }
 
         [StructLayout(LayoutKind.Sequential)]
@@ -182,7 +182,15 @@ namespace EarTrumpet.Interop
             [FieldOffset(0)]
             public RAWINPUTHEADER header;
 
+            // RAWINPUTHEADER ends with hDevice (HANDLE) and wParam (WPARAM), so it is 16 bytes on
+            // x86 but 24 on x64/ARM64, and the union that follows is pointer-aligned. Getting this
+            // wrong does not throw: PtrToStructure just reads the union from the wrong offset and
+            // every RAWMOUSE field - usButtonData carries the wheel delta - comes back as garbage.
+#if X86
             [FieldOffset(16)]
+#elif X64 || ARM64
+            [FieldOffset(24)]
+#endif
             public RAWMOUSE mouse;
 
             // ...
@@ -298,8 +306,19 @@ namespace EarTrumpet.Interop
             IntPtr hWnd,
             GWL nIndex,
             int dwNewLong);
+#elif X64 || ARM64
+        [DllImport("user32.dll", CharSet = CharSet.Unicode, PreserveSig = true)]
+        public static extern IntPtr GetWindowLongPtr(
+            IntPtr hWnd,
+            GWL nIndex);
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode, PreserveSig = true)]
+        public static extern IntPtr SetWindowLongPtr(
+            IntPtr hWnd,
+            GWL nIndex,
+            IntPtr dwNewLong);
 #else
-#error [Get/Set]WindowLong not supported on 64-bit platforms
+#error Platform not supported. Define X86, X64 or ARM64.
 #endif
 
         [DllImport("user32.dll", CharSet = CharSet.Unicode, PreserveSig = true)]
@@ -376,21 +395,22 @@ namespace EarTrumpet.Interop
         [DllImport("user32.dll", PreserveSig = true)]
         public static extern IntPtr SendMessage(IntPtr hWnd, int wMsg, IntPtr wParam, IntPtr lParam);
 
-        public delegate int HookProc(int nCode, IntPtr wParam, IntPtr lParam);
+        // HHOOK and LRESULT are pointer-sized.
+        public delegate IntPtr HookProc(int nCode, IntPtr wParam, IntPtr lParam);
 
         [DllImport("user32.dll", PreserveSig = true)]
-        public static extern int SetWindowsHookEx(
+        public static extern IntPtr SetWindowsHookEx(
             int idHook,
             HookProc lpfn,
             IntPtr hInstance,
             int threadId);
 
         [DllImport("user32.dll", PreserveSig = true)]
-        public static extern bool UnhookWindowsHookEx(int idHook);
+        public static extern bool UnhookWindowsHookEx(IntPtr hhk);
 
         [DllImport("user32.dll", PreserveSig = true)]
-        public static extern int CallNextHookEx(
-            int idHook,
+        public static extern IntPtr CallNextHookEx(
+            IntPtr hhk,
             int nCode,
             IntPtr wParam,
             IntPtr lParam);

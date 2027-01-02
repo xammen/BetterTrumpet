@@ -21,7 +21,7 @@ namespace EarTrumpet.Interop.Helpers
             public int mouseData;
             public int flags;
             public int time;
-            public int dwExtraInfo;
+            public IntPtr dwExtraInfo; // ULONG_PTR
         }
 
         public delegate int MouseWheelHandler(object sender, MouseEventArgs e);
@@ -30,7 +30,7 @@ namespace EarTrumpet.Interop.Helpers
         private const int WM_MOUSEWHEEL = 0x020A;
         private const int WH_MOUSE_LL = 14;
         private User32.HookProc _hProc;
-        private int _hHook;
+        private IntPtr _hHook;
         private bool _hookIsSet = false;
 
         public void SetHook()
@@ -52,7 +52,7 @@ namespace EarTrumpet.Interop.Helpers
             }
         }
 
-        private int MouseHookProc(int nCode, IntPtr wParam, IntPtr lParam)
+        private IntPtr MouseHookProc(int nCode, IntPtr wParam, IntPtr lParam)
         {
             if (nCode < 0 || MouseWheelEvent == null || (Int32)wParam != WM_MOUSEWHEEL)
             {
@@ -64,7 +64,7 @@ namespace EarTrumpet.Interop.Helpers
             {
                 return User32.CallNextHookEx(_hHook, nCode, wParam, lParam);
             }
-            return result;
+            return (IntPtr)result;
         }
 
         public void Dispose()

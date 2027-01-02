@@ -21,7 +21,7 @@ namespace EarTrumpet.Interop.Helpers
 
             var data = new User32.WindowCompositionAttribData();
             data.Attribute = User32.WindowCompositionAttribute.WCA_ACCENT_POLICY;
-            data.SizeOfData = accentStructSize;
+            data.SizeOfData = (IntPtr)accentStructSize;
             data.Data = accentPtr;
 
             var ret = User32.SetWindowCompositionAttribute(handle, ref data);
