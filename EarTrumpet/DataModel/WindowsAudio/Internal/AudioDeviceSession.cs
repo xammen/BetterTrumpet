@@ -212,14 +212,23 @@ namespace EarTrumpet.DataModel.WindowsAudio.Internal
         /// Applies the app's remembered volume when this is the first stream of a process that
         /// started while we run (see AppVolumeMemory.TryRecallForLaunch). Called for every new
         /// session object so each one claims its process, re-enumerated ones included.
-        /// Runs per leaf stream, before grouping/visibility filtering, so hidden apps are covered,
-        /// and before the UI applies app rules, so Lock, Launch and folder defaults still win.
+        /// Runs per leaf stream, before grouping/visibility filtering, so hidden apps are covered.
         /// </summary>
         internal void ApplyRememberedVolume(bool isNewStream)
         {
             if (_volumeMemoryKey == null || State == SessionState.Expired ||
                 !_volumeMemory.TryRecallForLaunch(_volumeMemoryKey, ProcessId, isNewStream, out var rememberedVolume))
             {
+                return;
+            }
+
+            // App rules come first. The flyout applies Lock, Launch and folder defaults only when an
+            // app first appears, not when a new process joins an app already shown, so restoring
+            // here would leave that process at the remembered volume instead of the rule's.
+            if (App.Settings != null &&
+                (App.Settings.GetAppRule(ExeName)?.HasVolumeRule == true || App.Settings.TryGetFolderVolume(AppId, out _)))
+            {
+                Trace.WriteLine($"AudioDeviceSession RestoreRememberedVolume skipped, app rule {ExeName} pid={ProcessId}");
                 return;
             }
 
