@@ -136,7 +136,7 @@
     <value>Het lijkt erop dat je geen afspeelapparaten hebt.</value>
   </data>
   <data name="NoDeviceTrayText" xml:space="preserve">
-    <value>EarTrumpet: Geen afspeelapparaten</value>
+    <value>BetterTrumpet: Geen afspeelapparaten</value>
   </data>
   <data name="PlaybackDevicesText" xml:space="preserve">
     <value>Afspeelapparaten</value>
@@ -238,7 +238,7 @@
     <value>Configureer sneltoetsen en Help</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
-    <value>EarTrumpet-instellingen</value>
+    <value>BetterTrumpet-instellingen</value>
   </data>
   <data name="ShortcutsPageText" xml:space="preserve">
     <value>Sneltoetsen</value>
@@ -277,13 +277,13 @@
     <value>Sluiten</value>
   </data>
   <data name="WelcomeDialogHeaderText" xml:space="preserve">
-    <value>Welkom bij EarTrumpet</value>
+    <value>Welkom bij BetterTrumpet</value>
   </data>
   <data name="CriticalFailureDialogHeaderText" xml:space="preserve">
-    <value>EarTrumpet kan niet worden gestart</value>
+    <value>BetterTrumpet kan niet worden gestart</value>
   </data>
   <data name="CriticalFailureFontLookupHelpText" xml:space="preserve">
-    <value>Een lettertype veroorzaakt een probleem waardoor EarTrumpet niet kan worden gestart.
+    <value>Een lettertype veroorzaakt een probleem waardoor BetterTrumpet niet kan worden gestart.
 
 Wil je [https://eartrumpet.app/jmp/fixfonts] openen om het probleem op te lossen?</value>
   </data>
@@ -399,13 +399,13 @@ Wil je [https://eartrumpet.app/jmp/fixfonts] openen om het probleem op te lossen
     <value>Bewerken</value>
   </data>
   <data name="EtaXmlFileText" xml:space="preserve">
-    <value>EarTrumpet Acties XML</value>
+    <value>BetterTrumpet Acties XML</value>
   </data>
   <data name="EventTrigger_AddText" xml:space="preserve">
-    <value>EarTrumpet start of stopt</value>
+    <value>BetterTrumpet start of stopt</value>
   </data>
   <data name="EventTrigger_LinkText" xml:space="preserve">
-    <value> EarTrumpet {Option}</value>
+    <value> BetterTrumpet {Option}</value>
   </data>
   <data name="EveryAppText" xml:space="preserve">
     <value>Iedere app</value>

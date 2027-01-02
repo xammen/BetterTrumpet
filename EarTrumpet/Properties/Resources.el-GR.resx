@@ -136,7 +136,7 @@
     <value>Φαίνεται να μην έχετε συσκευές αναπαραγωγής ήχου.</value>
   </data>
   <data name="NoDeviceTrayText" xml:space="preserve">
-    <value>EarTrumpet: Δεν υπάρχουν συσκευές αναπαραγωγής</value>
+    <value>BetterTrumpet: Δεν υπάρχουν συσκευές αναπαραγωγής</value>
   </data>
   <data name="PlaybackDevicesText" xml:space="preserve">
     <value>Συσκευές αναπαραγωγής</value>
@@ -238,7 +238,7 @@
     <value>Ρύθμιση συντομεύσεων και λήψη βοήθειας</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
-    <value>Ρυθμίσεις EarTrumpet</value>
+    <value>Ρυθμίσεις BetterTrumpet</value>
   </data>
   <data name="ShortcutsPageText" xml:space="preserve">
     <value>Συντομεύσεις</value>
@@ -277,13 +277,13 @@
     <value>Κλείσιμο</value>
   </data>
   <data name="WelcomeDialogHeaderText" xml:space="preserve">
-    <value>Καλώς ήλθατε στο EarTrumpet</value>
+    <value>Καλώς ήλθατε στο BetterTrumpet</value>
   </data>
   <data name="CriticalFailureDialogHeaderText" xml:space="preserve">
-    <value>Το EarTrumpet δεν μπόρεσε να ξεκινήσει</value>
+    <value>Το BetterTrumpet δεν μπόρεσε να ξεκινήσει</value>
   </data>
   <data name="CriticalFailureFontLookupHelpText" xml:space="preserve">
-    <value>Μια προβληματική γραμματοσειρά στο σύστημά σας, εμποδίζει το EarTrumpet να ξεκινήσει.
+    <value>Μια προβληματική γραμματοσειρά στο σύστημά σας, εμποδίζει το BetterTrumpet να ξεκινήσει.
 
 Άνοιγμα του [https://eartrumpet.app/jmp/fixfonts] τώρα;</value>
   </data>
@@ -401,13 +401,13 @@
     <value>Επεξεργασία</value>
   </data>
   <data name="EtaXmlFileText" xml:space="preserve">
-    <value>Ενέργειες Xml EarTrumpet</value>
+    <value>Ενέργειες Xml BetterTrumpet</value>
   </data>
   <data name="EventTrigger_AddText" xml:space="preserve">
-    <value>EarTrumpet ξεκινά ή τερματίζεται</value>
+    <value>BetterTrumpet ξεκινά ή τερματίζεται</value>
   </data>
   <data name="EventTrigger_LinkText" xml:space="preserve">
-    <value> EarTrumpet {Option}</value>
+    <value> BetterTrumpet {Option}</value>
   </data>
   <data name="EveryAppText" xml:space="preserve">
     <value>Κάθε εφαρμογή</value>

@@ -136,7 +136,7 @@
     <value>נראה שאין לך שום מכשירי השמעה.</value>
   </data>
   <data name="NoDeviceTrayText" xml:space="preserve">
-    <value>EarTrumpet: אין מכשרי השמעה</value>
+    <value>BetterTrumpet: אין מכשרי השמעה</value>
   </data>
   <data name="PlaybackDevicesText" xml:space="preserve">
     <value>מכשירי השמעה</value>
@@ -238,7 +238,7 @@
     <value>הגדר קיצורי דרך וקבל עזרה</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
-    <value>הגדרות EarTrumpet</value>
+    <value>הגדרות BetterTrumpet</value>
   </data>
   <data name="ShortcutsPageText" xml:space="preserve">
     <value>קיצורי דרך</value>
@@ -277,13 +277,13 @@
     <value>סגור</value>
   </data>
   <data name="WelcomeDialogHeaderText" xml:space="preserve">
-    <value>ברוך הבא ל- EarTrumpet</value>
+    <value>ברוך הבא ל- BetterTrumpet</value>
   </data>
   <data name="CriticalFailureDialogHeaderText" xml:space="preserve">
-    <value>EarTrumpet לא הצליח להתחיל</value>
+    <value>BetterTrumpet לא הצליח להתחיל</value>
   </data>
   <data name="CriticalFailureFontLookupHelpText" xml:space="preserve">
-    <value>גופן (font) שבור במערכת שלך מונע מ EarTrumpet מלהתחיל.
+    <value>גופן (font) שבור במערכת שלך מונע מ BetterTrumpet מלהתחיל.
 
 פתח את [https://eartrumpet.app/jmp/fixfonts] עכשיו?</value>
   </data>
@@ -399,13 +399,13 @@
     <value>ערוך</value>
   </data>
   <data name="EtaXmlFileText" xml:space="preserve">
-    <value>פעולות XML EarTrumpet</value>
+    <value>פעולות XML BetterTrumpet</value>
   </data>
   <data name="EventTrigger_AddText" xml:space="preserve">
-    <value>EarTrumpet התחיל או סיים</value>
+    <value>BetterTrumpet התחיל או סיים</value>
   </data>
   <data name="EventTrigger_LinkText" xml:space="preserve">
-    <value> EarTrumpet {Option}</value>
+    <value> BetterTrumpet {Option}</value>
   </data>
   <data name="EveryAppText" xml:space="preserve">
     <value>כל אפליקציה</value>

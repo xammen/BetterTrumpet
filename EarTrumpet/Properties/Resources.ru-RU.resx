@@ -136,7 +136,7 @@
     <value>Не похоже, что у вас есть какое-либо устройство воспроизведения.</value>
   </data>
   <data name="NoDeviceTrayText" xml:space="preserve">
-    <value>EarTrumpet: нет устройств воспроизведения</value>
+    <value>BetterTrumpet: нет устройств воспроизведения</value>
   </data>
   <data name="PlaybackDevicesText" xml:space="preserve">
     <value>Устройства воспроизведения</value>
@@ -238,7 +238,7 @@
     <value>Настроить сочетания клавиш и получить справку</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
-    <value>Параметры EarTrumpet</value>
+    <value>Параметры BetterTrumpet</value>
   </data>
   <data name="ShortcutsPageText" xml:space="preserve">
     <value>Сочетания клавиш</value>
@@ -277,13 +277,13 @@
     <value>Закрыть</value>
   </data>
   <data name="WelcomeDialogHeaderText" xml:space="preserve">
-    <value>Добро пожаловать в EarTrumpet</value>
+    <value>Добро пожаловать в BetterTrumpet</value>
   </data>
   <data name="CriticalFailureDialogHeaderText" xml:space="preserve">
-    <value>Произошла ошибка при запуске EarTrumpet</value>
+    <value>Произошла ошибка при запуске BetterTrumpet</value>
   </data>
   <data name="CriticalFailureFontLookupHelpText" xml:space="preserve">
-    <value>Невозможно запустить EarTrumpet, так как один из шрифтов используемый этой программой повреждён.
+    <value>Невозможно запустить BetterTrumpet, так как один из шрифтов используемый этой программой повреждён.
 
 Перейти по ссылке [https://eartrumpet.app/jmp/fixfonts] сейчас?</value>
   </data>
@@ -399,13 +399,13 @@
     <value>Редактировать</value>
   </data>
   <data name="EtaXmlFileText" xml:space="preserve">
-    <value>Действия EarTrumpet в формате XML</value>
+    <value>Действия BetterTrumpet в формате XML</value>
   </data>
   <data name="EventTrigger_AddText" xml:space="preserve">
-    <value>Запушен\завершен EarTrumpet</value>
+    <value>Запушен\завершен BetterTrumpet</value>
   </data>
   <data name="EventTrigger_LinkText" xml:space="preserve">
-    <value> EarTrumpet {Option}</value>
+    <value> BetterTrumpet {Option}</value>
   </data>
   <data name="EveryAppText" xml:space="preserve">
     <value>Каждая программа</value>
@@ -664,5 +664,1580 @@
     <value>Использовать логарифмическую шкалу громкости</value>
     <comment>Community setting: Changes the volume slider value scale to/from linear and logarithmic scale.
 </comment>
+  </data>
+  <data name="ContextMenuHiddenAppsTitleFormat" xml:space="preserve">
+    <value>Скрытые записи приложений ({0})</value>
+  </data>
+  <data name="TrayOpenVolumeMixer" xml:space="preserve">
+    <value>Открыть микшер громкости</value>
+  </data>
+  <data name="TrayOpenSettings" xml:space="preserve">
+    <value>Открыть параметры</value>
+  </data>
+  <data name="TrayOpenSettingsNew" xml:space="preserve">
+    <value>Открыть параметры (бета)</value>
+  </data>
+  <data name="TrayShowOnboarding" xml:space="preserve">
+    <value>Показать знакомство</value>
+  </data>
+  <data name="TrayStarProject" xml:space="preserve">
+    <value>Поставить звезду на GitHub</value>
+  </data>
+  <data name="TrayWindowsAudioTools" xml:space="preserve">
+    <value>Звуковые средства Windows</value>
+  </data>
+  <data name="ContextMenuRestoreAllHiddenApps" xml:space="preserve">
+    <value>Восстановить все скрытые записи приложений</value>
+  </data>
+  <data name="ContextMenuRestoreHiddenAppsForDeviceFormat" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="ContextMenuHiddenDevicesTitleFormat" xml:space="preserve">
+    <value>Скрытые устройства ({0})</value>
+  </data>
+  <data name="ContextMenuRestoreAllHiddenDevices" xml:space="preserve">
+    <value>Показать все скрытые устройства</value>
+  </data>
+  <data name="MixerShowDefaultDeviceOnly" xml:space="preserve">
+    <value>Показывать только устройство по умолчанию</value>
+  </data>
+  <data name="MixerShowDefaultDeviceOnlyDesc" xml:space="preserve">
+    <value>Окно микшера громкости показывает устройство Windows по умолчанию и переключается вместе с ним.</value>
+  </data>
+  <data name="HideAppEntryButtonText" xml:space="preserve">
+    <value>Скрыть эту запись приложения</value>
+  </data>
+  <data name="HardMuteAppButtonText" xml:space="preserve">
+    <value>Принудительно отключить звук приложения</value>
+  </data>
+  <data name="HardMuteAppMenuText" xml:space="preserve">
+    <value>Всегда без звука (и после перезапуска)</value>
+  </data>
+  <data name="HardMuteAppMenuDisableText" xml:space="preserve">
+    <value>Больше не отключать звук</value>
+  </data>
+  <data name="VolumeRuleLockButtonText" xml:space="preserve">
+    <value>Зафиксировать громкость на текущем уровне</value>
+  </data>
+  <data name="VolumeRuleUnlockButtonText" xml:space="preserve">
+    <value>Снять фиксацию громкости приложения</value>
+  </data>
+  <data name="VolumeRuleLaunchButtonText" xml:space="preserve">
+    <value>Задать громкость при запуске</value>
+  </data>
+  <data name="VolumeRuleMenuNoneText" xml:space="preserve">
+    <value>Без правила громкости</value>
+  </data>
+  <data name="VolumeRulePercentFormatText" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="VolumeRuleUseCurrentFormatText" xml:space="preserve">
+    <value>Текущая громкость ({0}%)</value>
+  </data>
+  <data name="AppRulesSettingsPageText" xml:space="preserve">
+    <value>Правила приложений</value>
+  </data>
+  <data name="AppRulesSettingsPageSubtitle" xml:space="preserve">
+    <value>Сохранённые профили приложений с отдельными настройками отключения звука, потери фокуса и громкости</value>
+  </data>
+  <data name="FolderVolumeRulesHeaderText" xml:space="preserve">
+    <value>Настройки папок</value>
+  </data>
+  <data name="FolderVolumeRulesAddButtonText" xml:space="preserve">
+    <value>Добавить папку</value>
+  </data>
+  <data name="FolderVolumeRulesEmptyText" xml:space="preserve">
+    <value>Пока нет своих папок.</value>
+  </data>
+  <data name="FolderVolumeRulesFolderText" xml:space="preserve">
+    <value>Папка</value>
+  </data>
+  <data name="FolderVolumeRulesBrowseButtonText" xml:space="preserve">
+    <value>Выбрать папку</value>
+  </data>
+  <data name="FolderVolumeRulesRemoveButtonText" xml:space="preserve">
+    <value>Удалить правило папки</value>
+  </data>
+  <data name="FolderVolumeRulesBrowseDialogTitle" xml:space="preserve">
+    <value>Выберите папку</value>
+  </data>
+  <data name="FolderVolumeRulesVolumeText" xml:space="preserve">
+    <value>Начальная громкость</value>
+  </data>
+  <data name="AppRulesListHeaderText" xml:space="preserve">
+    <value>Профили приложений</value>
+  </data>
+  <data name="AppRulesListHeaderDesc" xml:space="preserve">
+    <value>Профиль остаётся здесь, пока вы его не удалите. Каждое действие ниже можно включать отдельно.</value>
+  </data>
+  <data name="AppRulesAddHeaderText" xml:space="preserve">
+    <value>Добавить профиль приложения</value>
+  </data>
+  <data name="AppRulesAddRuleButtonText" xml:space="preserve">
+    <value>Добавить правило</value>
+  </data>
+  <data name="AppRulesAddHeaderDesc" xml:space="preserve">
+    <value>При добавлении приложение только сохраняется здесь. Нужные действия выберите после добавления.</value>
+  </data>
+  <data name="AppRulesAddPlaceholderText" xml:space="preserve">
+    <value>Имя исполняемого файла, например steam.exe</value>
+  </data>
+  <data name="AppRulesAddButtonText" xml:space="preserve">
+    <value>Добавить</value>
+  </data>
+  <data name="AppRulesBrowseButtonText" xml:space="preserve">
+    <value>Обзор…</value>
+  </data>
+  <data name="AppRulesBrowseDialogTitle" xml:space="preserve">
+    <value>Выберите приложение</value>
+  </data>
+  <data name="AppRulesBrowseDialogFilter" xml:space="preserve">
+    <value>Приложения (*.exe)|*.exe</value>
+  </data>
+  <data name="AppRulesClearAllButtonText" xml:space="preserve">
+    <value>Удалить все</value>
+  </data>
+  <data name="AppRulesClearAllConfirmTitle" xml:space="preserve">
+    <value>Удалить все правила приложений</value>
+  </data>
+  <data name="AppRulesClearAllConfirmText" xml:space="preserve">
+    <value>Удалить все сохранённые правила приложений? Приложения без звука останутся без звука, пока вы не включите его.</value>
+  </data>
+  <data name="AppRulesEmptyText" xml:space="preserve">
+    <value>Профилей приложений пока нет. Добавьте здесь или через меню приложения во всплывающем окне.</value>
+  </data>
+  <data name="AppRulesHardMuteColumnText" xml:space="preserve">
+    <value>Без звука всегда</value>
+  </data>
+  <data name="AppRulesVolumeBehaviorText" xml:space="preserve">
+    <value>Управление громкостью</value>
+  </data>
+  <data name="AppRulesTargetVolumeText" xml:space="preserve">
+    <value>Целевая громкость</value>
+  </data>
+  <data name="AppRulesRemoveButtonText" xml:space="preserve">
+    <value>Удалить этот профиль приложения</value>
+  </data>
+  <data name="AppRulesModeNoneText" xml:space="preserve">
+    <value>Без правила громкости</value>
+  </data>
+  <data name="AppRulesNoActiveActionsText" xml:space="preserve">
+    <value>Действия не включены. Профиль сохранится, пока вы его не удалите.</value>
+  </data>
+  <data name="AppRulesModeLaunchText" xml:space="preserve">
+    <value>Задать при запуске</value>
+  </data>
+  <data name="AppRulesModeLaunchDesc" xml:space="preserve">
+    <value>Применить целевую громкость один раз</value>
+  </data>
+  <data name="AppRulesModeLockText" xml:space="preserve">
+    <value>Зафиксировать</value>
+  </data>
+  <data name="AppRulesModeLockDesc" xml:space="preserve">
+    <value>Удерживать точный уровень</value>
+  </data>
+  <data name="AppRulesStatusRunningText" xml:space="preserve">
+    <value>запущено</value>
+  </data>
+  <data name="AppRulesStatusNotRunningText" xml:space="preserve">
+    <value>не запущено</value>
+  </data>
+  <data name="AppRulesSharedExeWarningText" xml:space="preserve">
+    <value>Правила привязаны к имени исполняемого файла, поэтому действуют сразу на все окна и вкладки одного приложения.</value>
+  </data>
+  <data name="RestoreHiddenAppsForDevice" xml:space="preserve">
+    <value>Восстановить скрытые записи приложений на этом устройстве</value>
+  </data>
+  <data name="RestoreHiddenAppsForDeviceAll" xml:space="preserve">
+    <value>Восстановить все на этом устройстве</value>
+  </data>
+  <data name="HideDeviceButtonText" xml:space="preserve">
+    <value>Скрыть это устройство</value>
+  </data>
+  <data name="SetAsDefaultDeviceText" xml:space="preserve">
+    <value>Использовать по умолчанию</value>
+  </data>
+  <data name="RestoreHiddenDevicesAll" xml:space="preserve">
+    <value>Показать все скрытые устройства</value>
+  </data>
+  <data name="PrivacyCheckboxText" xml:space="preserve">
+    <value>Отправлять анонимный сигнал об использовании</value>
+  </data>
+  <data name="CustomizationCategoryTitle" xml:space="preserve">
+    <value>Оформление</value>
+  </data>
+  <data name="CustomizationCategoryDescription" xml:space="preserve">
+    <value>Тема, цвета, медиаокно и производительность</value>
+  </data>
+  <data name="AppCategoryTitle" xml:space="preserve">
+    <value>Приложение</value>
+  </data>
+  <data name="AppCategoryDescription" xml:space="preserve">
+    <value>Версия, обновления и конфиденциальность</value>
+  </data>
+  <data name="GeneralSettingsPageText" xml:space="preserve">
+    <value>Общее</value>
+  </data>
+  <data name="GeneralSettingsPageSubtitle" xml:space="preserve">
+    <value>Автозапуск, значок в трее, подсказки и скрытые приложения.</value>
+  </data>
+  <data name="VolumeMouseSettingsPageText" xml:space="preserve">
+    <value>Громкость и мышь</value>
+  </data>
+  <data name="VolumeMouseSettingsPageSubtitle" xml:space="preserve">
+    <value>Действие колеса прокрутки и шкала громкости.</value>
+  </data>
+  <data name="PerformanceSettingsPageText" xml:space="preserve">
+    <value>Производительность</value>
+  </data>
+  <data name="PerformanceSettingsPageSubtitle" xml:space="preserve">
+    <value>Частота обновления, анимация и расход батареи.</value>
+  </data>
+  <data name="AppearanceSettingsPageText" xml:space="preserve">
+    <value>Оформление</value>
+  </data>
+  <data name="AppearanceSettingsPageSubtitle" xml:space="preserve">
+    <value>Настройте вид BetterTrumpet на рабочем столе.</value>
+  </data>
+  <data name="MediaPopupSettingsPageText" xml:space="preserve">
+    <value>Медиаокно</value>
+  </data>
+  <data name="MediaPopupSettingsPageSubtitle" xml:space="preserve">
+    <value>Как появляются элементы управления мультимедиа при наведении на значок в трее.</value>
+  </data>
+  <data name="QuickTrumpetSettingsPageText" xml:space="preserve">
+    <value>QuickTrumpet</value>
+  </data>
+  <data name="QuickTrumpetSettingsPageSubtitle" xml:space="preserve">
+    <value>Переключайте устройства по умолчанию и громкость разом: отсюда, сочетанием клавиш, из Raycast или через bt CLI.</value>
+  </data>
+  <data name="UpdatesSettingsPageText" xml:space="preserve">
+    <value>Обновления</value>
+  </data>
+  <data name="UpdatesSettingsPageSubtitle" xml:space="preserve">
+    <value>Выберите, когда получать уведомления, и устанавливайте новые версии.</value>
+  </data>
+  <data name="PrivacySettingsPageText" xml:space="preserve">
+    <value>Конфиденциальность и данные</value>
+  </data>
+  <data name="PrivacySettingsPageSubtitle" xml:space="preserve">
+    <value>Телеметрия, резервная копия параметров и диагностика.</value>
+  </data>
+  <data name="SettingsUseCustomSliderColors" xml:space="preserve">
+    <value>Свои цвета ползунков</value>
+  </data>
+  <data name="SettingsSliderThumbColor" xml:space="preserve">
+    <value>Цвет бегунка:</value>
+  </data>
+  <data name="SettingsSliderTrackFillColor" xml:space="preserve">
+    <value>Цвет заполнения дорожки:</value>
+  </data>
+  <data name="SettingsSliderTrackBackgroundColor" xml:space="preserve">
+    <value>Цвет фона дорожки:</value>
+  </data>
+  <data name="SettingsPeakMeterColor" xml:space="preserve">
+    <value>Цвет индикатора уровня:</value>
+  </data>
+  <data name="SettingsCustomColors" xml:space="preserve">
+    <value>Свои цвета</value>
+  </data>
+  <data name="SettingsCustomColorsDesc" xml:space="preserve">
+    <value>Настройте вид ползунка громкости</value>
+  </data>
+  <data name="SettingsWindowOpacity" xml:space="preserve">
+    <value>Непрозрачность фона окна</value>
+  </data>
+  <data name="SettingsWindowOpacityDesc" xml:space="preserve">
+    <value>При меньших значениях акриловое размытие видно сильнее</value>
+  </data>
+  <data name="SettingsTabDynamic" xml:space="preserve">
+    <value>Динамические</value>
+  </data>
+  <data name="SettingsTabPresets" xml:space="preserve">
+    <value>Пресеты</value>
+  </data>
+  <data name="SettingsTabCustom" xml:space="preserve">
+    <value>Свои</value>
+  </data>
+  <data name="SettingsLivePreview" xml:space="preserve">
+    <value>Предпросмотр</value>
+  </data>
+  <data name="SettingsColorPalette" xml:space="preserve">
+    <value>Палитра цветов</value>
+  </data>
+  <data name="SettingsSliderColors" xml:space="preserve">
+    <value>Цвета ползунков</value>
+  </data>
+  <data name="SettingsWindowColors" xml:space="preserve">
+    <value>Цвета окна</value>
+  </data>
+  <data name="SettingsWindowBgColor" xml:space="preserve">
+    <value>Фон окна</value>
+  </data>
+  <data name="SettingsTextColor" xml:space="preserve">
+    <value>Цвет текста</value>
+  </data>
+  <data name="SettingsAccentGlowColor" xml:space="preserve">
+    <value>Акцентное свечение</value>
+  </data>
+  <data name="SettingsMyThemes" xml:space="preserve">
+    <value>Мои темы</value>
+  </data>
+  <data name="SettingsSaveTheme" xml:space="preserve">
+    <value>Сохранить</value>
+  </data>
+  <data name="SettingsResetToDefault" xml:space="preserve">
+    <value>Сбросить</value>
+  </data>
+  <data name="SettingsThemeNamePlaceholder" xml:space="preserve">
+    <value>Название темы...</value>
+  </data>
+  <data name="SettingsCopyToClipboard" xml:space="preserve">
+    <value>Копировать в буфер обмена</value>
+  </data>
+  <data name="SettingsPasteFromClipboard" xml:space="preserve">
+    <value>Вставить из буфера обмена</value>
+  </data>
+  <data name="SettingsExportBttheme" xml:space="preserve">
+    <value>Экспорт .bttheme</value>
+  </data>
+  <data name="SettingsImportBttheme" xml:space="preserve">
+    <value>Импорт .bttheme</value>
+  </data>
+  <data name="SettingsEcoMode" xml:space="preserve">
+    <value>Режим экономии</value>
+  </data>
+  <data name="SettingsEcoModeDesc" xml:space="preserve">
+    <value>Действует только при открытом микшере: индикаторы уровня работают с частотой 20 FPS, а часть анимаций строк пропускается. При закрытом микшере BetterTrumpet почти не нагружает процессор, поэтому режим полезен в основном при работе от батареи.</value>
+  </data>
+  <data name="SettingsEcoModeOverridden" xml:space="preserve">
+    <value>Заменяется режимом экономии, когда он активен</value>
+  </data>
+  <data name="SettingsAnimations" xml:space="preserve">
+    <value>Анимация</value>
+  </data>
+  <data name="SettingsSmoothVolumeAnimation" xml:space="preserve">
+    <value>Плавная анимация громкости</value>
+  </data>
+  <data name="SettingsVolumeTickSound" xml:space="preserve">
+    <value>Щелчок при изменении громкости</value>
+  </data>
+  <data name="SettingsVolumeTickSoundTip" xml:space="preserve">
+    <value>Воспроизводить тихий щелчок при регулировке громкости</value>
+  </data>
+  <data name="MonkeyTickSoundUnlockedTitle" xml:space="preserve">
+    <value>Режим обезьяны открыт!</value>
+  </data>
+  <data name="MonkeyTickSoundUnlockedDescription" xml:space="preserve">
+    <value>Вы нашли секретные звуки громкости. Обезьяна меняется по мере роста громкости.</value>
+  </data>
+  <data name="SettingsUseMonkeyTickSound" xml:space="preserve">
+    <value>Звук обезьяны вместо щелчка</value>
+  </data>
+  <data name="SettingsUseMonkeyTickSoundTip" xml:space="preserve">
+    <value>Использовать этот секретный звук при регулировке громкости</value>
+  </data>
+  <data name="AboutDeveloper" xml:space="preserve">
+    <value>Разработчик: xammen</value>
+  </data>
+  <data name="AboutFork" xml:space="preserve">
+    <value>Форк EarTrumpet (спасибо за отличную работу!)</value>
+  </data>
+  <data name="AboutGitHub" xml:space="preserve">
+    <value>Репозиторий GitHub</value>
+  </data>
+  <data name="AboutFeedback" xml:space="preserve">
+    <value>Отзывы и предложения</value>
+  </data>
+  <data name="AboutReportBug" xml:space="preserve">
+    <value>Сообщить об ошибке</value>
+  </data>
+  <data name="CheckForUpdatesText" xml:space="preserve">
+    <value>Проверить обновления</value>
+  </data>
+  <data name="CheckingForUpdatesText" xml:space="preserve">
+    <value>Проверка обновлений...</value>
+  </data>
+  <data name="UpdateAvailableText" xml:space="preserve">
+    <value>Доступно обновление: {0}</value>
+  </data>
+  <data name="NoUpdatesAvailableText" xml:space="preserve">
+    <value>У вас последняя версия!</value>
+  </data>
+  <data name="SettingsAnimationSpeedLabel" xml:space="preserve">
+    <value>Скорость анимации</value>
+  </data>
+  <data name="SettingsSpeedSlow" xml:space="preserve">
+    <value>Медленно</value>
+  </data>
+  <data name="SettingsSpeedFast" xml:space="preserve">
+    <value>Быстро</value>
+  </data>
+  <data name="SettingsPeakMeter" xml:space="preserve">
+    <value>Индикатор уровня</value>
+  </data>
+  <data name="SettingsRefreshRate" xml:space="preserve">
+    <value>Частота обновления</value>
+  </data>
+  <data name="SettingsFpsUltraSaver" xml:space="preserve">
+    <value>Макс. экономия</value>
+  </data>
+  <data name="SettingsFpsBatterySaver" xml:space="preserve">
+    <value>Экономия</value>
+  </data>
+  <data name="SettingsFpsBalanced" xml:space="preserve">
+    <value>Баланс</value>
+  </data>
+  <data name="SettingsFpsSmoothest" xml:space="preserve">
+    <value>Плавно</value>
+  </data>
+  <data name="SettingsScrollWheelDesc" xml:space="preserve">
+    <value>Управляйте громкостью колесом мыши</value>
+  </data>
+  <data name="SettingsScrollWheel" xml:space="preserve">
+    <value>Колесо прокрутки</value>
+  </data>
+  <data name="SettingsScrollWheelTrayTip" xml:space="preserve">
+    <value>Прокручивайте колесо мыши над значком в трее, чтобы быстро менять громкость системы.</value>
+  </data>
+  <data name="SettingsScrollWheelGlobalTip" xml:space="preserve">
+    <value>Позволяет менять громкость колесом прокрутки в любом месте экрана, удерживая клавишу-модификатор.</value>
+  </data>
+  <data name="SettingsAppTooltipsDesc" xml:space="preserve">
+    <value>Показывать или скрывать подсказки при наведении на значки в трее и значки приложений.</value>
+  </data>
+  <data name="SettingsShowAppTooltips" xml:space="preserve">
+    <value>Показывать подсказки значков</value>
+  </data>
+  <data name="SettingsVolumeScale" xml:space="preserve">
+    <value>Шкала громкости</value>
+  </data>
+  <data name="SettingsVolumeScaleDesc" xml:space="preserve">
+    <value>Как распределяются шаги громкости</value>
+  </data>
+  <data name="SettingsLogVolumeDesc" xml:space="preserve">
+    <value>Логарифмическая шкала соответствует человеческому слуху: точнее на малой громкости, грубее на большой.</value>
+  </data>
+  <data name="SettingsStartupDesc" xml:space="preserve">
+    <value>Запускать BetterTrumpet вместе с Windows</value>
+  </data>
+  <data name="SettingsTrayIconDesc" xml:space="preserve">
+    <value>Вид значка в области уведомлений</value>
+  </data>
+  <data name="SettingsMediaPopupDesc" xml:space="preserve">
+    <value>Управление мультимедиа при наведении на значок в трее</value>
+  </data>
+  <data name="SettingsEnableMediaPopup" xml:space="preserve">
+    <value>Включить медиаокно</value>
+  </data>
+  <data name="SettingsInteractionDesc" xml:space="preserve">
+    <value>Задержка наведения и условия появления</value>
+  </data>
+  <data name="SettingsShowWhenPaused" xml:space="preserve">
+    <value>Показывать при приостановке</value>
+  </data>
+  <data name="SettingsRememberExpanded" xml:space="preserve">
+    <value>Запоминать развёрнутое/свёрнутое состояние</value>
+  </data>
+  <data name="SettingsEcoModeEnable" xml:space="preserve">
+    <value>Всегда режим экономии (20 FPS)</value>
+  </data>
+  <data name="SettingsEcoModeEnableTip" xml:space="preserve">
+    <value>Пока микшер открыт, индикаторы уровня обновляются с частотой 20 FPS, что снижает нагрузку на процессор и видеокарту. При закрытом микшере эффекта нет.</value>
+  </data>
+  <data name="SettingsAutoEcoMode" xml:space="preserve">
+    <value>Включать при работе от батареи</value>
+  </data>
+  <data name="SettingsAutoEcoModeTip" xml:space="preserve">
+    <value>Автоматически включает режим экономии при работе устройства от батареи, чтобы продлить время работы.</value>
+  </data>
+  <data name="SettingsSmoothVolumeAnimationTip" xml:space="preserve">
+    <value>Если включено, при щелчке по дорожке громкости ползунок плавно перемещается к заданному значению, а не перескакивает.</value>
+  </data>
+  <data name="SettingsCurrentRefreshRate" xml:space="preserve">
+    <value>Текущая частота обновления: </value>
+  </data>
+  <data name="SettingsAnimationsDesc" xml:space="preserve">
+    <value>Переходы ползунка громкости</value>
+  </data>
+  <data name="SettingsPeakMeterDesc" xml:space="preserve">
+    <value>Обновление индикатора уровня звука</value>
+  </data>
+  <data name="SettingsPeakMeterStyle" xml:space="preserve">
+    <value>Стиль индикатора уровня</value>
+  </data>
+  <data name="SettingsPeakMeterStyleDesc" xml:space="preserve">
+    <value>Выберите вид индикатора уровня звука</value>
+  </data>
+  <data name="SettingsDynamicAlbumArt" xml:space="preserve">
+    <value>Тема по обложке альбома</value>
+  </data>
+  <data name="SettingsDynamicAlbumArtDesc" xml:space="preserve">
+    <value>Цвета автоматически подстраиваются под обложку играющей музыки</value>
+  </data>
+  <data name="SettingsEnableDynamicAlbumArt" xml:space="preserve">
+    <value>Включить цвета по обложке</value>
+  </data>
+  <data name="SettingsDynamicAlbumArtInfo" xml:space="preserve">
+    <value> Если включено, BetterTrumpet каждые несколько секунд берёт цвета с обложки альбома и создаёт гармоничную палитру для ползунков.</value>
+  </data>
+  <data name="SettingsColorPaletteDesc" xml:space="preserve">
+    <value>Нажмите на образец, чтобы изменить цвет</value>
+  </data>
+  <data name="SettingsMyThemesDesc" xml:space="preserve">
+    <value>Сохранённые цветовые схемы</value>
+  </data>
+  <data name="SettingsNoSavedThemes" xml:space="preserve">
+    <value>Сохранённых тем пока нет. Создайте тему из текущих цветов.</value>
+  </data>
+  <data name="SettingsRandomizeTooltip" xml:space="preserve">
+    <value>Случайные цвета</value>
+  </data>
+  <data name="SettingsProfileApply" xml:space="preserve">
+    <value>Применить</value>
+  </data>
+  <data name="SettingsProfileDelete" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="SettingsProfileExport" xml:space="preserve">
+    <value>Экспорт</value>
+  </data>
+  <data name="SettingsProfileImport" xml:space="preserve">
+    <value>Импорт</value>
+  </data>
+  <data name="SettingsProfileSave" xml:space="preserve">
+    <value>Сохранить</value>
+  </data>
+  <data name="SettingsStartup" xml:space="preserve">
+    <value>Автозапуск</value>
+  </data>
+  <data name="SettingsTrayIcon" xml:space="preserve">
+    <value>Значок в трее</value>
+  </data>
+  <data name="SettingsRunAtStartup" xml:space="preserve">
+    <value>Запускать при старте Windows</value>
+  </data>
+  <data name="WebSettingsSearchPlaceholder" xml:space="preserve">
+    <value>Найти параметр</value>
+  </data>
+  <data name="WebSettingsClassicButton" xml:space="preserve">
+    <value>Старые параметры</value>
+  </data>
+  <data name="WebSettingsNoResults" xml:space="preserve">
+    <value>Нет параметров по вашему запросу.</value>
+  </data>
+  <data name="WebSettingsOpenFailed" xml:space="preserve">
+    <value>Не удалось открыть старые параметры. Повторите попытку.</value>
+  </data>
+  <data name="WebSettingsMinimize" xml:space="preserve">
+    <value>Свернуть</value>
+  </data>
+  <data name="WebSettingsClose" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="WebSettingsLoadErrorTitle" xml:space="preserve">
+    <value>Не удалось загрузить новые параметры</value>
+  </data>
+  <data name="WebSettingsLoadErrorDescription" xml:space="preserve">
+    <value>Возможно, WebView2 недоступен. Повторите попытку или откройте старые параметры.</value>
+  </data>
+  <data name="WebSettingsRetryButton" xml:space="preserve">
+    <value>Повторить</value>
+  </data>
+  <data name="SettingsHiddenAppsTitle" xml:space="preserve">
+    <value>Скрытые записи приложений</value>
+  </data>
+  <data name="SettingsHiddenAppsDesc" xml:space="preserve">
+    <value>Скрывайте лишние дубликаты приложений на каждом устройстве и восстанавливайте их в любое время.</value>
+  </data>
+  <data name="SettingsHiddenAppsSummaryFormat" xml:space="preserve">
+    <value>Скрытых записей приложений: {0}</value>
+  </data>
+  <data name="SettingsHiddenAppsNone" xml:space="preserve">
+    <value>Нет скрытых записей приложений</value>
+  </data>
+  <data name="SettingsRestoreHiddenApps" xml:space="preserve">
+    <value>Восстановить скрытые записи</value>
+  </data>
+  <data name="SettingsHiddenAppsUnknown" xml:space="preserve">
+    <value>Неизвестная запись приложения</value>
+  </data>
+  <data name="SettingsMediaPopup" xml:space="preserve">
+    <value>Медиаокно</value>
+  </data>
+  <data name="SettingsInteraction" xml:space="preserve">
+    <value>Взаимодействие</value>
+  </data>
+  <data name="SettingsHoverDelay" xml:space="preserve">
+    <value>Задержка наведения</value>
+  </data>
+  <data name="SettingsAbsoluteVolume" xml:space="preserve">
+    <value>Абсолютная громкость</value>
+  </data>
+  <data name="SettingsAbsoluteVolumeDesc" xml:space="preserve">
+    <value>Горячие клавиши прямого изменения громкости</value>
+  </data>
+  <data name="SettingsSwitchDevice" xml:space="preserve">
+    <value>Смена устройства по умолчанию</value>
+  </data>
+  <data name="SettingsDefaultPrefix" xml:space="preserve">
+    <value>По умолчанию: </value>
+  </data>
+  <data name="SettingsSaveCurrentVolumes" xml:space="preserve">
+    <value>Сохранить текущую настройку</value>
+  </data>
+  <data name="SettingsSaveCurrentVolumesDesc" xml:space="preserve">
+    <value>Создать пресет QuickTrumpet из текущего устройства и его приложений</value>
+  </data>
+  <data name="SettingsSavedProfiles" xml:space="preserve">
+    <value>Пресеты QuickTrumpet</value>
+  </data>
+  <data name="SettingsSavedProfilesDesc" xml:space="preserve">
+    <value>Применяйте из BetterTrumpet, горячей клавишей, из Raycast или через bt CLI</value>
+  </data>
+  <data name="SettingsQuickTrumpetConfirmation" xml:space="preserve">
+    <value>Показывать подтверждение при применении пресета</value>
+  </data>
+  <data name="SettingsQuickTrumpetAllDevices" xml:space="preserve">
+    <value>Включить в пресет все устройства</value>
+  </data>
+  <data name="SettingsQuickTrumpetShortcut" xml:space="preserve">
+    <value>Сочетание клавиш</value>
+  </data>
+  <data name="SettingsQuickTrumpetShortcutDesc" xml:space="preserve">
+    <value>Настраивается здесь вместе с пресетом, чтобы Raycast, CLI и клавиатура работали заодно.</value>
+  </data>
+  <data name="SettingsQuickTrumpetAppsOnly" xml:space="preserve">
+    <value>Применять только громкость и звук приложений</value>
+  </data>
+  <data name="SettingsQuickTrumpetAppsOnlyDesc" xml:space="preserve">
+    <value>Меняется громкость только совпадающих приложений; громкость устройств не меняется.</value>
+  </data>
+  <data name="WebSettingsSave" xml:space="preserve">
+    <value>Сохранить</value>
+  </data>
+  <data name="WebSettingsRename" xml:space="preserve">
+    <value>Переименовать</value>
+  </data>
+  <data name="WebSettingsCustomColorsTweakHint" xml:space="preserve">
+    <value>Выбранный пресет появится здесь; измените любой канал под себя.</value>
+  </data>
+  <data name="WebSettingsEffectiveRate" xml:space="preserve">
+    <value>Фактическая частота</value>
+  </data>
+  <data name="WebSettingsEffectiveRateHint" xml:space="preserve">
+    <value>Реальная частота отрисовки сейчас.</value>
+  </data>
+  <data name="WebSettingsQuickTrumpetEmptyHint" xml:space="preserve">
+    <value>Сохраните текущий микс как первый пресет.</value>
+  </data>
+  <data name="FolderVolumeRulesHeaderDesc" xml:space="preserve">
+    <value>Начальная громкость приложений, запущенных из папки.</value>
+  </data>
+  <data name="SettingsAboutSubtitle" xml:space="preserve">
+    <value>Сведения о версии, телеметрия и диагностика.</value>
+  </data>
+  <data name="DiagnosticsExportSuccessTitle" xml:space="preserve">
+    <value>Диагностический отчёт готов</value>
+  </data>
+  <data name="DiagnosticsExportSuccessMessage" xml:space="preserve">
+    <value>Пакет для поддержки создан, путь к нему скопирован в буфер обмена:
+
+{0}
+
+Проверьте zip-архив перед отправкой. В нём могут остаться названия приложений и устройств, идентификаторы процессов и другие сведения о вашей аудиосистеме.</value>
+  </data>
+  <data name="DiagnosticsExportConfirmTitle" xml:space="preserve">
+    <value>Экспорт диагностического отчёта</value>
+  </data>
+  <data name="DiagnosticsExportConfirmMessage" xml:space="preserve">
+    <value>Диагностический отчёт может содержать названия приложений и устройств, идентификаторы процессов, идентификаторы конечных точек звука Windows, состояние параметров и недавние журналы BetterTrumpet.
+
+Пути к папкам пользователя заменяются переменными среды, но всё же проверьте файлы перед отправкой.
+
+Создать отчёт сейчас?</value>
+  </data>
+  <data name="DiagnosticsExportReviewTitle" xml:space="preserve">
+    <value>Проверьте файлы диагностики</value>
+  </data>
+  <data name="DiagnosticsExportReviewMessage" xml:space="preserve">
+    <value>Файлы диагностики открыты в проводнике. Проверьте или измените их, затем нажмите «ОК», чтобы упаковать их в zip-архив.
+
+Нажмите «Отмена», чтобы оставить файлы без упаковки и продолжить редактирование.</value>
+  </data>
+  <data name="DiagnosticsExportStagingKeptMessage" xml:space="preserve">
+    <value>Файлы диагностики оставлены без упаковки, чтобы вы могли их проверить:
+
+{0}
+
+Путь к папке скопирован в буфер обмена.</value>
+  </data>
+  <data name="CrashDialogTitle" xml:space="preserve">
+    <value>BetterTrumpet</value>
+  </data>
+  <data name="CrashDialogFatalBody" xml:space="preserve">
+    <value>В BetterTrumpet произошла критическая ошибка, приложение будет закрыто.
+
+Отчёт сохранён в журналах.
+
+Подробности: {0}{1}</value>
+  </data>
+  <data name="CrashDialogNonFatalBody" xml:space="preserve">
+    <value>В BetterTrumpet возникла проблема.
+
+Приложение попытается продолжить работу.
+
+Подробности: {0}{1}</value>
+  </data>
+  <data name="CrashDialogDiagnosticPath" xml:space="preserve">
+    <value>
+
+Диагностический отчёт создан, путь к нему скопирован в буфер обмена:
+{0}</value>
+  </data>
+  <data name="CrashDialogUnknownError" xml:space="preserve">
+    <value>Неизвестная ошибка</value>
+  </data>
+  <data name="DiagnosticsExportFailedTitle" xml:space="preserve">
+    <value>Не удалось экспортировать диагностику</value>
+  </data>
+  <data name="DiagnosticsExportFailedMessage" xml:space="preserve">
+    <value>BetterTrumpet не удалось создать диагностический отчёт.
+
+Подробности: {0}</value>
+  </data>
+  <data name="SettingsUpdates" xml:space="preserve">
+    <value>Обновления</value>
+  </data>
+  <data name="SettingsUpdatesDesc" xml:space="preserve">
+    <value>Уведомления о новых версиях</value>
+  </data>
+  <data name="SettingsNotifyFor" xml:space="preserve">
+    <value>Уведомлять о:</value>
+  </data>
+  <data name="SettingsUpdateChannelAll" xml:space="preserve">
+    <value>Все</value>
+  </data>
+  <data name="SettingsUpdateChannelAllSub" xml:space="preserve">
+    <value>Патч+</value>
+  </data>
+  <data name="SettingsUpdateChannelMinor" xml:space="preserve">
+    <value>Минор+</value>
+  </data>
+  <data name="SettingsUpdateChannelMinorSub" xml:space="preserve">
+    <value>Минор+</value>
+  </data>
+  <data name="SettingsUpdateChannelMajor" xml:space="preserve">
+    <value>Мажор</value>
+  </data>
+  <data name="SettingsUpdateChannelMajorSub" xml:space="preserve">
+    <value>Мажор</value>
+  </data>
+  <data name="SettingsUpdateChannelNone" xml:space="preserve">
+    <value>Нет</value>
+  </data>
+  <data name="SettingsUpdateChannelNoneSub" xml:space="preserve">
+    <value>Выкл</value>
+  </data>
+  <data name="SettingsCheckUpdate" xml:space="preserve">
+    <value>Проверить</value>
+  </data>
+  <data name="SettingsInstallUpdate" xml:space="preserve">
+    <value>Установить обновление</value>
+  </data>
+  <data name="SettingsTelemetryDesc" xml:space="preserve">
+    <value>Один раз за запуск отправляет на bettertrumpet.com случайный идентификатор установки, версию приложения, версию Windows и время. Больше ничего не отправляется.</value>
+  </data>
+  <data name="SettingsTelemetryEnabled" xml:space="preserve">
+    <value>Включено</value>
+  </data>
+  <data name="SettingsTelemetryDisabled" xml:space="preserve">
+    <value>Отключено</value>
+  </data>
+  <data name="SettingsUpdateChannelAllDesc" xml:space="preserve">
+    <value>Все обновления</value>
+  </data>
+  <data name="SettingsUpdateChannelMinorMajorDesc" xml:space="preserve">
+    <value>Минорные и мажорные</value>
+  </data>
+  <data name="SettingsUpdateChannelMajorOnlyDesc" xml:space="preserve">
+    <value>Только мажорные</value>
+  </data>
+  <data name="SettingsUpdateChannelNoneDesc" xml:space="preserve">
+    <value>Без уведомлений об обновлениях</value>
+  </data>
+  <data name="SettingsUpdateChannelAllDetail" xml:space="preserve">
+    <value>Патчи, минорные и мажорные (например, 3.0.0 → 3.0.1)</value>
+  </data>
+  <data name="SettingsUpdateChannelMinorMajorDetail" xml:space="preserve">
+    <value>Только минорные и мажорные (например, 3.0 → 3.1)</value>
+  </data>
+  <data name="SettingsUpdateChannelMajorOnlyDetail" xml:space="preserve">
+    <value>Только мажорные (например, 3 → 4)</value>
+  </data>
+  <data name="SettingsUpdateChannelNoneDetail" xml:space="preserve">
+    <value>Без уведомлений об обновлениях</value>
+  </data>
+  <data name="SettingsUpdateStatusDownloading" xml:space="preserve">
+    <value>Загрузка...</value>
+  </data>
+  <data name="SettingsUpdateStatusChecking" xml:space="preserve">
+    <value>Проверка...</value>
+  </data>
+  <data name="SettingsUpdateStatusAvailable" xml:space="preserve">
+    <value>Доступна v{0}</value>
+  </data>
+  <data name="SettingsUpdateStatusUpToDate" xml:space="preserve">
+    <value>Обновлений нет</value>
+  </data>
+  <data name="SettingsExportImport" xml:space="preserve">
+    <value>Экспорт и импорт</value>
+  </data>
+  <data name="SettingsExportImportDesc" xml:space="preserve">
+    <value>Резервное копирование и восстановление всех параметров</value>
+  </data>
+  <data name="SettingsExportSettings" xml:space="preserve">
+    <value>Экспорт параметров</value>
+  </data>
+  <data name="SettingsImportSettings" xml:space="preserve">
+    <value>Импорт параметров</value>
+  </data>
+  <data name="SettingsImportSuccess" xml:space="preserve">
+    <value>Параметры импортированы! Для некоторых изменений может потребоваться перезапуск BetterTrumpet.</value>
+  </data>
+  <data name="SettingsImportTitle" xml:space="preserve">
+    <value>Импорт завершён</value>
+  </data>
+  <data name="SettingsResetConfirm" xml:space="preserve">
+    <value>Сбросить все цвета на стандартные цвета Windows?</value>
+  </data>
+  <data name="SettingsResetTitle" xml:space="preserve">
+    <value>Сброс темы</value>
+  </data>
+  <data name="SettingsDeleteConfirm" xml:space="preserve">
+    <value>Удалить «{0}»?</value>
+  </data>
+  <data name="SettingsDeleteTitle" xml:space="preserve">
+    <value>Удаление темы</value>
+  </data>
+  <data name="OnboardingWindowTitle" xml:space="preserve">
+    <value>Настройка BetterTrumpet</value>
+  </data>
+  <data name="OnboardingStepFormat" xml:space="preserve">
+    <value>Шаг {0} из {1}</value>
+  </data>
+  <data name="OnboardingAudioOutput" xml:space="preserve">
+    <value>Вывод звука</value>
+  </data>
+  <data name="OnboardingSubtitleAudio" xml:space="preserve">
+    <value>Выберите, куда выводить звук.</value>
+  </data>
+  <data name="OnboardingAppearance" xml:space="preserve">
+    <value>Оформление</value>
+  </data>
+  <data name="OnboardingSubtitleAppearance" xml:space="preserve">
+    <value>Выберите свой стиль.</value>
+  </data>
+  <data name="OnboardingPrivacy" xml:space="preserve">
+    <value>Конфиденциальность</value>
+  </data>
+  <data name="OnboardingSubtitlePrivacy" xml:space="preserve">
+    <value>Решите, отправлять ли BetterTrumpet один анонимный сигнал при каждом запуске.</value>
+  </data>
+  <data name="OnboardingTelemetryValueTitle" xml:space="preserve">
+    <value>Помогите нам подсчитать активные установки</value>
+  </data>
+  <data name="OnboardingTelemetryValueDesc" xml:space="preserve">
+    <value>При каждом запуске отправляются случайный идентификатор установки, версия приложения и версия Windows. Без данных о сбоях и личных данных.</value>
+  </data>
+  <data name="OnboardingTelemetryConfirmTitle" xml:space="preserve">
+    <value>Отключить сигнал об использовании?</value>
+  </data>
+  <data name="OnboardingTelemetryConfirmDesc" xml:space="preserve">
+    <value>Сигнал лишь показывает, сколько людей пользуется каждой версией. Его можно снова включить в разделе «Параметры &gt; Конфиденциальность».</value>
+  </data>
+  <data name="OnboardingTelemetryKeepEnabled" xml:space="preserve">
+    <value>Оставить включённым</value>
+  </data>
+  <data name="OnboardingTelemetryDisableAnyway" xml:space="preserve">
+    <value>Всё равно отключить</value>
+  </data>
+  <data name="OnboardingLaunchAtStartup" xml:space="preserve">
+    <value>Автозапуск</value>
+  </data>
+  <data name="OnboardingLaunchAtStartupDesc" xml:space="preserve">
+    <value>Запускается вместе с Windows</value>
+  </data>
+  <data name="OnboardingAllReady" xml:space="preserve">
+    <value>Всё готово</value>
+  </data>
+  <data name="OnboardingAllReadyDesc" xml:space="preserve">
+    <value>Нажмите на значок на панели задач, чтобы управлять звуком.</value>
+  </data>
+  <data name="OnboardingDeviceConfigured" xml:space="preserve">
+    <value>Аудиоустройство настроено</value>
+  </data>
+  <data name="OnboardingAppearanceChosen" xml:space="preserve">
+    <value>Оформление выбрано</value>
+  </data>
+  <data name="OnboardingPrivacyConfigured" xml:space="preserve">
+    <value>Конфиденциальность настроена</value>
+  </data>
+  <data name="OnboardingPinTitle" xml:space="preserve">
+    <value>Закрепите BetterTrumpet</value>
+  </data>
+  <data name="OnboardingPinDesc" xml:space="preserve">
+    <value>Перетащите значок BetterTrumpet из меню скрытых значков на панель задач, чтобы открывать его одним щелчком.</value>
+  </data>
+  <data name="OnboardingNoDevices" xml:space="preserve">
+    <value>Аудиоустройства не обнаружены.</value>
+  </data>
+  <data name="OnboardingSystemTheme" xml:space="preserve">
+    <value>Системная</value>
+  </data>
+  <data name="OnboardingSystemThemeDesc" xml:space="preserve">
+    <value>Как в Windows, приложение выглядит сдержанно.</value>
+  </data>
+  <data name="OnboardingCustomTheme" xml:space="preserve">
+    <value>Своя</value>
+  </data>
+  <data name="OnboardingCustomThemeDesc" xml:space="preserve">
+    <value>Палитра BetterTrumpet для более заметных ползунков и индикаторов.</value>
+  </data>
+  <data name="OnboardingCustomThemeNote" xml:space="preserve">
+    <value>Цвета BetterTrumpet</value>
+  </data>
+  <data name="OnboardingRecommendedBadge" xml:space="preserve">
+    <value>Рекомендуется</value>
+  </data>
+  <data name="OnboardingSetupReadyDesc" xml:space="preserve">
+    <value>Ваш выбор применён.</value>
+  </data>
+  <data name="OnboardingTrayAccessDesc" xml:space="preserve">
+    <value>Значок в трее даёт доступ к управлению приложениями и устройствами одним щелчком.</value>
+  </data>
+  <data name="OnboardingSkip" xml:space="preserve">
+    <value>Пропустить</value>
+  </data>
+  <data name="OnboardingBack" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+  <data name="OnboardingContinue" xml:space="preserve">
+    <value>Далее</value>
+  </data>
+  <data name="OnboardingDone" xml:space="preserve">
+    <value>Готово!</value>
+  </data>
+  <data name="UpdateTextInstalling" xml:space="preserve">
+    <value>Установка обновления...</value>
+  </data>
+  <data name="UpdateTextDownloading" xml:space="preserve">
+    <value>Загрузка обновления...</value>
+  </data>
+  <data name="UpdateTextAvailable" xml:space="preserve">
+    <value>Доступно обновление: v{0}</value>
+  </data>
+  <data name="UpdateTextUpToDate" xml:space="preserve">
+    <value>Обновлений нет</value>
+  </data>
+  <data name="UpdateTextNeverChecked" xml:space="preserve">
+    <value>Проверка не выполнялась</value>
+  </data>
+  <data name="UpdateTextLastChecked" xml:space="preserve">
+    <value>Последняя проверка: {0}</value>
+  </data>
+  <data name="UpdateContextMenu" xml:space="preserve">
+    <value>Обновить (v{0})</value>
+  </data>
+  <data name="ChangelogTitle" xml:space="preserve">
+    <value>BetterTrumpet обновлён</value>
+  </data>
+  <data name="ChangelogSubtitle" xml:space="preserve">
+    <value>Установлена версия {0}.</value>
+  </data>
+  <data name="ChangelogThanks" xml:space="preserve">
+    <value>Уже более 30 000 загрузок. Спасибо!</value>
+  </data>
+  <data name="ChangelogReadLetter" xml:space="preserve">
+    <value>Прочитать моё письмо</value>
+  </data>
+  <data name="ButterSmoothAnnouncement" xml:space="preserve">
+    <value>Вышло новое приложение</value>
+  </data>
+  <data name="ButterSmoothDescription" xml:space="preserve">
+    <value>Новая панель для Windows 11, а также меню «Пуск», Alt+Tab, ваша музыка, почта и планы на день. Бесплатно и с открытым кодом, от автора BetterTrumpet.</value>
+  </data>
+  <data name="ButterSmoothOpenSite" xml:space="preserve">
+    <value>Посмотреть</value>
+  </data>
+  <data name="ChangelogViewReleaseNotes" xml:space="preserve">
+    <value>Что нового</value>
+  </data>
+  <data name="ChangelogContinue" xml:space="preserve">
+    <value>ОК</value>
+  </data>
+  <data name="PresetCategoryAll" xml:space="preserve">
+    <value>Все</value>
+  </data>
+  <data name="PresetCategoryMinimal" xml:space="preserve">
+    <value>Минимализм</value>
+  </data>
+  <data name="PresetCategoryBrands" xml:space="preserve">
+    <value>Бренды</value>
+  </data>
+  <data name="PresetCategoryAtmosphere" xml:space="preserve">
+    <value>Атмосфера</value>
+  </data>
+  <data name="PresetCategoryDeveloper" xml:space="preserve">
+    <value>Разработчику</value>
+  </data>
+  <data name="PresetCategoryAccessibility" xml:space="preserve">
+    <value>Спец. возможности</value>
+  </data>
+  <data name="ColorLabelThumb" xml:space="preserve">
+    <value>Бегунок</value>
+  </data>
+  <data name="ColorLabelFill" xml:space="preserve">
+    <value>Заливка</value>
+  </data>
+  <data name="ColorLabelTrackBg" xml:space="preserve">
+    <value>Фон дорожки</value>
+  </data>
+  <data name="ColorLabelPeakMeter" xml:space="preserve">
+    <value>Уровень</value>
+  </data>
+  <data name="ColorLabelWindowBg" xml:space="preserve">
+    <value>Фон окна</value>
+  </data>
+  <data name="ColorLabelText" xml:space="preserve">
+    <value>Текст</value>
+  </data>
+  <data name="ColorLabelGlow" xml:space="preserve">
+    <value>Свечение</value>
+  </data>
+  <data name="SettingsAppVolumesTitle" xml:space="preserve">
+    <value>Громкость приложений</value>
+  </data>
+  <data name="SettingsRememberAppVolumes" xml:space="preserve">
+    <value>Запоминать громкость приложений</value>
+  </data>
+  <data name="SettingsRememberAppVolumesDesc" xml:space="preserve">
+    <value>При повторном запуске приложения восстанавливать громкость, последний раз заданную для него в BetterTrumpet. Правила приложений имеют приоритет.</value>
+  </data>
+  <data name="SettingsExperimentalBadge" xml:space="preserve">
+    <value>Экспериментально</value>
+  </data>
+  <data name="PeakMeterStyleClassic" xml:space="preserve">
+    <value>Классический</value>
+  </data>
+  <data name="PeakMeterStyleDotted" xml:space="preserve">
+    <value>Точки</value>
+  </data>
+  <data name="PeakMeterStyleBlocks" xml:space="preserve">
+    <value>Блоки</value>
+  </data>
+  <data name="PeakMeterStyleBars" xml:space="preserve">
+    <value>Полосы</value>
+  </data>
+  <data name="PeakMeterStyleWave" xml:space="preserve">
+    <value>Волна</value>
+  </data>
+  <data name="SettingsProfileDeviceCountFormat" xml:space="preserve">
+    <value>Устройств: {0} | {1}</value>
+  </data>
+  <data name="SettingsMoreOptions" xml:space="preserve">
+    <value>Дополнительно</value>
+  </data>
+  <data name="WebSettingsCategoryEssentials" xml:space="preserve">
+    <value>Основное</value>
+  </data>
+  <data name="WebSettingsCategoryAudio" xml:space="preserve">
+    <value>Звук</value>
+  </data>
+  <data name="WebSettingsCategoryExperience" xml:space="preserve">
+    <value>Интерфейс</value>
+  </data>
+  <data name="WebSettingsHiddenDevices" xml:space="preserve">
+    <value>Скрытые устройства</value>
+  </data>
+  <data name="WebSettingsRecordShortcut" xml:space="preserve">
+    <value>Записать сочетание</value>
+  </data>
+  <data name="WebSettingsClearShortcut" xml:space="preserve">
+    <value>Очистить сочетание</value>
+  </data>
+  <data name="WebSettingsDeviceShortcuts" xml:space="preserve">
+    <value>Клавиши устройств</value>
+  </data>
+  <data name="WebSettingsDeviceShortcutDesc" xml:space="preserve">
+    <value>Переключиться на это устройство</value>
+  </data>
+  <data name="WebSettingsDeviceShortcutsDesc" xml:space="preserve">
+    <value>Меняйте устройство воспроизведения по умолчанию одним сочетанием клавиш.</value>
+  </data>
+  <data name="WebSettingsDefaultDeviceBadge" xml:space="preserve">
+    <value>По умолчанию</value>
+  </data>
+  <data name="WebSettingsRestoreButton" xml:space="preserve">
+    <value>Восстановить</value>
+  </data>
+  <data name="WebSettingsNavigation" xml:space="preserve">
+    <value>Параметры</value>
+  </data>
+  <data name="WebSettingsCollapseSidebar" xml:space="preserve">
+    <value>Свернуть боковую панель</value>
+  </data>
+  <data name="WebSettingsExpandSidebar" xml:space="preserve">
+    <value>Развернуть боковую панель</value>
+  </data>
+  <data name="WebSettingsCloseNavigation" xml:space="preserve">
+    <value>Закрыть навигацию</value>
+  </data>
+  <data name="WebSettingsOpenNavigation" xml:space="preserve">
+    <value>Открыть навигацию</value>
+  </data>
+  <data name="WebSettingsLoading" xml:space="preserve">
+    <value>Загрузка параметров</value>
+  </data>
+  <data name="WebSettingsPressShortcut" xml:space="preserve">
+    <value>Нажмите клавиши · Esc: очистить</value>
+  </data>
+  <data name="WebSettingsEcoActive" xml:space="preserve">
+    <value>Эко</value>
+  </data>
+  <data name="WebSettingsProfileSelected" xml:space="preserve">
+    <value>Выбран</value>
+  </data>
+  <data name="ShortcutsPageSubtitle" xml:space="preserve">
+    <value>Назначьте глобальные горячие клавиши для быстрого управления звуком.</value>
+  </data>
+  <data name="WebSettingsEmpty" xml:space="preserve">
+    <value>Пока ничего не настроено.</value>
+  </data>
+  <data name="WebSettingsSeconds" xml:space="preserve">
+    <value>сек.</value>
+  </data>
+  <data name="AutoUpdateCheckboxText" xml:space="preserve">
+    <value>Проверять обновления автоматически</value>
+  </data>
+  <data name="SettingsDeviceChangeNotify" xml:space="preserve">
+    <value>Смена устройства</value>
+  </data>
+  <data name="SettingsDeviceChangeNotifyDesc" xml:space="preserve">
+    <value>Уведомление при смене устройства воспроизведения по умолчанию</value>
+  </data>
+  <data name="SettingsNotifyOnDeviceChange" xml:space="preserve">
+    <value>Уведомлять о смене устройства по умолчанию</value>
+  </data>
+  <data name="DefaultDeviceChangedNotificationTitle" xml:space="preserve">
+    <value>Устройство воспроизведения</value>
+  </data>
+  <data name="SettingsFocusLostVolume" xml:space="preserve">
+    <value>Потеря фокуса</value>
+  </data>
+  <data name="SettingsFocusLostVolumeDesc" xml:space="preserve">
+    <value>Отключать или приглушать звук приложений, когда активно другое окно</value>
+  </data>
+  <data name="SettingsUseFocusLostVolume" xml:space="preserve">
+    <value>Снижать громкость приложений без фокуса</value>
+  </data>
+  <data name="SettingsFocusLostAttenuate" xml:space="preserve">
+    <value>Фоновая громкость (0% без звука)</value>
+  </data>
+  <data name="SettingsFocusLostAttenuateHint" xml:space="preserve">
+    <value>Правила фиксации и постоянного отключения звука не затрагиваются. Прежняя громкость вернётся, когда приложение снова получит фокус.</value>
+  </data>
+  <data name="SettingsFocusLostFade" xml:space="preserve">
+    <value>Длительность затухания</value>
+  </data>
+  <data name="SettingsFocusLostFadeHint" xml:space="preserve">
+    <value>0 мс: мгновенно. Та же длительность используется при восстановлении исходной громкости.</value>
+  </data>
+  <data name="SettingsFocusLostScope" xml:space="preserve">
+    <value>Затрагиваемые приложения</value>
+  </data>
+  <data name="SettingsFocusLostAllApps" xml:space="preserve">
+    <value>Все приложения</value>
+  </data>
+  <data name="SettingsFocusLostSelectedApps" xml:space="preserve">
+    <value>Только выбранные в правилах приложений</value>
+  </data>
+  <data name="SettingsFocusLostSelectedHint" xml:space="preserve">
+    <value>Чтобы выбрать приложение, отметьте «Потеря фокуса» в его правиле или используйте меню приложения во всплывающем окне.</value>
+  </data>
+  <data name="AppRulesFocusLostColumnText" xml:space="preserve">
+    <value>Потеря фокуса</value>
+  </data>
+  <data name="FocusLostAppButtonText" xml:space="preserve">
+    <value>Поведение при потере фокуса</value>
+  </data>
+  <data name="FocusLostAppMenuText" xml:space="preserve">
+    <value>Учитывать это приложение при потере фокуса</value>
+  </data>
+  <data name="FocusLostAppMenuDisableText" xml:space="preserve">
+    <value>Не учитывать это приложение при потере фокуса</value>
+  </data>
+  <data name="WebSettingsPresetName" xml:space="preserve">
+    <value>Название пресета</value>
+  </data>
+  <data name="WebSettingsThemeName" xml:space="preserve">
+    <value>Название темы</value>
+  </data>
+  <data name="WebSettingsAppearanceDesc" xml:space="preserve">
+    <value>Выберите согласованную палитру и доработайте её ниже.</value>
+  </data>
+  <data name="WebSettingsDiagnostics" xml:space="preserve">
+    <value>Диагностика</value>
+  </data>
+  <data name="WebSettingsExportDiagnostics" xml:space="preserve">
+    <value>Экспорт диагностики</value>
+  </data>
+  <data name="WebSettingsDiagnosticsDesc" xml:space="preserve">
+    <value>Создайте пакет для поддержки (журналы и состояние приложения), чтобы приложить его к сообщению об ошибке. Ничего не отправляется автоматически.</value>
+  </data>
+  <data name="WebSettingsRestoreAllDevices" xml:space="preserve">
+    <value>Восстановить все устройства</value>
+  </data>
+  <data name="WebSettingsShowDeviceSwitchNotification" xml:space="preserve">
+    <value>Уведомлять при переключении устройств</value>
+  </data>
+  <data name="WebSettingsShowDeviceSwitchNotificationDesc" xml:space="preserve">
+    <value>Показывать уведомление, когда сочетание клавиш меняет устройство по умолчанию.</value>
+  </data>
+  <data name="WebSettingsPeakStyleClassic" xml:space="preserve">
+    <value>Классический</value>
+  </data>
+  <data name="WebSettingsPeakStyleDotted" xml:space="preserve">
+    <value>Точки</value>
+  </data>
+  <data name="WebSettingsPeakStyleBlocks" xml:space="preserve">
+    <value>Блоки</value>
+  </data>
+  <data name="WebSettingsPeakStyleBars" xml:space="preserve">
+    <value>Полосы</value>
+  </data>
+  <data name="WebSettingsPeakStyleWave" xml:space="preserve">
+    <value>Волна</value>
+  </data>
+  <data name="WebSettingsSecondsShort" xml:space="preserve">
+    <value>с</value>
+  </data>
+  <data name="WebSettingsHealthMemory" xml:space="preserve">
+    <value>Память</value>
+  </data>
+  <data name="WebSettingsHealthPeak" xml:space="preserve">
+    <value>пик</value>
+  </data>
+  <data name="WebSettingsHealthUser" xml:space="preserve">
+    <value>Объекты окон (USER)</value>
+  </data>
+  <data name="WebSettingsHealthGdi" xml:space="preserve">
+    <value>Графические объекты (GDI)</value>
+  </data>
+  <data name="WebSettingsHealthHint" xml:space="preserve">
+    <value>Счётчики ресурсов Windows для поиска утечек. Число графических (GDI) и оконных (USER) объектов должно оставаться примерно постоянным; пики показывают наибольшие значения с момента запуска.</value>
+  </data>
+  <data name="WebSettingsHealthThreads" xml:space="preserve">
+    <value>Потоки</value>
+  </data>
+  <data name="WebSettingsHealthUptime" xml:space="preserve">
+    <value>Время работы</value>
+  </data>
+  <data name="WebSettingsHealthUnavailable" xml:space="preserve">
+    <value>Данные о состоянии недоступны</value>
+  </data>
+  <data name="WebSettingsShortcutsGlobal" xml:space="preserve">
+    <value>Глобальные сочетания клавиш</value>
+  </data>
+  <data name="WebSettingsUpdatesSection" xml:space="preserve">
+    <value>Проверка обновлений</value>
+  </data>
+  <data name="WebSettingsMediaPopupSection" xml:space="preserve">
+    <value>Отображение</value>
+  </data>
+  <data name="WebSettingsPrivacySection" xml:space="preserve">
+    <value>Анонимный сигнал об использовании</value>
+  </data>
+  <data name="WebSettingsPrivacySectionDesc" xml:space="preserve">
+    <value>Что может отправлять BetterTrumpet.</value>
+  </data>
+  <data name="WebSettingsPrivacyPageSubtitle" xml:space="preserve">
+    <value>Анонимный сигнал об использовании и резервная копия параметров.</value>
+  </data>
+  <data name="WebSettingsHotkeyFlyoutDesc" xml:space="preserve">
+    <value>Показать всплывающее окно громкости откуда угодно.</value>
+  </data>
+  <data name="WebSettingsHotkeyMixerDesc" xml:space="preserve">
+    <value>Открыть полный микшер громкости.</value>
+  </data>
+  <data name="WebSettingsHotkeySettingsDesc" xml:space="preserve">
+    <value>Открыть это окно параметров.</value>
+  </data>
+  <data name="WebSettingsHotkeyVolumeUpDesc" xml:space="preserve">
+    <value>Увеличить громкость всех устройств воспроизведения.</value>
+  </data>
+  <data name="WebSettingsHotkeyVolumeDownDesc" xml:space="preserve">
+    <value>Уменьшить громкость всех устройств воспроизведения.</value>
+  </data>
+  <data name="WebSettingsHotkeySwitchDeviceDesc" xml:space="preserve">
+    <value>Переключиться на следующее устройство воспроизведения.</value>
+  </data>
+  <data name="WebSettingsCustomTheme" xml:space="preserve">
+    <value>Своя</value>
+  </data>
+  <data name="WebSettingsConfirmDelete" xml:space="preserve">
+    <value>Точно?</value>
+  </data>
+  <data name="WebSettingsConfirmClearAll" xml:space="preserve">
+    <value>Удалить все правила?</value>
+  </data>
+  <data name="WebSettingsCancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="WebSettingsSaved" xml:space="preserve">
+    <value>Сохранено</value>
+  </data>
+  <data name="WebSettingsApplied" xml:space="preserve">
+    <value>Применено</value>
+  </data>
+  <data name="WebSettingsHexColor" xml:space="preserve">
+    <value>Цвет HEX</value>
+  </data>
+  <data name="WebSettingsPreview" xml:space="preserve">
+    <value>Просмотр</value>
+  </data>
+  <data name="WebSettingsAppHealth" xml:space="preserve">
+    <value>Состояние приложения</value>
+  </data>
+  <data name="WebSettingsSearchShortcut" xml:space="preserve">
+    <value>Поиск</value>
+  </data>
+  <data name="WebSettingsDisabledByEco" xml:space="preserve">
+    <value>Заменено режимом экономии</value>
+  </data>
+  <data name="WebSettingsRequiresSmoothAnimation" xml:space="preserve">
+    <value>Нужна плавная анимация громкости</value>
+  </data>
+  <data name="WebSettingsRequiresAutoCheck" xml:space="preserve">
+    <value>Нужна автоматическая проверка</value>
+  </data>
+  <data name="QuickTrumpetToastTitleFormat" xml:space="preserve">
+    <value>«{0}»: применено</value>
+  </data>
+  <data name="QuickTrumpetSummaryEmpty" xml:space="preserve">
+    <value>Пустой пресет</value>
+  </data>
+  <data name="QuickTrumpetSummaryNothing" xml:space="preserve">
+    <value>Нечего менять</value>
+  </data>
+  <data name="QuickTrumpetSummaryMissingFormat" xml:space="preserve">
+    <value>Не подключено: {0}</value>
+  </data>
+  <data name="QuickTrumpetSummaryDeviceOne" xml:space="preserve">
+    <value>1 устройство</value>
+  </data>
+  <data name="QuickTrumpetSummaryDevicesFormat" xml:space="preserve">
+    <value>Устройств: {0}</value>
+  </data>
+  <data name="QuickTrumpetSummaryAppOne" xml:space="preserve">
+    <value>1 приложение</value>
+  </data>
+  <data name="QuickTrumpetSummaryAppsFormat" xml:space="preserve">
+    <value>Приложений: {0}</value>
+  </data>
+  <data name="QuickTrumpetSummaryPlaybackFormat" xml:space="preserve">
+    <value>Вывод → {0}</value>
+  </data>
+  <data name="QuickTrumpetSummaryPlaybackCommsFormat" xml:space="preserve">
+    <value>Вывод звонков → {0}</value>
+  </data>
+  <data name="QuickTrumpetSummaryRecordingFormat" xml:space="preserve">
+    <value>Микрофон → {0}</value>
+  </data>
+  <data name="QuickTrumpetSummaryRecordingCommsFormat" xml:space="preserve">
+    <value>Микрофон звонков → {0}</value>
+  </data>
+  <data name="QuickTrumpetRolePlayback" xml:space="preserve">
+    <value>Вывод</value>
+  </data>
+  <data name="QuickTrumpetRolePlaybackComms" xml:space="preserve">
+    <value>Вывод звонков</value>
+  </data>
+  <data name="QuickTrumpetRoleRecording" xml:space="preserve">
+    <value>Микрофон</value>
+  </data>
+  <data name="QuickTrumpetRoleRecordingComms" xml:space="preserve">
+    <value>Микрофон для звонков</value>
+  </data>
+  <data name="SettingsQuickTrumpetNextHotkey" xml:space="preserve">
+    <value>Следующий пресет</value>
+  </data>
+  <data name="SettingsQuickTrumpetPreviousHotkey" xml:space="preserve">
+    <value>Предыдущий пресет</value>
+  </data>
+  <data name="WebSettingsHotkeyNextPresetDesc" xml:space="preserve">
+    <value>Применяет следующий пресет QuickTrumpet по кругу.</value>
+  </data>
+  <data name="WebSettingsHotkeyPreviousPresetDesc" xml:space="preserve">
+    <value>Применяет предыдущий пресет QuickTrumpet по кругу.</value>
+  </data>
+  <data name="WebSettingsQtPresetsDesc" xml:space="preserve">
+    <value>Пресет может переключать устройство вывода и микрофон по умолчанию, задавать громкость устройств и приложений в любом сочетании. Применяйте его здесь, сочетанием клавиш или через bt CLI.</value>
+  </data>
+  <data name="WebSettingsQtNewPreset" xml:space="preserve">
+    <value>Новый пресет</value>
+  </data>
+  <data name="WebSettingsQtNewPresetDesc" xml:space="preserve">
+    <value>Сохраняет отмеченное ниже в текущем состоянии.</value>
+  </data>
+  <data name="WebSettingsQtWhatToSave" xml:space="preserve">
+    <value>Что сохраняет этот пресет</value>
+  </data>
+  <data name="WebSettingsQtNothingSelected" xml:space="preserve">
+    <value>Отметьте хотя бы один пункт.</value>
+  </data>
+  <data name="WebSettingsQtIncludeDefaults" xml:space="preserve">
+    <value>Устройства по умолчанию</value>
+  </data>
+  <data name="WebSettingsQtIncludeDefaultsDesc" xml:space="preserve">
+    <value>Переключать устройство вывода и микрофон Windows, например колонки + настольный микрофон или гарнитура + её микрофон.</value>
+  </data>
+  <data name="WebSettingsQtIncludeDevices" xml:space="preserve">
+    <value>Громкость устройств</value>
+  </data>
+  <data name="WebSettingsQtIncludeDevicesDesc" xml:space="preserve">
+    <value>Громкость и отключение звука отмеченных устройств вывода.</value>
+  </data>
+  <data name="WebSettingsQtIncludeApps" xml:space="preserve">
+    <value>Громкость приложений</value>
+  </data>
+  <data name="WebSettingsQtIncludeAppsDesc" xml:space="preserve">
+    <value>Громкость и отключение звука каждого приложения в микшере.</value>
+  </data>
+  <data name="WebSettingsQtAppsOpenFormat" xml:space="preserve">
+    <value>Открытых приложений: {0}</value>
+  </data>
+  <data name="WebSettingsQtDevicesCheckedFormat" xml:space="preserve">
+    <value>Отмечено {0} из {1}</value>
+  </data>
+  <data name="WebSettingsQtChoose" xml:space="preserve">
+    <value>Выбрать</value>
+  </data>
+  <data name="WebSettingsQtDontChange" xml:space="preserve">
+    <value>Не менять</value>
+  </data>
+  <data name="WebSettingsQtNotConnected" xml:space="preserve">
+    <value>Не подключено</value>
+  </data>
+  <data name="WebSettingsQtNoDevice" xml:space="preserve">
+    <value>Нет доступных</value>
+  </data>
+  <data name="WebSettingsQtRouteApps" xml:space="preserve">
+    <value>Возвращать приложения на их устройства</value>
+  </data>
+  <data name="WebSettingsQtRouteAppsDesc" xml:space="preserve">
+    <value>Закрепляет каждое приложение за устройством вывода, на котором оно играло при сохранении, чтобы оно не переключалось вслед за устройством по умолчанию.</value>
+  </data>
+  <data name="WebSettingsQtUpdateFromCurrent" xml:space="preserve">
+    <value>Обновить из текущего микса</value>
+  </data>
+  <data name="WebSettingsQtUpdateFromCurrentDesc" xml:space="preserve">
+    <value>Заново считывает текущую громкость и устройства по умолчанию для содержимого пресета.</value>
+  </data>
+  <data name="WebSettingsQtUpdateConfirm" xml:space="preserve">
+    <value>Перезаписать значения?</value>
+  </data>
+  <data name="WebSettingsQtUpdated" xml:space="preserve">
+    <value>Обновлено</value>
+  </data>
+  <data name="WebSettingsQtAddDevice" xml:space="preserve">
+    <value>Добавить устройство</value>
+  </data>
+  <data name="WebSettingsQtRemoveEntry" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="WebSettingsQtMuteEntry" xml:space="preserve">
+    <value>Без звука</value>
+  </data>
+  <data name="WebSettingsQtNoDeviceEntries" xml:space="preserve">
+    <value>Громкость устройств не сохранена.</value>
+  </data>
+  <data name="WebSettingsQtNoAppEntries" xml:space="preserve">
+    <value>Громкость приложений не сохранена.</value>
+  </data>
+  <data name="WebSettingsQtLastApplied" xml:space="preserve">
+    <value>Применён последним</value>
+  </data>
+  <data name="WebSettingsQtCycleTitle" xml:space="preserve">
+    <value>Перебор пресетов</value>
+  </data>
+  <data name="WebSettingsQtCycleDesc" xml:space="preserve">
+    <value>Одно сочетание клавиш переключает пресеты по порядку списка и по кругу.</value>
+  </data>
+  <data name="WebSettingsQtNotificationTitle" xml:space="preserve">
+    <value>Подтверждение</value>
+  </data>
+  <data name="WebSettingsQtNotificationDuration" xml:space="preserve">
+    <value>Длительность уведомления</value>
+  </data>
+  <data name="WebSettingsQtNotificationDurationDesc" xml:space="preserve">
+    <value>Сколько подтверждение остаётся на экране.</value>
+  </data>
+  <data name="SettingsTrayIconDeviceType" xml:space="preserve">
+    <value>Показывать тип устройства вывода</value>
+  </data>
+  <data name="SettingsTrayIconDeviceTypeDesc" xml:space="preserve">
+    <value>Значок наушников или монитора по устройству вывода по умолчанию (гарнитуры отображаются как наушники). Для колонок остаётся обычный значок; недоступно со старым значком.</value>
+  </data>
+  <data name="WebSettingsRequiresModernIcon" xml:space="preserve">
+    <value>Отключите старый значок, чтобы показывать тип устройства.</value>
+  </data>
+  <data name="SettingsTrayIconAnimate" xml:space="preserve">
+    <value>Анимировать значок в трее во время звука</value>
+  </data>
+  <data name="SettingsTrayIconAnimateDesc" xml:space="preserve">
+    <value>Отключите, чтобы значок не двигался. Недоступно со старым значком.</value>
+  </data>
+  <data name="MediaPopupNoMedia" xml:space="preserve">
+    <value>Ничего не воспроизводится</value>
+  </data>
+  <data name="MediaPopupMuteTooltip" xml:space="preserve">
+    <value>Вкл/выкл звук</value>
+  </data>
+  <data name="MediaPopupShuffleTooltip" xml:space="preserve">
+    <value>Перемешать</value>
+  </data>
+  <data name="MediaPopupRepeatTooltip" xml:space="preserve">
+    <value>Повтор</value>
+  </data>
+  <data name="SettingsTickSound" xml:space="preserve">
+    <value>Звук щелчка</value>
+  </data>
+  <data name="SettingsTickSoundDesc" xml:space="preserve">
+    <value>Проигрывается один раз при выборе, чтобы его можно было услышать.</value>
+  </data>
+  <data name="SettingsTickSoundClassic" xml:space="preserve">
+    <value>Классический</value>
+  </data>
+  <data name="SettingsTickSoundCrystal" xml:space="preserve">
+    <value>Хрустальный</value>
+  </data>
+  <data name="SettingsTickSoundLow" xml:space="preserve">
+    <value>Низкий</value>
+  </data>
+  <data name="SettingsTickSoundMuffled" xml:space="preserve">
+    <value>Приглушённый</value>
+  </data>
+  <data name="SettingsTickSoundSharp" xml:space="preserve">
+    <value>Резкий</value>
+  </data>
+  <data name="WebSettingsLanguage" xml:space="preserve">
+    <value>Язык</value>
+  </data>
+  <data name="WebSettingsLanguageDesc" xml:space="preserve">
+    <value>Вступит в силу при следующем запуске BetterTrumpet.</value>
+  </data>
+  <data name="WebSettingsLanguageSystem" xml:space="preserve">
+    <value>Как в Windows</value>
   </data>
 </root>

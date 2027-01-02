@@ -136,7 +136,7 @@
     <value>Sembla que no tens dispositius de reproducció.</value>
   </data>
   <data name="NoDeviceTrayText" xml:space="preserve">
-    <value>EarTrumpet: No hi ha dispositius de reproducció</value>
+    <value>BetterTrumpet: No hi ha dispositius de reproducció</value>
   </data>
   <data name="PlaybackDevicesText" xml:space="preserve">
     <value>Dispositius de reproducció</value>
@@ -238,7 +238,7 @@
     <value>Configurar dreceres i obtenir ajuda</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
-    <value>Configuració d'EarTrumpet</value>
+    <value>Configuració d'BetterTrumpet</value>
   </data>
   <data name="ShortcutsPageText" xml:space="preserve">
     <value>Dreceres</value>
@@ -277,13 +277,13 @@
     <value>Tancar</value>
   </data>
   <data name="WelcomeDialogHeaderText" xml:space="preserve">
-    <value>Benvingut a EarTrumpet</value>
+    <value>Benvingut a BetterTrumpet</value>
   </data>
   <data name="CriticalFailureDialogHeaderText" xml:space="preserve">
-    <value>EarTrumpet no s'ha pogut iniciar</value>
+    <value>BetterTrumpet no s'ha pogut iniciar</value>
   </data>
   <data name="CriticalFailureFontLookupHelpText" xml:space="preserve">
-    <value>Una font invàlida del teu sistema no deixa que EarTrumpet s'iniciï.
+    <value>Una font invàlida del teu sistema no deixa que BetterTrumpet s'iniciï.
 Accedir a [https://eartrumpet.app/jmp/fixfonts] ara?</value>
   </data>
   <data name="ToggleMuteToolTip" xml:space="preserve">
@@ -398,13 +398,13 @@ Accedir a [https://eartrumpet.app/jmp/fixfonts] ara?</value>
     <value>Editar</value>
   </data>
   <data name="EtaXmlFileText" xml:space="preserve">
-    <value>Accions d'EarTrumpet XML</value>
+    <value>Accions d'BetterTrumpet XML</value>
   </data>
   <data name="EventTrigger_AddText" xml:space="preserve">
-    <value>EarTrumpet comença o finalitza</value>
+    <value>BetterTrumpet comença o finalitza</value>
   </data>
   <data name="EventTrigger_LinkText" xml:space="preserve">
-    <value> EarTrumpet {Option}</value>
+    <value> BetterTrumpet {Option}</value>
   </data>
   <data name="EveryAppText" xml:space="preserve">
     <value>Totes les aplicacions</value>

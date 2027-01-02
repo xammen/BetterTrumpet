@@ -136,7 +136,7 @@
     <value>Izgleda da nemate uređaje za reprodukciju.</value>
   </data>
   <data name="NoDeviceTrayText" xml:space="preserve">
-    <value>EarTrumpet: Nema uređaja za reprodukciju</value>
+    <value>BetterTrumpet: Nema uređaja za reprodukciju</value>
   </data>
   <data name="PlaybackDevicesText" xml:space="preserve">
     <value>Uređaji za reprodukciju</value>
@@ -238,7 +238,7 @@
     <value>Konfiguriraj postavke i potraži pomoć</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
-    <value>Postavke EarTrumpeta</value>
+    <value>Postavke BetterTrumpeta</value>
   </data>
   <data name="ShortcutsPageText" xml:space="preserve">
     <value>Prečaci</value>
@@ -277,13 +277,13 @@
     <value>Zatvori</value>
   </data>
   <data name="WelcomeDialogHeaderText" xml:space="preserve">
-    <value>Dobrodošli u EarTrumpet</value>
+    <value>Dobrodošli u BetterTrumpet</value>
   </data>
   <data name="CriticalFailureDialogHeaderText" xml:space="preserve">
-    <value>EarTrumpet se nije uspio pokrenuti</value>
+    <value>BetterTrumpet se nije uspio pokrenuti</value>
   </data>
   <data name="CriticalFailureFontLookupHelpText" xml:space="preserve">
-    <value>Pokvaren font na Vašem sistemu onemogućava EarTrumpetu pokretanje.
+    <value>Pokvaren font na Vašem sistemu onemogućava BetterTrumpetu pokretanje.
 
 Otvoriti [https://eartrumpet.app/jmp/fixfonts]?</value>
   </data>
@@ -399,13 +399,13 @@ Otvoriti [https://eartrumpet.app/jmp/fixfonts]?</value>
     <value>Uredi</value>
   </data>
   <data name="EtaXmlFileText" xml:space="preserve">
-    <value>EarTrumpet XML akcija</value>
+    <value>BetterTrumpet XML akcija</value>
   </data>
   <data name="EventTrigger_AddText" xml:space="preserve">
-    <value>EarTrumpet je pokrenut ili ugašen</value>
+    <value>BetterTrumpet je pokrenut ili ugašen</value>
   </data>
   <data name="EventTrigger_LinkText" xml:space="preserve">
-    <value> EarTrumpet {Option}</value>
+    <value> BetterTrumpet {Option}</value>
   </data>
   <data name="EveryAppText" xml:space="preserve">
     <value>Svaka aplikacija</value>

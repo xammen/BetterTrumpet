@@ -136,7 +136,7 @@
     <value>Herhangi bir oynatma aygıtınız yok gibi görünüyor.</value>
   </data>
   <data name="NoDeviceTrayText" xml:space="preserve">
-    <value>EarTrumpet: Oynatma aygıtı bulunamadı</value>
+    <value>BetterTrumpet: Oynatma aygıtı bulunamadı</value>
   </data>
   <data name="PlaybackDevicesText" xml:space="preserve">
     <value>Oynatma aygıtları</value>
@@ -238,7 +238,7 @@
     <value>Kısayolları yapılandırın ve yardım alın</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
-    <value>EarTrumpet Ayarları</value>
+    <value>BetterTrumpet Ayarları</value>
   </data>
   <data name="ShortcutsPageText" xml:space="preserve">
     <value>Kısayollar</value>
@@ -277,10 +277,10 @@
     <value>Kapat</value>
   </data>
   <data name="WelcomeDialogHeaderText" xml:space="preserve">
-    <value>EarTrumpet'a hoş geldiniz</value>
+    <value>BetterTrumpet'a hoş geldiniz</value>
   </data>
   <data name="CriticalFailureDialogHeaderText" xml:space="preserve">
-    <value>EarTrumpet başlatılamadı</value>
+    <value>BetterTrumpet başlatılamadı</value>
   </data>
   <data name="CriticalFailureFontLookupHelpText" xml:space="preserve">
     <value>Sisteminizde bozuk bir yazı tipi eartrumpet'in başlamasını engelliyor.
@@ -399,13 +399,13 @@
     <value>Düzenle</value>
   </data>
   <data name="EtaXmlFileText" xml:space="preserve">
-    <value>EarTrumpet Eylemler XMLsi</value>
+    <value>BetterTrumpet Eylemler XMLsi</value>
   </data>
   <data name="EventTrigger_AddText" xml:space="preserve">
-    <value>EarTrumpet başlayınca veya durunca</value>
+    <value>BetterTrumpet başlayınca veya durunca</value>
   </data>
   <data name="EventTrigger_LinkText" xml:space="preserve">
-    <value> EarTrumpet {Option}</value>
+    <value> BetterTrumpet {Option}</value>
   </data>
   <data name="EveryAppText" xml:space="preserve">
     <value>Her uygulama</value>

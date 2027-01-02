@@ -136,7 +136,7 @@
     <value>Näyttää siltä, että sinulla ei ole toistolaitteita.</value>
   </data>
   <data name="NoDeviceTrayText" xml:space="preserve">
-    <value>EarTrumpet: Ei toistolaitteita</value>
+    <value>BetterTrumpet: Ei toistolaitteita</value>
   </data>
   <data name="PlaybackDevicesText" xml:space="preserve">
     <value>Toistolaitteet</value>
@@ -238,7 +238,7 @@
     <value>Määritä pikanäppäimet tai hae apua</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
-    <value>EarTrumpet asetukset</value>
+    <value>BetterTrumpet asetukset</value>
   </data>
   <data name="ShortcutsPageText" xml:space="preserve">
     <value>Pikanäppäimet</value>
@@ -277,13 +277,13 @@
     <value>Sulje</value>
   </data>
   <data name="WelcomeDialogHeaderText" xml:space="preserve">
-    <value>Tervetuloa EarTrumpettiin</value>
+    <value>Tervetuloa BetterTrumpettiin</value>
   </data>
   <data name="CriticalFailureDialogHeaderText" xml:space="preserve">
-    <value>EarTrumpetia ei voitu käynnistää</value>
+    <value>BetterTrumpetia ei voitu käynnistää</value>
   </data>
   <data name="CriticalFailureFontLookupHelpText" xml:space="preserve">
-    <value>Järjestelmäsi rikkoutunut fontti estää EarTrumpettiä käynnistymästä.
+    <value>Järjestelmäsi rikkoutunut fontti estää BetterTrumpettiä käynnistymästä.
 
 Avaa [https://eartrumpet.app/jmp/fixfonts] nyt?</value>
   </data>
@@ -401,13 +401,13 @@ Avaa [https://eartrumpet.app/jmp/fixfonts] nyt?</value>
     <value>Muokkaa</value>
   </data>
   <data name="EtaXmlFileText" xml:space="preserve">
-    <value>EarTrumpet Toiminnot XML</value>
+    <value>BetterTrumpet Toiminnot XML</value>
   </data>
   <data name="EventTrigger_AddText" xml:space="preserve">
-    <value>EarTrumpet käynnistyy tai sulkeutuu</value>
+    <value>BetterTrumpet käynnistyy tai sulkeutuu</value>
   </data>
   <data name="EventTrigger_LinkText" xml:space="preserve">
-    <value> EarTrumpet {Option}</value>
+    <value> BetterTrumpet {Option}</value>
   </data>
   <data name="EveryAppText" xml:space="preserve">
     <value>Jokainen sovellus</value>

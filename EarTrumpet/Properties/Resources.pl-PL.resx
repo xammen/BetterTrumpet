@@ -136,7 +136,7 @@
     <value>Wygląda na to, że nie masz żadnych urządzeń odtwarzających.</value>
   </data>
   <data name="NoDeviceTrayText" xml:space="preserve">
-    <value>EarTrumpet: Brak urządzeń odtwarzających</value>
+    <value>BetterTrumpet: Brak urządzeń odtwarzających</value>
   </data>
   <data name="PlaybackDevicesText" xml:space="preserve">
     <value>Urządzenia odtwarzające</value>
@@ -238,7 +238,7 @@
     <value>Skonfiguruj skróty i uzyskaj pomoc</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
-    <value>Ustawienia aplikacji EarTrumpet</value>
+    <value>Ustawienia aplikacji BetterTrumpet</value>
   </data>
   <data name="ShortcutsPageText" xml:space="preserve">
     <value>Skróty</value>
@@ -277,13 +277,13 @@
     <value>Zamknij</value>
   </data>
   <data name="WelcomeDialogHeaderText" xml:space="preserve">
-    <value>Witaj w EarTrumpet</value>
+    <value>Witaj w BetterTrumpet</value>
   </data>
   <data name="CriticalFailureDialogHeaderText" xml:space="preserve">
-    <value>Nie udało się uruchomić EarTrumpet</value>
+    <value>Nie udało się uruchomić BetterTrumpet</value>
   </data>
   <data name="CriticalFailureFontLookupHelpText" xml:space="preserve">
-    <value>EarTrumpet nie może zostać uruchomiony na Twoim komputerze z powodu uszkodzonych plików czcionek.
+    <value>BetterTrumpet nie może zostać uruchomiony na Twoim komputerze z powodu uszkodzonych plików czcionek.
 
 Otworzyć [https://eartrumpet.app/jmp/fixfonts] teraz?</value>
   </data>
@@ -399,13 +399,13 @@ Otworzyć [https://eartrumpet.app/jmp/fixfonts] teraz?</value>
     <value>Edytuj</value>
   </data>
   <data name="EtaXmlFileText" xml:space="preserve">
-    <value>Plik XML reguł aplikacji EarTrumpet</value>
+    <value>Plik XML reguł aplikacji BetterTrumpet</value>
   </data>
   <data name="EventTrigger_AddText" xml:space="preserve">
-    <value>Aplikacja EarTrumpet zostaje uruchomiona lub zamknięta</value>
+    <value>Aplikacja BetterTrumpet zostaje uruchomiona lub zamknięta</value>
   </data>
   <data name="EventTrigger_LinkText" xml:space="preserve">
-    <value> EarTrumpet {Option}</value>
+    <value> BetterTrumpet {Option}</value>
   </data>
   <data name="EveryAppText" xml:space="preserve">
     <value>Każda aplikacja</value>

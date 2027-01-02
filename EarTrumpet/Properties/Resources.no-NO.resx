@@ -136,7 +136,7 @@
     <value>Det ser ikke ut som om du har noen avspillingsenheter.</value>
   </data>
   <data name="NoDeviceTrayText" xml:space="preserve">
-    <value>EarTrumpet: Ingen avspillingsenheter</value>
+    <value>BetterTrumpet: Ingen avspillingsenheter</value>
   </data>
   <data name="PlaybackDevicesText" xml:space="preserve">
     <value>Avspillingsenheter</value>
@@ -238,7 +238,7 @@
     <value>Konfigurer snarveier og få hjelp</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
-    <value>EarTrumpet innstillinger</value>
+    <value>BetterTrumpet innstillinger</value>
   </data>
   <data name="ShortcutsPageText" xml:space="preserve">
     <value>Snarveier</value>
@@ -277,13 +277,13 @@
     <value>Lukk</value>
   </data>
   <data name="WelcomeDialogHeaderText" xml:space="preserve">
-    <value>Velkommen til EarTrumpet</value>
+    <value>Velkommen til BetterTrumpet</value>
   </data>
   <data name="CriticalFailureDialogHeaderText" xml:space="preserve">
-    <value>EarTrumpet kunne ikke starte</value>
+    <value>BetterTrumpet kunne ikke starte</value>
   </data>
   <data name="CriticalFailureFontLookupHelpText" xml:space="preserve">
-    <value>En ødelagt font på systemet ditt hindrer EarTrumpet fra å starte.
+    <value>En ødelagt font på systemet ditt hindrer BetterTrumpet fra å starte.
 
 Åpne [https://eartrumpet.app/jmp/fixfonts] nå?</value>
   </data>
@@ -401,13 +401,13 @@
     <value>Rediger</value>
   </data>
   <data name="EtaXmlFileText" xml:space="preserve">
-    <value>EarTrumpet Handlinger XML</value>
+    <value>BetterTrumpet Handlinger XML</value>
   </data>
   <data name="EventTrigger_AddText" xml:space="preserve">
-    <value>EarTrumpet starter eller slutter</value>
+    <value>BetterTrumpet starter eller slutter</value>
   </data>
   <data name="EventTrigger_LinkText" xml:space="preserve">
-    <value> EarTrumpet {Option}</value>
+    <value> BetterTrumpet {Option}</value>
   </data>
   <data name="EveryAppText" xml:space="preserve">
     <value>Alle apper</value>

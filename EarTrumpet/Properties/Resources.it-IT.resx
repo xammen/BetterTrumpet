@@ -136,7 +136,7 @@
     <value>Sembra che tu non abbia alcun dispositivo di riproduzione.</value>
   </data>
   <data name="NoDeviceTrayText" xml:space="preserve">
-    <value>EarTrumpet: Nessun dispositivo di riproduzione</value>
+    <value>BetterTrumpet: Nessun dispositivo di riproduzione</value>
   </data>
   <data name="PlaybackDevicesText" xml:space="preserve">
     <value>Dispositivi di riproduzione</value>
@@ -238,7 +238,7 @@
     <value>Configura le scorciatoie e ottieni aiuto</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
-    <value>Impostazioni EarTrumpet</value>
+    <value>Impostazioni BetterTrumpet</value>
   </data>
   <data name="ShortcutsPageText" xml:space="preserve">
     <value>Scorciatoie</value>
@@ -277,13 +277,13 @@
     <value>Chiudi</value>
   </data>
   <data name="WelcomeDialogHeaderText" xml:space="preserve">
-    <value>Benvenuto su EarTrumpet</value>
+    <value>Benvenuto su BetterTrumpet</value>
   </data>
   <data name="CriticalFailureDialogHeaderText" xml:space="preserve">
-    <value>Avvio di EarTrumpet non riuscito</value>
+    <value>Avvio di BetterTrumpet non riuscito</value>
   </data>
   <data name="CriticalFailureFontLookupHelpText" xml:space="preserve">
-    <value>Un font corrotto nel tuo sistema impedisce l'avvio di EarTrumpet.
+    <value>Un font corrotto nel tuo sistema impedisce l'avvio di BetterTrumpet.
 
 Aprire [https://eartrumpet.app/jmp/fixfonts] ora?</value>
   </data>
@@ -399,13 +399,13 @@ Aprire [https://eartrumpet.app/jmp/fixfonts] ora?</value>
     <value>Modifica</value>
   </data>
   <data name="EtaXmlFileText" xml:space="preserve">
-    <value>Azioni XML di EarTrumpet</value>
+    <value>Azioni XML di BetterTrumpet</value>
   </data>
   <data name="EventTrigger_AddText" xml:space="preserve">
-    <value>EarTrumpet si avvia o si arresta</value>
+    <value>BetterTrumpet si avvia o si arresta</value>
   </data>
   <data name="EventTrigger_LinkText" xml:space="preserve">
-    <value> EarTrumpet {Option}</value>
+    <value> BetterTrumpet {Option}</value>
   </data>
   <data name="EveryAppText" xml:space="preserve">
     <value>Tutte le app</value>
@@ -664,5 +664,1580 @@ Aprire [https://eartrumpet.app/jmp/fixfonts] ora?</value>
     <value>Usa scala di volume logaritmica</value>
     <comment>Community setting: Changes the volume slider value scale to/from linear and logarithmic scale.
 </comment>
+  </data>
+  <data name="ContextMenuHiddenAppsTitleFormat" xml:space="preserve">
+    <value>Voci di app nascoste ({0})</value>
+  </data>
+  <data name="TrayOpenVolumeMixer" xml:space="preserve">
+    <value>Apri Mixer volume</value>
+  </data>
+  <data name="TrayOpenSettings" xml:space="preserve">
+    <value>Apri impostazioni</value>
+  </data>
+  <data name="TrayOpenSettingsNew" xml:space="preserve">
+    <value>Apri impostazioni (beta)</value>
+  </data>
+  <data name="TrayShowOnboarding" xml:space="preserve">
+    <value>Mostra introduzione</value>
+  </data>
+  <data name="TrayStarProject" xml:space="preserve">
+    <value>Metti una stella su GitHub</value>
+  </data>
+  <data name="TrayWindowsAudioTools" xml:space="preserve">
+    <value>Strumenti audio di Windows</value>
+  </data>
+  <data name="ContextMenuRestoreAllHiddenApps" xml:space="preserve">
+    <value>Ripristina tutte le voci di app nascoste</value>
+  </data>
+  <data name="ContextMenuRestoreHiddenAppsForDeviceFormat" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="ContextMenuHiddenDevicesTitleFormat" xml:space="preserve">
+    <value>Dispositivi nascosti ({0})</value>
+  </data>
+  <data name="ContextMenuRestoreAllHiddenDevices" xml:space="preserve">
+    <value>Mostra tutti i dispositivi nascosti</value>
+  </data>
+  <data name="MixerShowDefaultDeviceOnly" xml:space="preserve">
+    <value>Mostra solo il dispositivo di riproduzione predefinito</value>
+  </data>
+  <data name="MixerShowDefaultDeviceOnlyDesc" xml:space="preserve">
+    <value>La finestra Mixer volume mostra il dispositivo predefinito di Windows e cambia insieme a esso.</value>
+  </data>
+  <data name="HideAppEntryButtonText" xml:space="preserve">
+    <value>Nascondi questa voce</value>
+  </data>
+  <data name="HardMuteAppButtonText" xml:space="preserve">
+    <value>Blocca l'audio di questa app</value>
+  </data>
+  <data name="HardMuteAppMenuText" xml:space="preserve">
+    <value>Mantieni muto (anche dopo il riavvio)</value>
+  </data>
+  <data name="HardMuteAppMenuDisableText" xml:space="preserve">
+    <value>Non mantenere più muto</value>
+  </data>
+  <data name="VolumeRuleLockButtonText" xml:space="preserve">
+    <value>Blocca il volume al livello attuale</value>
+  </data>
+  <data name="VolumeRuleUnlockButtonText" xml:space="preserve">
+    <value>Sblocca il volume di questa app</value>
+  </data>
+  <data name="VolumeRuleLaunchButtonText" xml:space="preserve">
+    <value>Imposta volume all'avvio</value>
+  </data>
+  <data name="VolumeRuleMenuNoneText" xml:space="preserve">
+    <value>Nessuna regola di volume</value>
+  </data>
+  <data name="VolumeRulePercentFormatText" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
+  <data name="VolumeRuleUseCurrentFormatText" xml:space="preserve">
+    <value>Volume attuale ({0}%)</value>
+  </data>
+  <data name="AppRulesSettingsPageText" xml:space="preserve">
+    <value>Regole app</value>
+  </data>
+  <data name="AppRulesSettingsPageSubtitle" xml:space="preserve">
+    <value>Profili app salvati con comportamenti indipendenti per muto, perdita del focus e volume</value>
+  </data>
+  <data name="FolderVolumeRulesHeaderText" xml:space="preserve">
+    <value>Valori per cartella</value>
+  </data>
+  <data name="FolderVolumeRulesAddButtonText" xml:space="preserve">
+    <value>Aggiungi cartella</value>
+  </data>
+  <data name="FolderVolumeRulesEmptyText" xml:space="preserve">
+    <value>Ancora nessuna cartella personalizzata.</value>
+  </data>
+  <data name="FolderVolumeRulesFolderText" xml:space="preserve">
+    <value>Cartella</value>
+  </data>
+  <data name="FolderVolumeRulesBrowseButtonText" xml:space="preserve">
+    <value>Scegli cartella</value>
+  </data>
+  <data name="FolderVolumeRulesRemoveButtonText" xml:space="preserve">
+    <value>Elimina regola cartella</value>
+  </data>
+  <data name="FolderVolumeRulesBrowseDialogTitle" xml:space="preserve">
+    <value>Scegli una cartella</value>
+  </data>
+  <data name="FolderVolumeRulesVolumeText" xml:space="preserve">
+    <value>Volume iniziale</value>
+  </data>
+  <data name="AppRulesListHeaderText" xml:space="preserve">
+    <value>Profili app</value>
+  </data>
+  <data name="AppRulesListHeaderDesc" xml:space="preserve">
+    <value>Un profilo rimane qui finché non lo elimini. Ogni comportamento qui sotto può essere attivato separatamente.</value>
+  </data>
+  <data name="AppRulesAddHeaderText" xml:space="preserve">
+    <value>Aggiungi un profilo app</value>
+  </data>
+  <data name="AppRulesAddRuleButtonText" xml:space="preserve">
+    <value>Aggiungi regola</value>
+  </data>
+  <data name="AppRulesAddHeaderDesc" xml:space="preserve">
+    <value>Aggiungendo un'app la salvi soltanto qui. Scegli i comportamenti che vuoi dopo averla aggiunta.</value>
+  </data>
+  <data name="AppRulesAddPlaceholderText" xml:space="preserve">
+    <value>Nome eseguibile, ad esempio steam.exe</value>
+  </data>
+  <data name="AppRulesAddButtonText" xml:space="preserve">
+    <value>Aggiungi</value>
+  </data>
+  <data name="AppRulesBrowseButtonText" xml:space="preserve">
+    <value>Sfoglia…</value>
+  </data>
+  <data name="AppRulesBrowseDialogTitle" xml:space="preserve">
+    <value>Scegli un'applicazione</value>
+  </data>
+  <data name="AppRulesBrowseDialogFilter" xml:space="preserve">
+    <value>Applicazioni (*.exe)|*.exe</value>
+  </data>
+  <data name="AppRulesClearAllButtonText" xml:space="preserve">
+    <value>Elimina tutte</value>
+  </data>
+  <data name="AppRulesClearAllConfirmTitle" xml:space="preserve">
+    <value>Elimina tutte le regole app</value>
+  </data>
+  <data name="AppRulesClearAllConfirmText" xml:space="preserve">
+    <value>Eliminare tutte le regole app salvate? Le app mute restano mute finché non riattivi l'audio.</value>
+  </data>
+  <data name="AppRulesEmptyText" xml:space="preserve">
+    <value>Ancora nessun profilo app. Aggiungine uno qui o usa il menu di un'app nel riquadro a comparsa.</value>
+  </data>
+  <data name="AppRulesHardMuteColumnText" xml:space="preserve">
+    <value>Mantieni muto</value>
+  </data>
+  <data name="AppRulesVolumeBehaviorText" xml:space="preserve">
+    <value>Comportamento del volume</value>
+  </data>
+  <data name="AppRulesTargetVolumeText" xml:space="preserve">
+    <value>Volume desiderato</value>
+  </data>
+  <data name="AppRulesRemoveButtonText" xml:space="preserve">
+    <value>Elimina questo profilo app</value>
+  </data>
+  <data name="AppRulesModeNoneText" xml:space="preserve">
+    <value>Nessuna regola di volume</value>
+  </data>
+  <data name="AppRulesNoActiveActionsText" xml:space="preserve">
+    <value>Nessun comportamento attivo. Questo profilo resta salvato finché non lo elimini.</value>
+  </data>
+  <data name="AppRulesModeLaunchText" xml:space="preserve">
+    <value>Imposta all'avvio</value>
+  </data>
+  <data name="AppRulesModeLaunchDesc" xml:space="preserve">
+    <value>Applica il volume desiderato una volta</value>
+  </data>
+  <data name="AppRulesModeLockText" xml:space="preserve">
+    <value>Blocca</value>
+  </data>
+  <data name="AppRulesModeLockDesc" xml:space="preserve">
+    <value>Mantieni il livello esatto</value>
+  </data>
+  <data name="AppRulesStatusRunningText" xml:space="preserve">
+    <value>in esecuzione</value>
+  </data>
+  <data name="AppRulesStatusNotRunningText" xml:space="preserve">
+    <value>non in esecuzione</value>
+  </data>
+  <data name="AppRulesSharedExeWarningText" xml:space="preserve">
+    <value>Le regole si basano sul nome dell'eseguibile, quindi più finestre o schede della stessa app vengono modificate insieme.</value>
+  </data>
+  <data name="RestoreHiddenAppsForDevice" xml:space="preserve">
+    <value>Ripristina le voci nascoste su questo dispositivo</value>
+  </data>
+  <data name="RestoreHiddenAppsForDeviceAll" xml:space="preserve">
+    <value>Ripristina tutto su questo dispositivo</value>
+  </data>
+  <data name="HideDeviceButtonText" xml:space="preserve">
+    <value>Nascondi questo dispositivo</value>
+  </data>
+  <data name="SetAsDefaultDeviceText" xml:space="preserve">
+    <value>Imposta come predefinito</value>
+  </data>
+  <data name="RestoreHiddenDevicesAll" xml:space="preserve">
+    <value>Mostra tutti i dispositivi nascosti</value>
+  </data>
+  <data name="PrivacyCheckboxText" xml:space="preserve">
+    <value>Invia un ping di utilizzo anonimo</value>
+  </data>
+  <data name="CustomizationCategoryTitle" xml:space="preserve">
+    <value>Aspetto</value>
+  </data>
+  <data name="CustomizationCategoryDescription" xml:space="preserve">
+    <value>Tema, colori, popup multimediale e prestazioni</value>
+  </data>
+  <data name="AppCategoryTitle" xml:space="preserve">
+    <value>Applicazione</value>
+  </data>
+  <data name="AppCategoryDescription" xml:space="preserve">
+    <value>Versione, aggiornamenti e privacy</value>
+  </data>
+  <data name="GeneralSettingsPageText" xml:space="preserve">
+    <value>Generale</value>
+  </data>
+  <data name="GeneralSettingsPageSubtitle" xml:space="preserve">
+    <value>Avvio, icona di notifica, descrizioni comandi e app nascoste.</value>
+  </data>
+  <data name="VolumeMouseSettingsPageText" xml:space="preserve">
+    <value>Volume e mouse</value>
+  </data>
+  <data name="VolumeMouseSettingsPageSubtitle" xml:space="preserve">
+    <value>Comportamento della rotella e scala del volume.</value>
+  </data>
+  <data name="PerformanceSettingsPageText" xml:space="preserve">
+    <value>Prestazioni</value>
+  </data>
+  <data name="PerformanceSettingsPageSubtitle" xml:space="preserve">
+    <value>Regola frequenze di aggiornamento, animazioni e consumo della batteria.</value>
+  </data>
+  <data name="AppearanceSettingsPageText" xml:space="preserve">
+    <value>Aspetto</value>
+  </data>
+  <data name="AppearanceSettingsPageSubtitle" xml:space="preserve">
+    <value>Personalizza l'aspetto di BetterTrumpet sul desktop.</value>
+  </data>
+  <data name="MediaPopupSettingsPageText" xml:space="preserve">
+    <value>Popup multimediale</value>
+  </data>
+  <data name="MediaPopupSettingsPageSubtitle" xml:space="preserve">
+    <value>Scegli come compaiono i controlli multimediali al passaggio sull'icona.</value>
+  </data>
+  <data name="QuickTrumpetSettingsPageText" xml:space="preserve">
+    <value>QuickTrumpet</value>
+  </data>
+  <data name="QuickTrumpetSettingsPageSubtitle" xml:space="preserve">
+    <value>Cambia dispositivi predefiniti e volumi in un colpo solo, da qui, con una scorciatoia, da Raycast o dalla CLI bt.</value>
+  </data>
+  <data name="UpdatesSettingsPageText" xml:space="preserve">
+    <value>Aggiornamenti</value>
+  </data>
+  <data name="UpdatesSettingsPageSubtitle" xml:space="preserve">
+    <value>Scegli quando ricevere notifiche e installa le nuove versioni.</value>
+  </data>
+  <data name="PrivacySettingsPageText" xml:space="preserve">
+    <value>Privacy e dati</value>
+  </data>
+  <data name="PrivacySettingsPageSubtitle" xml:space="preserve">
+    <value>Telemetria, backup delle impostazioni e diagnostica.</value>
+  </data>
+  <data name="SettingsUseCustomSliderColors" xml:space="preserve">
+    <value>Usa colori personalizzati per i cursori</value>
+  </data>
+  <data name="SettingsSliderThumbColor" xml:space="preserve">
+    <value>Colore indicatore:</value>
+  </data>
+  <data name="SettingsSliderTrackFillColor" xml:space="preserve">
+    <value>Colore riempimento barra:</value>
+  </data>
+  <data name="SettingsSliderTrackBackgroundColor" xml:space="preserve">
+    <value>Colore sfondo barra:</value>
+  </data>
+  <data name="SettingsPeakMeterColor" xml:space="preserve">
+    <value>Colore indicatore di picco:</value>
+  </data>
+  <data name="SettingsCustomColors" xml:space="preserve">
+    <value>Colori personalizzati</value>
+  </data>
+  <data name="SettingsCustomColorsDesc" xml:space="preserve">
+    <value>Personalizza l'aspetto dei cursori del volume</value>
+  </data>
+  <data name="SettingsWindowOpacity" xml:space="preserve">
+    <value>Opacità sfondo finestra</value>
+  </data>
+  <data name="SettingsWindowOpacityDesc" xml:space="preserve">
+    <value>Valori più bassi lasciano più visibile la sfocatura acrilica</value>
+  </data>
+  <data name="SettingsTabDynamic" xml:space="preserve">
+    <value>Dinamico</value>
+  </data>
+  <data name="SettingsTabPresets" xml:space="preserve">
+    <value>Preset</value>
+  </data>
+  <data name="SettingsTabCustom" xml:space="preserve">
+    <value>Personalizzato</value>
+  </data>
+  <data name="SettingsLivePreview" xml:space="preserve">
+    <value>Anteprima in tempo reale</value>
+  </data>
+  <data name="SettingsColorPalette" xml:space="preserve">
+    <value>Tavolozza colori</value>
+  </data>
+  <data name="SettingsSliderColors" xml:space="preserve">
+    <value>Colori cursori</value>
+  </data>
+  <data name="SettingsWindowColors" xml:space="preserve">
+    <value>Colori finestra</value>
+  </data>
+  <data name="SettingsWindowBgColor" xml:space="preserve">
+    <value>Sfondo finestra</value>
+  </data>
+  <data name="SettingsTextColor" xml:space="preserve">
+    <value>Colore testo</value>
+  </data>
+  <data name="SettingsAccentGlowColor" xml:space="preserve">
+    <value>Bagliore in risalto</value>
+  </data>
+  <data name="SettingsMyThemes" xml:space="preserve">
+    <value>I miei temi</value>
+  </data>
+  <data name="SettingsSaveTheme" xml:space="preserve">
+    <value>Salva</value>
+  </data>
+  <data name="SettingsResetToDefault" xml:space="preserve">
+    <value>Ripristina predefiniti</value>
+  </data>
+  <data name="SettingsThemeNamePlaceholder" xml:space="preserve">
+    <value>Nome del tema...</value>
+  </data>
+  <data name="SettingsCopyToClipboard" xml:space="preserve">
+    <value>Copia negli appunti</value>
+  </data>
+  <data name="SettingsPasteFromClipboard" xml:space="preserve">
+    <value>Incolla dagli appunti</value>
+  </data>
+  <data name="SettingsExportBttheme" xml:space="preserve">
+    <value>Esporta .bttheme</value>
+  </data>
+  <data name="SettingsImportBttheme" xml:space="preserve">
+    <value>Importa .bttheme</value>
+  </data>
+  <data name="SettingsEcoMode" xml:space="preserve">
+    <value>Modalità Eco</value>
+  </data>
+  <data name="SettingsEcoModeDesc" xml:space="preserve">
+    <value>Conta solo mentre il mixer è aperto: gli indicatori di picco vanno a 20 FPS e alcune animazioni delle righe vengono saltate. BetterTrumpet non usa quasi CPU a mixer chiuso, quindi serve soprattutto a batteria.</value>
+  </data>
+  <data name="SettingsEcoModeOverridden" xml:space="preserve">
+    <value>Sostituito dalla Modalità Eco quando attiva</value>
+  </data>
+  <data name="SettingsAnimations" xml:space="preserve">
+    <value>Animazioni</value>
+  </data>
+  <data name="SettingsSmoothVolumeAnimation" xml:space="preserve">
+    <value>Animazione fluida del volume</value>
+  </data>
+  <data name="SettingsVolumeTickSound" xml:space="preserve">
+    <value>Suono a scatti del volume</value>
+  </data>
+  <data name="SettingsVolumeTickSoundTip" xml:space="preserve">
+    <value>Riproduci un leggero scatto quando regoli il volume</value>
+  </data>
+  <data name="MonkeyTickSoundUnlockedTitle" xml:space="preserve">
+    <value>Modalità scimmia sbloccata!</value>
+  </data>
+  <data name="MonkeyTickSoundUnlockedDescription" xml:space="preserve">
+    <value>Hai trovato i suoni segreti del volume. La scimmia cambia man mano che il volume sale.</value>
+  </data>
+  <data name="SettingsUseMonkeyTickSound" xml:space="preserve">
+    <value>Usa il verso della scimmia al posto dello scatto</value>
+  </data>
+  <data name="SettingsUseMonkeyTickSoundTip" xml:space="preserve">
+    <value>Mantieni attivo questo suono segreto quando regoli il volume</value>
+  </data>
+  <data name="AboutDeveloper" xml:space="preserve">
+    <value>Sviluppato da xammen</value>
+  </data>
+  <data name="AboutFork" xml:space="preserve">
+    <value>Fork di EarTrumpet (grazie per l'ottimo lavoro!)</value>
+  </data>
+  <data name="AboutGitHub" xml:space="preserve">
+    <value>Repository GitHub</value>
+  </data>
+  <data name="AboutFeedback" xml:space="preserve">
+    <value>Feedback e suggerimenti</value>
+  </data>
+  <data name="AboutReportBug" xml:space="preserve">
+    <value>Segnala un bug</value>
+  </data>
+  <data name="CheckForUpdatesText" xml:space="preserve">
+    <value>Controlla aggiornamenti</value>
+  </data>
+  <data name="CheckingForUpdatesText" xml:space="preserve">
+    <value>Controllo aggiornamenti...</value>
+  </data>
+  <data name="UpdateAvailableText" xml:space="preserve">
+    <value>Aggiornamento disponibile: {0}</value>
+  </data>
+  <data name="NoUpdatesAvailableText" xml:space="preserve">
+    <value>Tutto aggiornato!</value>
+  </data>
+  <data name="SettingsAnimationSpeedLabel" xml:space="preserve">
+    <value>Velocità animazione</value>
+  </data>
+  <data name="SettingsSpeedSlow" xml:space="preserve">
+    <value>Lenta</value>
+  </data>
+  <data name="SettingsSpeedFast" xml:space="preserve">
+    <value>Veloce</value>
+  </data>
+  <data name="SettingsPeakMeter" xml:space="preserve">
+    <value>Indicatore di picco</value>
+  </data>
+  <data name="SettingsRefreshRate" xml:space="preserve">
+    <value>Frequenza di aggiornamento</value>
+  </data>
+  <data name="SettingsFpsUltraSaver" xml:space="preserve">
+    <value>Ultra risparmio</value>
+  </data>
+  <data name="SettingsFpsBatterySaver" xml:space="preserve">
+    <value>Risparmio batteria</value>
+  </data>
+  <data name="SettingsFpsBalanced" xml:space="preserve">
+    <value>Bilanciata</value>
+  </data>
+  <data name="SettingsFpsSmoothest" xml:space="preserve">
+    <value>Più fluida</value>
+  </data>
+  <data name="SettingsScrollWheelDesc" xml:space="preserve">
+    <value>Controlla il volume con la rotella del mouse</value>
+  </data>
+  <data name="SettingsScrollWheel" xml:space="preserve">
+    <value>Rotella di scorrimento</value>
+  </data>
+  <data name="SettingsScrollWheelTrayTip" xml:space="preserve">
+    <value>Scorri la rotella del mouse sull'icona di notifica per regolare rapidamente il volume di sistema.</value>
+  </data>
+  <data name="SettingsScrollWheelGlobalTip" xml:space="preserve">
+    <value>Consente di controllare il volume con la rotella in qualsiasi punto dello schermo tenendo premuto un tasto modificatore.</value>
+  </data>
+  <data name="SettingsAppTooltipsDesc" xml:space="preserve">
+    <value>Mostra o nascondi le descrizioni al passaggio sulle icone di notifica e delle app.</value>
+  </data>
+  <data name="SettingsShowAppTooltips" xml:space="preserve">
+    <value>Mostra descrizioni delle icone</value>
+  </data>
+  <data name="SettingsVolumeScale" xml:space="preserve">
+    <value>Scala del volume</value>
+  </data>
+  <data name="SettingsVolumeScaleDesc" xml:space="preserve">
+    <value>Come sono distribuiti i passi del volume</value>
+  </data>
+  <data name="SettingsLogVolumeDesc" xml:space="preserve">
+    <value>La scala logaritmica corrisponde alla percezione dell'udito umano: controllo più fine ai volumi bassi, più ampio a quelli alti.</value>
+  </data>
+  <data name="SettingsStartupDesc" xml:space="preserve">
+    <value>Avvia BetterTrumpet con Windows</value>
+  </data>
+  <data name="SettingsTrayIconDesc" xml:space="preserve">
+    <value>Aspetto dell'icona nell'area di notifica</value>
+  </data>
+  <data name="SettingsMediaPopupDesc" xml:space="preserve">
+    <value>Mostra i controlli multimediali al passaggio sull'icona</value>
+  </data>
+  <data name="SettingsEnableMediaPopup" xml:space="preserve">
+    <value>Attiva popup multimediale</value>
+  </data>
+  <data name="SettingsInteractionDesc" xml:space="preserve">
+    <value>Ritardo al passaggio e modalità di attivazione</value>
+  </data>
+  <data name="SettingsShowWhenPaused" xml:space="preserve">
+    <value>Mostra i controlli quando il contenuto è in pausa</value>
+  </data>
+  <data name="SettingsRememberExpanded" xml:space="preserve">
+    <value>Ricorda lo stato espanso/compresso</value>
+  </data>
+  <data name="SettingsEcoModeEnable" xml:space="preserve">
+    <value>Usa sempre la Modalità Eco (20 FPS)</value>
+  </data>
+  <data name="SettingsEcoModeEnableTip" xml:space="preserve">
+    <value>Gli indicatori di picco si aggiornano a 20 FPS mentre il mixer è aperto, riducendo nel frattempo l'uso di CPU e GPU. Nessun effetto a mixer chiuso.</value>
+  </data>
+  <data name="SettingsAutoEcoMode" xml:space="preserve">
+    <value>Attiva automaticamente a batteria</value>
+  </data>
+  <data name="SettingsAutoEcoModeTip" xml:space="preserve">
+    <value>Attiva automaticamente la Modalità Eco quando il dispositivo è alimentato a batteria, per aumentarne l'autonomia.</value>
+  </data>
+  <data name="SettingsSmoothVolumeAnimationTip" xml:space="preserve">
+    <value>Se attivata, facendo clic sulla barra del volume si passa al valore scelto con un'animazione fluida invece di saltarvi all'istante.</value>
+  </data>
+  <data name="SettingsCurrentRefreshRate" xml:space="preserve">
+    <value>Frequenza di aggiornamento attuale: </value>
+  </data>
+  <data name="SettingsAnimationsDesc" xml:space="preserve">
+    <value>Transizioni dei cursori del volume</value>
+  </data>
+  <data name="SettingsPeakMeterDesc" xml:space="preserve">
+    <value>Aggiornamento della visualizzazione del livello audio</value>
+  </data>
+  <data name="SettingsPeakMeterStyle" xml:space="preserve">
+    <value>Stile indicatore di picco</value>
+  </data>
+  <data name="SettingsPeakMeterStyleDesc" xml:space="preserve">
+    <value>Scegli l'aspetto dell'indicatore del livello audio</value>
+  </data>
+  <data name="SettingsDynamicAlbumArt" xml:space="preserve">
+    <value>Tema dinamico dalla copertina</value>
+  </data>
+  <data name="SettingsDynamicAlbumArtDesc" xml:space="preserve">
+    <value>I colori si adattano automaticamente alla copertina del brano in riproduzione</value>
+  </data>
+  <data name="SettingsEnableDynamicAlbumArt" xml:space="preserve">
+    <value>Attiva i colori dinamici dalla copertina</value>
+  </data>
+  <data name="SettingsDynamicAlbumArtInfo" xml:space="preserve">
+    <value> Se attivata, BetterTrumpet preleva i colori dalla copertina ogni pochi secondi e genera una tavolozza armoniosa per i cursori.</value>
+  </data>
+  <data name="SettingsColorPaletteDesc" xml:space="preserve">
+    <value>Fai clic su un campione per modificarne il colore</value>
+  </data>
+  <data name="SettingsMyThemesDesc" xml:space="preserve">
+    <value>Combinazioni di colori personalizzate salvate</value>
+  </data>
+  <data name="SettingsNoSavedThemes" xml:space="preserve">
+    <value>Ancora nessun tema salvato. Creane uno dai colori attuali.</value>
+  </data>
+  <data name="SettingsRandomizeTooltip" xml:space="preserve">
+    <value>Colori casuali</value>
+  </data>
+  <data name="SettingsProfileApply" xml:space="preserve">
+    <value>Applica</value>
+  </data>
+  <data name="SettingsProfileDelete" xml:space="preserve">
+    <value>Elimina</value>
+  </data>
+  <data name="SettingsProfileExport" xml:space="preserve">
+    <value>Esporta</value>
+  </data>
+  <data name="SettingsProfileImport" xml:space="preserve">
+    <value>Importa</value>
+  </data>
+  <data name="SettingsProfileSave" xml:space="preserve">
+    <value>Salva</value>
+  </data>
+  <data name="SettingsStartup" xml:space="preserve">
+    <value>Avvio</value>
+  </data>
+  <data name="SettingsTrayIcon" xml:space="preserve">
+    <value>Icona di notifica</value>
+  </data>
+  <data name="SettingsRunAtStartup" xml:space="preserve">
+    <value>Esegui all'avvio di Windows</value>
+  </data>
+  <data name="WebSettingsSearchPlaceholder" xml:space="preserve">
+    <value>Cerca nelle impostazioni</value>
+  </data>
+  <data name="WebSettingsClassicButton" xml:space="preserve">
+    <value>Impostazioni classiche</value>
+  </data>
+  <data name="WebSettingsNoResults" xml:space="preserve">
+    <value>Nessuna impostazione corrisponde alla ricerca.</value>
+  </data>
+  <data name="WebSettingsOpenFailed" xml:space="preserve">
+    <value>Impossibile aprire le impostazioni classiche. Riprova.</value>
+  </data>
+  <data name="WebSettingsMinimize" xml:space="preserve">
+    <value>Riduci a icona</value>
+  </data>
+  <data name="WebSettingsClose" xml:space="preserve">
+    <value>Chiudi</value>
+  </data>
+  <data name="WebSettingsLoadErrorTitle" xml:space="preserve">
+    <value>Impossibile caricare le nuove impostazioni</value>
+  </data>
+  <data name="WebSettingsLoadErrorDescription" xml:space="preserve">
+    <value>WebView2 potrebbe non essere disponibile. Puoi riprovare o usare le impostazioni classiche.</value>
+  </data>
+  <data name="WebSettingsRetryButton" xml:space="preserve">
+    <value>Riprova</value>
+  </data>
+  <data name="SettingsHiddenAppsTitle" xml:space="preserve">
+    <value>Voci di app nascoste</value>
+  </data>
+  <data name="SettingsHiddenAppsDesc" xml:space="preserve">
+    <value>Nascondi i doppioni fastidiosi delle app per dispositivo e ripristinali quando vuoi.</value>
+  </data>
+  <data name="SettingsHiddenAppsSummaryFormat" xml:space="preserve">
+    <value>Voci di app nascoste: {0}</value>
+  </data>
+  <data name="SettingsHiddenAppsNone" xml:space="preserve">
+    <value>Nessuna voce di app nascosta</value>
+  </data>
+  <data name="SettingsRestoreHiddenApps" xml:space="preserve">
+    <value>Ripristina voci nascoste</value>
+  </data>
+  <data name="SettingsHiddenAppsUnknown" xml:space="preserve">
+    <value>Voce di app sconosciuta</value>
+  </data>
+  <data name="SettingsMediaPopup" xml:space="preserve">
+    <value>Popup multimediale</value>
+  </data>
+  <data name="SettingsInteraction" xml:space="preserve">
+    <value>Interazione</value>
+  </data>
+  <data name="SettingsHoverDelay" xml:space="preserve">
+    <value>Ritardo al passaggio</value>
+  </data>
+  <data name="SettingsAbsoluteVolume" xml:space="preserve">
+    <value>Volume assoluto</value>
+  </data>
+  <data name="SettingsAbsoluteVolumeDesc" xml:space="preserve">
+    <value>Scorciatoie dirette per alzare e abbassare il volume</value>
+  </data>
+  <data name="SettingsSwitchDevice" xml:space="preserve">
+    <value>Cambia dispositivo predefinito</value>
+  </data>
+  <data name="SettingsDefaultPrefix" xml:space="preserve">
+    <value>Predefinito: </value>
+  </data>
+  <data name="SettingsSaveCurrentVolumes" xml:space="preserve">
+    <value>Salva configurazione attuale</value>
+  </data>
+  <data name="SettingsSaveCurrentVolumesDesc" xml:space="preserve">
+    <value>Crea un preset QuickTrumpet dal dispositivo attuale e dalle sue app</value>
+  </data>
+  <data name="SettingsSavedProfiles" xml:space="preserve">
+    <value>Preset QuickTrumpet</value>
+  </data>
+  <data name="SettingsSavedProfilesDesc" xml:space="preserve">
+    <value>Applicali da BetterTrumpet, con una scorciatoia, da Raycast o dalla CLI bt</value>
+  </data>
+  <data name="SettingsQuickTrumpetConfirmation" xml:space="preserve">
+    <value>Mostra una conferma quando si applica un preset</value>
+  </data>
+  <data name="SettingsQuickTrumpetAllDevices" xml:space="preserve">
+    <value>Includi tutti i dispositivi in questo preset</value>
+  </data>
+  <data name="SettingsQuickTrumpetShortcut" xml:space="preserve">
+    <value>Scorciatoia</value>
+  </data>
+  <data name="SettingsQuickTrumpetShortcutDesc" xml:space="preserve">
+    <value>Gestita qui insieme al preset, così Raycast, CLI e tastiera restano coordinati.</value>
+  </data>
+  <data name="SettingsQuickTrumpetAppsOnly" xml:space="preserve">
+    <value>Applica solo volumi e stato muto delle app</value>
+  </data>
+  <data name="SettingsQuickTrumpetAppsOnlyDesc" xml:space="preserve">
+    <value>Cambiano solo i volumi delle app corrispondenti; i dispositivi mantengono il loro volume.</value>
+  </data>
+  <data name="WebSettingsSave" xml:space="preserve">
+    <value>Salva</value>
+  </data>
+  <data name="WebSettingsRename" xml:space="preserve">
+    <value>Rinomina</value>
+  </data>
+  <data name="WebSettingsCustomColorsTweakHint" xml:space="preserve">
+    <value>Il preset scelto arriva qui; modifica qualsiasi canale per farlo tuo.</value>
+  </data>
+  <data name="WebSettingsEffectiveRate" xml:space="preserve">
+    <value>Frequenza effettiva</value>
+  </data>
+  <data name="WebSettingsEffectiveRateHint" xml:space="preserve">
+    <value>Frequenza di rendering reale in questo momento.</value>
+  </data>
+  <data name="WebSettingsQuickTrumpetEmptyHint" xml:space="preserve">
+    <value>Cattura il mix attuale come primo preset.</value>
+  </data>
+  <data name="FolderVolumeRulesHeaderDesc" xml:space="preserve">
+    <value>Volume iniziale per le app avviate da una cartella.</value>
+  </data>
+  <data name="SettingsAboutSubtitle" xml:space="preserve">
+    <value>Informazioni sulla versione, telemetria e diagnostica.</value>
+  </data>
+  <data name="DiagnosticsExportSuccessTitle" xml:space="preserve">
+    <value>Report di diagnostica pronto</value>
+  </data>
+  <data name="DiagnosticsExportSuccessMessage" xml:space="preserve">
+    <value>È stato creato un pacchetto di supporto e il suo percorso è stato copiato negli appunti:
+
+{0}
+
+Controlla il file zip prima di condividerlo. Può ancora contenere nomi di app, nomi di dispositivi, ID di processo e altri dettagli della configurazione audio.</value>
+  </data>
+  <data name="DiagnosticsExportConfirmTitle" xml:space="preserve">
+    <value>Esporta report di diagnostica</value>
+  </data>
+  <data name="DiagnosticsExportConfirmMessage" xml:space="preserve">
+    <value>Il report di diagnostica può includere nomi di app, nomi di dispositivi, ID di processo, ID degli endpoint audio di Windows, stato delle impostazioni e log recenti di BetterTrumpet.
+
+I percorsi della cartella utente vengono sostituiti con variabili di ambiente, ma controlla comunque i file prima di condividerli.
+
+Creare il report ora?</value>
+  </data>
+  <data name="DiagnosticsExportReviewTitle" xml:space="preserve">
+    <value>Controlla i file di diagnostica</value>
+  </data>
+  <data name="DiagnosticsExportReviewMessage" xml:space="preserve">
+    <value>I file di diagnostica sono aperti in Esplora file. Controllali o modificali, poi fai clic su OK per comprimerli in un file zip.
+
+Fai clic su Annulla per lasciare i file non compressi e continuare a modificarli.</value>
+  </data>
+  <data name="DiagnosticsExportStagingKeptMessage" xml:space="preserve">
+    <value>I file di diagnostica non sono stati compressi, così puoi controllarli:
+
+{0}
+
+Il percorso della cartella è stato copiato negli appunti.</value>
+  </data>
+  <data name="CrashDialogTitle" xml:space="preserve">
+    <value>BetterTrumpet</value>
+  </data>
+  <data name="CrashDialogFatalBody" xml:space="preserve">
+    <value>BetterTrumpet ha riscontrato un errore critico e deve essere chiuso.
+
+Il report è stato salvato nei log.
+
+Dettagli: {0}{1}</value>
+  </data>
+  <data name="CrashDialogNonFatalBody" xml:space="preserve">
+    <value>BetterTrumpet ha riscontrato un problema.
+
+L'app cercherà di continuare.
+
+Dettagli: {0}{1}</value>
+  </data>
+  <data name="CrashDialogDiagnosticPath" xml:space="preserve">
+    <value>
+
+È stato creato un report di diagnostica e il suo percorso è stato copiato negli appunti:
+{0}</value>
+  </data>
+  <data name="CrashDialogUnknownError" xml:space="preserve">
+    <value>Errore sconosciuto</value>
+  </data>
+  <data name="DiagnosticsExportFailedTitle" xml:space="preserve">
+    <value>Esportazione diagnostica non riuscita</value>
+  </data>
+  <data name="DiagnosticsExportFailedMessage" xml:space="preserve">
+    <value>BetterTrumpet non è riuscito a creare il report di diagnostica.
+
+Dettagli: {0}</value>
+  </data>
+  <data name="SettingsUpdates" xml:space="preserve">
+    <value>Aggiornamenti</value>
+  </data>
+  <data name="SettingsUpdatesDesc" xml:space="preserve">
+    <value>Notifiche di nuove versioni</value>
+  </data>
+  <data name="SettingsNotifyFor" xml:space="preserve">
+    <value>Notifica per:</value>
+  </data>
+  <data name="SettingsUpdateChannelAll" xml:space="preserve">
+    <value>Tutti</value>
+  </data>
+  <data name="SettingsUpdateChannelAllSub" xml:space="preserve">
+    <value>Patch+</value>
+  </data>
+  <data name="SettingsUpdateChannelMinor" xml:space="preserve">
+    <value>Minori+</value>
+  </data>
+  <data name="SettingsUpdateChannelMinorSub" xml:space="preserve">
+    <value>Minori+</value>
+  </data>
+  <data name="SettingsUpdateChannelMajor" xml:space="preserve">
+    <value>Principali</value>
+  </data>
+  <data name="SettingsUpdateChannelMajorSub" xml:space="preserve">
+    <value>Principali</value>
+  </data>
+  <data name="SettingsUpdateChannelNone" xml:space="preserve">
+    <value>Nessuno</value>
+  </data>
+  <data name="SettingsUpdateChannelNoneSub" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="SettingsCheckUpdate" xml:space="preserve">
+    <value>Controlla</value>
+  </data>
+  <data name="SettingsInstallUpdate" xml:space="preserve">
+    <value>Installa aggiornamento</value>
+  </data>
+  <data name="SettingsTelemetryDesc" xml:space="preserve">
+    <value>Una volta a ogni avvio, invia a bettertrumpet.com un ID di installazione casuale, la versione dell'app, la versione di Windows e l'ora. Non viene inviato altro.</value>
+  </data>
+  <data name="SettingsTelemetryEnabled" xml:space="preserve">
+    <value>Attivata</value>
+  </data>
+  <data name="SettingsTelemetryDisabled" xml:space="preserve">
+    <value>Disattivata</value>
+  </data>
+  <data name="SettingsUpdateChannelAllDesc" xml:space="preserve">
+    <value>Tutti gli aggiornamenti</value>
+  </data>
+  <data name="SettingsUpdateChannelMinorMajorDesc" xml:space="preserve">
+    <value>Minori e principali</value>
+  </data>
+  <data name="SettingsUpdateChannelMajorOnlyDesc" xml:space="preserve">
+    <value>Solo principali</value>
+  </data>
+  <data name="SettingsUpdateChannelNoneDesc" xml:space="preserve">
+    <value>Nessuna notifica di aggiornamento</value>
+  </data>
+  <data name="SettingsUpdateChannelAllDetail" xml:space="preserve">
+    <value>Patch, minori e principali (es. 3.0.0 → 3.0.1)</value>
+  </data>
+  <data name="SettingsUpdateChannelMinorMajorDetail" xml:space="preserve">
+    <value>Solo minori e principali (es. 3.0 → 3.1)</value>
+  </data>
+  <data name="SettingsUpdateChannelMajorOnlyDetail" xml:space="preserve">
+    <value>Solo principali (es. 3 → 4)</value>
+  </data>
+  <data name="SettingsUpdateChannelNoneDetail" xml:space="preserve">
+    <value>Nessuna notifica di aggiornamento</value>
+  </data>
+  <data name="SettingsUpdateStatusDownloading" xml:space="preserve">
+    <value>Download...</value>
+  </data>
+  <data name="SettingsUpdateStatusChecking" xml:space="preserve">
+    <value>Controllo...</value>
+  </data>
+  <data name="SettingsUpdateStatusAvailable" xml:space="preserve">
+    <value>v{0} disponibile</value>
+  </data>
+  <data name="SettingsUpdateStatusUpToDate" xml:space="preserve">
+    <value>Aggiornato</value>
+  </data>
+  <data name="SettingsExportImport" xml:space="preserve">
+    <value>Esporta e importa</value>
+  </data>
+  <data name="SettingsExportImportDesc" xml:space="preserve">
+    <value>Esegui il backup o ripristina tutte le impostazioni</value>
+  </data>
+  <data name="SettingsExportSettings" xml:space="preserve">
+    <value>Esporta impostazioni</value>
+  </data>
+  <data name="SettingsImportSettings" xml:space="preserve">
+    <value>Importa impostazioni</value>
+  </data>
+  <data name="SettingsImportSuccess" xml:space="preserve">
+    <value>Impostazioni importate! Per alcune modifiche potrebbe essere necessario riavviare BetterTrumpet.</value>
+  </data>
+  <data name="SettingsImportTitle" xml:space="preserve">
+    <value>Importazione completata</value>
+  </data>
+  <data name="SettingsResetConfirm" xml:space="preserve">
+    <value>Ripristinare tutti i colori predefiniti di Windows?</value>
+  </data>
+  <data name="SettingsResetTitle" xml:space="preserve">
+    <value>Ripristina tema</value>
+  </data>
+  <data name="SettingsDeleteConfirm" xml:space="preserve">
+    <value>Eliminare "{0}"?</value>
+  </data>
+  <data name="SettingsDeleteTitle" xml:space="preserve">
+    <value>Elimina tema</value>
+  </data>
+  <data name="OnboardingWindowTitle" xml:space="preserve">
+    <value>Configurazione di BetterTrumpet</value>
+  </data>
+  <data name="OnboardingStepFormat" xml:space="preserve">
+    <value>Passaggio {0} di {1}</value>
+  </data>
+  <data name="OnboardingAudioOutput" xml:space="preserve">
+    <value>Uscita audio</value>
+  </data>
+  <data name="OnboardingSubtitleAudio" xml:space="preserve">
+    <value>Scegli dove riprodurre l'audio.</value>
+  </data>
+  <data name="OnboardingAppearance" xml:space="preserve">
+    <value>Aspetto</value>
+  </data>
+  <data name="OnboardingSubtitleAppearance" xml:space="preserve">
+    <value>Scegli il tuo stile.</value>
+  </data>
+  <data name="OnboardingPrivacy" xml:space="preserve">
+    <value>Privacy</value>
+  </data>
+  <data name="OnboardingSubtitlePrivacy" xml:space="preserve">
+    <value>Scegli se BetterTrumpet può inviare un ping anonimo a ogni avvio.</value>
+  </data>
+  <data name="OnboardingTelemetryValueTitle" xml:space="preserve">
+    <value>Aiutaci a contare le installazioni attive</value>
+  </data>
+  <data name="OnboardingTelemetryValueDesc" xml:space="preserve">
+    <value>A ogni avvio vengono inviati un ID di installazione casuale, la versione dell'app e la versione di Windows. Nessun dato sugli arresti anomali, nessun dato personale.</value>
+  </data>
+  <data name="OnboardingTelemetryConfirmTitle" xml:space="preserve">
+    <value>Disattivare il ping di utilizzo?</value>
+  </data>
+  <data name="OnboardingTelemetryConfirmDesc" xml:space="preserve">
+    <value>Il ping ci dice solo quante persone usano ogni versione. Puoi riattivarlo in Impostazioni &gt; Privacy.</value>
+  </data>
+  <data name="OnboardingTelemetryKeepEnabled" xml:space="preserve">
+    <value>Lascia attivo</value>
+  </data>
+  <data name="OnboardingTelemetryDisableAnyway" xml:space="preserve">
+    <value>Disattiva comunque</value>
+  </data>
+  <data name="OnboardingLaunchAtStartup" xml:space="preserve">
+    <value>Apri all'avvio</value>
+  </data>
+  <data name="OnboardingLaunchAtStartupDesc" xml:space="preserve">
+    <value>Si avvia con Windows</value>
+  </data>
+  <data name="OnboardingAllReady" xml:space="preserve">
+    <value>Tutto pronto</value>
+  </data>
+  <data name="OnboardingAllReadyDesc" xml:space="preserve">
+    <value>Fai clic sull'icona nella barra delle applicazioni per regolare l'audio.</value>
+  </data>
+  <data name="OnboardingDeviceConfigured" xml:space="preserve">
+    <value>Dispositivo audio configurato</value>
+  </data>
+  <data name="OnboardingAppearanceChosen" xml:space="preserve">
+    <value>Aspetto scelto</value>
+  </data>
+  <data name="OnboardingPrivacyConfigured" xml:space="preserve">
+    <value>Privacy configurata</value>
+  </data>
+  <data name="OnboardingPinTitle" xml:space="preserve">
+    <value>Aggiungi BetterTrumpet alla barra</value>
+  </data>
+  <data name="OnboardingPinDesc" xml:space="preserve">
+    <value>Trascina l'icona di BetterTrumpet dal menu delle icone nascoste alla barra delle applicazioni per averla a un clic.</value>
+  </data>
+  <data name="OnboardingNoDevices" xml:space="preserve">
+    <value>Nessun dispositivo audio rilevato.</value>
+  </data>
+  <data name="OnboardingSystemTheme" xml:space="preserve">
+    <value>Sistema</value>
+  </data>
+  <data name="OnboardingSystemThemeDesc" xml:space="preserve">
+    <value>Segue Windows e mantiene l'app visivamente discreta.</value>
+  </data>
+  <data name="OnboardingCustomTheme" xml:space="preserve">
+    <value>Personalizzato</value>
+  </data>
+  <data name="OnboardingCustomThemeDesc" xml:space="preserve">
+    <value>Usa la tavolozza BetterTrumpet per cursori e indicatori più marcati.</value>
+  </data>
+  <data name="OnboardingCustomThemeNote" xml:space="preserve">
+    <value>Usa i colori di BetterTrumpet</value>
+  </data>
+  <data name="OnboardingRecommendedBadge" xml:space="preserve">
+    <value>Consigliato</value>
+  </data>
+  <data name="OnboardingSetupReadyDesc" xml:space="preserve">
+    <value>Le tue scelte di configurazione sono state applicate.</value>
+  </data>
+  <data name="OnboardingTrayAccessDesc" xml:space="preserve">
+    <value>L'icona di notifica tiene i controlli di app e dispositivi a un clic.</value>
+  </data>
+  <data name="OnboardingSkip" xml:space="preserve">
+    <value>Salta</value>
+  </data>
+  <data name="OnboardingBack" xml:space="preserve">
+    <value>Indietro</value>
+  </data>
+  <data name="OnboardingContinue" xml:space="preserve">
+    <value>Continua</value>
+  </data>
+  <data name="OnboardingDone" xml:space="preserve">
+    <value>Fatto!</value>
+  </data>
+  <data name="UpdateTextInstalling" xml:space="preserve">
+    <value>Installazione aggiornamento...</value>
+  </data>
+  <data name="UpdateTextDownloading" xml:space="preserve">
+    <value>Download aggiornamento...</value>
+  </data>
+  <data name="UpdateTextAvailable" xml:space="preserve">
+    <value>Aggiornamento disponibile: v{0}</value>
+  </data>
+  <data name="UpdateTextUpToDate" xml:space="preserve">
+    <value>Aggiornato</value>
+  </data>
+  <data name="UpdateTextNeverChecked" xml:space="preserve">
+    <value>Mai controllato</value>
+  </data>
+  <data name="UpdateTextLastChecked" xml:space="preserve">
+    <value>Ultimo controllo: {0}</value>
+  </data>
+  <data name="UpdateContextMenu" xml:space="preserve">
+    <value>Aggiorna (v{0})</value>
+  </data>
+  <data name="ChangelogTitle" xml:space="preserve">
+    <value>BetterTrumpet è aggiornato</value>
+  </data>
+  <data name="ChangelogSubtitle" xml:space="preserve">
+    <value>La versione {0} è ora installata.</value>
+  </data>
+  <data name="ChangelogThanks" xml:space="preserve">
+    <value>Oltre 30.000 download finora. Grazie!</value>
+  </data>
+  <data name="ChangelogReadLetter" xml:space="preserve">
+    <value>Leggi la mia lettera</value>
+  </data>
+  <data name="ButterSmoothAnnouncement" xml:space="preserve">
+    <value>È uscita una nuova app</value>
+  </data>
+  <data name="ButterSmoothDescription" xml:space="preserve">
+    <value>Una nuova barra per Windows 11, più il menu Start, Alt+Tab, la tua musica, la tua posta e la tua giornata. Gratuita e open source, dall'autore di BetterTrumpet.</value>
+  </data>
+  <data name="ButterSmoothOpenSite" xml:space="preserve">
+    <value>Dai un'occhiata</value>
+  </data>
+  <data name="ChangelogViewReleaseNotes" xml:space="preserve">
+    <value>Scopri le novità</value>
+  </data>
+  <data name="ChangelogContinue" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="PresetCategoryAll" xml:space="preserve">
+    <value>Tutti</value>
+  </data>
+  <data name="PresetCategoryMinimal" xml:space="preserve">
+    <value>Minimal</value>
+  </data>
+  <data name="PresetCategoryBrands" xml:space="preserve">
+    <value>Marchi</value>
+  </data>
+  <data name="PresetCategoryAtmosphere" xml:space="preserve">
+    <value>Atmosfera</value>
+  </data>
+  <data name="PresetCategoryDeveloper" xml:space="preserve">
+    <value>Sviluppo</value>
+  </data>
+  <data name="PresetCategoryAccessibility" xml:space="preserve">
+    <value>Accessibilità</value>
+  </data>
+  <data name="ColorLabelThumb" xml:space="preserve">
+    <value>Indicatore</value>
+  </data>
+  <data name="ColorLabelFill" xml:space="preserve">
+    <value>Riempimento</value>
+  </data>
+  <data name="ColorLabelTrackBg" xml:space="preserve">
+    <value>Sfondo barra</value>
+  </data>
+  <data name="ColorLabelPeakMeter" xml:space="preserve">
+    <value>Picco</value>
+  </data>
+  <data name="ColorLabelWindowBg" xml:space="preserve">
+    <value>Sfondo finestra</value>
+  </data>
+  <data name="ColorLabelText" xml:space="preserve">
+    <value>Testo</value>
+  </data>
+  <data name="ColorLabelGlow" xml:space="preserve">
+    <value>Bagliore</value>
+  </data>
+  <data name="SettingsAppVolumesTitle" xml:space="preserve">
+    <value>Volumi delle app</value>
+  </data>
+  <data name="SettingsRememberAppVolumes" xml:space="preserve">
+    <value>Ricorda i volumi delle app</value>
+  </data>
+  <data name="SettingsRememberAppVolumesDesc" xml:space="preserve">
+    <value>Quando un'app si riavvia, ripristina l'ultimo volume che hai impostato in BetterTrumpet. Le regole app hanno la precedenza.</value>
+  </data>
+  <data name="SettingsExperimentalBadge" xml:space="preserve">
+    <value>Sperimentale</value>
+  </data>
+  <data name="PeakMeterStyleClassic" xml:space="preserve">
+    <value>Classico</value>
+  </data>
+  <data name="PeakMeterStyleDotted" xml:space="preserve">
+    <value>Punti</value>
+  </data>
+  <data name="PeakMeterStyleBlocks" xml:space="preserve">
+    <value>Blocchi</value>
+  </data>
+  <data name="PeakMeterStyleBars" xml:space="preserve">
+    <value>Barre</value>
+  </data>
+  <data name="PeakMeterStyleWave" xml:space="preserve">
+    <value>Onda</value>
+  </data>
+  <data name="SettingsProfileDeviceCountFormat" xml:space="preserve">
+    <value>Dispositivi: {0} | {1}</value>
+  </data>
+  <data name="SettingsMoreOptions" xml:space="preserve">
+    <value>Altre opzioni</value>
+  </data>
+  <data name="WebSettingsCategoryEssentials" xml:space="preserve">
+    <value>Essenziali</value>
+  </data>
+  <data name="WebSettingsCategoryAudio" xml:space="preserve">
+    <value>Audio</value>
+  </data>
+  <data name="WebSettingsCategoryExperience" xml:space="preserve">
+    <value>Esperienza</value>
+  </data>
+  <data name="WebSettingsHiddenDevices" xml:space="preserve">
+    <value>Dispositivi nascosti</value>
+  </data>
+  <data name="WebSettingsRecordShortcut" xml:space="preserve">
+    <value>Registra scorciatoia</value>
+  </data>
+  <data name="WebSettingsClearShortcut" xml:space="preserve">
+    <value>Cancella scorciatoia</value>
+  </data>
+  <data name="WebSettingsDeviceShortcuts" xml:space="preserve">
+    <value>Scorciatoie dispositivi</value>
+  </data>
+  <data name="WebSettingsDeviceShortcutDesc" xml:space="preserve">
+    <value>Passa a questo dispositivo</value>
+  </data>
+  <data name="WebSettingsDeviceShortcutsDesc" xml:space="preserve">
+    <value>Cambia il dispositivo di riproduzione predefinito con una scorciatoia.</value>
+  </data>
+  <data name="WebSettingsDefaultDeviceBadge" xml:space="preserve">
+    <value>Predefinito</value>
+  </data>
+  <data name="WebSettingsRestoreButton" xml:space="preserve">
+    <value>Ripristina</value>
+  </data>
+  <data name="WebSettingsNavigation" xml:space="preserve">
+    <value>Impostazioni</value>
+  </data>
+  <data name="WebSettingsCollapseSidebar" xml:space="preserve">
+    <value>Comprimi barra laterale</value>
+  </data>
+  <data name="WebSettingsExpandSidebar" xml:space="preserve">
+    <value>Espandi barra laterale</value>
+  </data>
+  <data name="WebSettingsCloseNavigation" xml:space="preserve">
+    <value>Chiudi navigazione</value>
+  </data>
+  <data name="WebSettingsOpenNavigation" xml:space="preserve">
+    <value>Apri navigazione</value>
+  </data>
+  <data name="WebSettingsLoading" xml:space="preserve">
+    <value>Caricamento impostazioni</value>
+  </data>
+  <data name="WebSettingsPressShortcut" xml:space="preserve">
+    <value>Premi i tasti · Esc cancella</value>
+  </data>
+  <data name="WebSettingsEcoActive" xml:space="preserve">
+    <value>Eco</value>
+  </data>
+  <data name="WebSettingsProfileSelected" xml:space="preserve">
+    <value>Selezionato</value>
+  </data>
+  <data name="ShortcutsPageSubtitle" xml:space="preserve">
+    <value>Assegna scorciatoie globali per controllare rapidamente l'audio.</value>
+  </data>
+  <data name="WebSettingsEmpty" xml:space="preserve">
+    <value>Ancora niente di configurato.</value>
+  </data>
+  <data name="WebSettingsSeconds" xml:space="preserve">
+    <value>secondi</value>
+  </data>
+  <data name="AutoUpdateCheckboxText" xml:space="preserve">
+    <value>Controlla automaticamente gli aggiornamenti</value>
+  </data>
+  <data name="SettingsDeviceChangeNotify" xml:space="preserve">
+    <value>Cambio dispositivo</value>
+  </data>
+  <data name="SettingsDeviceChangeNotifyDesc" xml:space="preserve">
+    <value>Notifica quando cambia il dispositivo di riproduzione predefinito</value>
+  </data>
+  <data name="SettingsNotifyOnDeviceChange" xml:space="preserve">
+    <value>Mostra una notifica quando cambia il dispositivo predefinito</value>
+  </data>
+  <data name="DefaultDeviceChangedNotificationTitle" xml:space="preserve">
+    <value>Dispositivo di riproduzione</value>
+  </data>
+  <data name="SettingsFocusLostVolume" xml:space="preserve">
+    <value>Perdita del focus</value>
+  </data>
+  <data name="SettingsFocusLostVolumeDesc" xml:space="preserve">
+    <value>Disattiva o riduci l'audio delle app quando un'altra finestra è in primo piano</value>
+  </data>
+  <data name="SettingsUseFocusLostVolume" xml:space="preserve">
+    <value>Abbassa il volume delle app che perdono il focus</value>
+  </data>
+  <data name="SettingsFocusLostAttenuate" xml:space="preserve">
+    <value>Volume in background (0% = muto)</value>
+  </data>
+  <data name="SettingsFocusLostAttenuateHint" xml:space="preserve">
+    <value>Le regole di blocco e "mantieni muto" non vengono toccate. Il volume originale torna quando l'app riceve di nuovo il focus.</value>
+  </data>
+  <data name="SettingsFocusLostFade" xml:space="preserve">
+    <value>Durata dissolvenza</value>
+  </data>
+  <data name="SettingsFocusLostFadeHint" xml:space="preserve">
+    <value>0 ms è immediato. La stessa durata viene usata per ripristinare il volume originale.</value>
+  </data>
+  <data name="SettingsFocusLostScope" xml:space="preserve">
+    <value>Applicazioni interessate</value>
+  </data>
+  <data name="SettingsFocusLostAllApps" xml:space="preserve">
+    <value>Tutte le applicazioni</value>
+  </data>
+  <data name="SettingsFocusLostSelectedApps" xml:space="preserve">
+    <value>Solo le applicazioni selezionate in Regole app</value>
+  </data>
+  <data name="SettingsFocusLostSelectedHint" xml:space="preserve">
+    <value>Per selezionare un'applicazione usa la casella Perdita del focus di una regola app o il menu dell'app nel riquadro a comparsa.</value>
+  </data>
+  <data name="AppRulesFocusLostColumnText" xml:space="preserve">
+    <value>Perdita del focus</value>
+  </data>
+  <data name="FocusLostAppButtonText" xml:space="preserve">
+    <value>Comportamento senza focus</value>
+  </data>
+  <data name="FocusLostAppMenuText" xml:space="preserve">
+    <value>Includi questa app quando perde il focus</value>
+  </data>
+  <data name="FocusLostAppMenuDisableText" xml:space="preserve">
+    <value>Escludi questa app quando perde il focus</value>
+  </data>
+  <data name="WebSettingsPresetName" xml:space="preserve">
+    <value>Nome del preset</value>
+  </data>
+  <data name="WebSettingsThemeName" xml:space="preserve">
+    <value>Nome del tema</value>
+  </data>
+  <data name="WebSettingsAppearanceDesc" xml:space="preserve">
+    <value>Scegli una tavolozza coordinata, poi perfezionala qui sotto.</value>
+  </data>
+  <data name="WebSettingsDiagnostics" xml:space="preserve">
+    <value>Diagnostica</value>
+  </data>
+  <data name="WebSettingsExportDiagnostics" xml:space="preserve">
+    <value>Esporta diagnostica</value>
+  </data>
+  <data name="WebSettingsDiagnosticsDesc" xml:space="preserve">
+    <value>Crea un pacchetto di supporto (log e stato dell'app) da allegare a una segnalazione di bug. Nulla viene inviato automaticamente.</value>
+  </data>
+  <data name="WebSettingsRestoreAllDevices" xml:space="preserve">
+    <value>Ripristina tutti i dispositivi</value>
+  </data>
+  <data name="WebSettingsShowDeviceSwitchNotification" xml:space="preserve">
+    <value>Mostra una notifica quando cambi dispositivo</value>
+  </data>
+  <data name="WebSettingsShowDeviceSwitchNotificationDesc" xml:space="preserve">
+    <value>Mostra una notifica quando una scorciatoia cambia il dispositivo predefinito.</value>
+  </data>
+  <data name="WebSettingsPeakStyleClassic" xml:space="preserve">
+    <value>Classico</value>
+  </data>
+  <data name="WebSettingsPeakStyleDotted" xml:space="preserve">
+    <value>Punti</value>
+  </data>
+  <data name="WebSettingsPeakStyleBlocks" xml:space="preserve">
+    <value>Blocchi</value>
+  </data>
+  <data name="WebSettingsPeakStyleBars" xml:space="preserve">
+    <value>Barre</value>
+  </data>
+  <data name="WebSettingsPeakStyleWave" xml:space="preserve">
+    <value>Onda</value>
+  </data>
+  <data name="WebSettingsSecondsShort" xml:space="preserve">
+    <value>s</value>
+  </data>
+  <data name="WebSettingsHealthMemory" xml:space="preserve">
+    <value>Memoria</value>
+  </data>
+  <data name="WebSettingsHealthPeak" xml:space="preserve">
+    <value>picco</value>
+  </data>
+  <data name="WebSettingsHealthUser" xml:space="preserve">
+    <value>Oggetti finestra (USER)</value>
+  </data>
+  <data name="WebSettingsHealthGdi" xml:space="preserve">
+    <value>Oggetti grafici (GDI)</value>
+  </data>
+  <data name="WebSettingsHealthHint" xml:space="preserve">
+    <value>Contatori di risorse di Windows usati per individuare perdite di memoria. Gli oggetti grafici (GDI) e finestra (USER) dovrebbero restare più o meno stabili nel tempo; i picchi sono i valori più alti dall'avvio.</value>
+  </data>
+  <data name="WebSettingsHealthThreads" xml:space="preserve">
+    <value>Thread</value>
+  </data>
+  <data name="WebSettingsHealthUptime" xml:space="preserve">
+    <value>Tempo di attività</value>
+  </data>
+  <data name="WebSettingsHealthUnavailable" xml:space="preserve">
+    <value>Dati sullo stato non disponibili</value>
+  </data>
+  <data name="WebSettingsShortcutsGlobal" xml:space="preserve">
+    <value>Scorciatoie globali</value>
+  </data>
+  <data name="WebSettingsUpdatesSection" xml:space="preserve">
+    <value>Controllo aggiornamenti</value>
+  </data>
+  <data name="WebSettingsMediaPopupSection" xml:space="preserve">
+    <value>Visualizzazione</value>
+  </data>
+  <data name="WebSettingsPrivacySection" xml:space="preserve">
+    <value>Ping di utilizzo anonimo</value>
+  </data>
+  <data name="WebSettingsPrivacySectionDesc" xml:space="preserve">
+    <value>Cosa può inviare BetterTrumpet.</value>
+  </data>
+  <data name="WebSettingsPrivacyPageSubtitle" xml:space="preserve">
+    <value>Ping di utilizzo anonimo e backup delle impostazioni.</value>
+  </data>
+  <data name="WebSettingsHotkeyFlyoutDesc" xml:space="preserve">
+    <value>Mostra il riquadro del volume da qualsiasi punto.</value>
+  </data>
+  <data name="WebSettingsHotkeyMixerDesc" xml:space="preserve">
+    <value>Apri il Mixer volume completo.</value>
+  </data>
+  <data name="WebSettingsHotkeySettingsDesc" xml:space="preserve">
+    <value>Apri questa finestra delle impostazioni.</value>
+  </data>
+  <data name="WebSettingsHotkeyVolumeUpDesc" xml:space="preserve">
+    <value>Alza il volume di tutti i dispositivi di riproduzione.</value>
+  </data>
+  <data name="WebSettingsHotkeyVolumeDownDesc" xml:space="preserve">
+    <value>Abbassa il volume di tutti i dispositivi di riproduzione.</value>
+  </data>
+  <data name="WebSettingsHotkeySwitchDeviceDesc" xml:space="preserve">
+    <value>Passa al dispositivo di riproduzione successivo.</value>
+  </data>
+  <data name="WebSettingsCustomTheme" xml:space="preserve">
+    <value>Personalizzato</value>
+  </data>
+  <data name="WebSettingsConfirmDelete" xml:space="preserve">
+    <value>Confermi?</value>
+  </data>
+  <data name="WebSettingsConfirmClearAll" xml:space="preserve">
+    <value>Eliminare tutte le regole?</value>
+  </data>
+  <data name="WebSettingsCancel" xml:space="preserve">
+    <value>Annulla</value>
+  </data>
+  <data name="WebSettingsSaved" xml:space="preserve">
+    <value>Salvato</value>
+  </data>
+  <data name="WebSettingsApplied" xml:space="preserve">
+    <value>Applicato</value>
+  </data>
+  <data name="WebSettingsHexColor" xml:space="preserve">
+    <value>Colore esadecimale</value>
+  </data>
+  <data name="WebSettingsPreview" xml:space="preserve">
+    <value>Anteprima</value>
+  </data>
+  <data name="WebSettingsAppHealth" xml:space="preserve">
+    <value>Stato dell'app</value>
+  </data>
+  <data name="WebSettingsSearchShortcut" xml:space="preserve">
+    <value>Cerca</value>
+  </data>
+  <data name="WebSettingsDisabledByEco" xml:space="preserve">
+    <value>Sostituito dalla modalità Eco</value>
+  </data>
+  <data name="WebSettingsRequiresSmoothAnimation" xml:space="preserve">
+    <value>Richiede l'animazione fluida del volume</value>
+  </data>
+  <data name="WebSettingsRequiresAutoCheck" xml:space="preserve">
+    <value>Richiede il controllo automatico</value>
+  </data>
+  <data name="QuickTrumpetToastTitleFormat" xml:space="preserve">
+    <value>“{0}” applicato</value>
+  </data>
+  <data name="QuickTrumpetSummaryEmpty" xml:space="preserve">
+    <value>Preset vuoto</value>
+  </data>
+  <data name="QuickTrumpetSummaryNothing" xml:space="preserve">
+    <value>Niente da modificare</value>
+  </data>
+  <data name="QuickTrumpetSummaryMissingFormat" xml:space="preserve">
+    <value>Non connesso: {0}</value>
+  </data>
+  <data name="QuickTrumpetSummaryDeviceOne" xml:space="preserve">
+    <value>1 dispositivo</value>
+  </data>
+  <data name="QuickTrumpetSummaryDevicesFormat" xml:space="preserve">
+    <value>{0} dispositivi</value>
+  </data>
+  <data name="QuickTrumpetSummaryAppOne" xml:space="preserve">
+    <value>1 app</value>
+  </data>
+  <data name="QuickTrumpetSummaryAppsFormat" xml:space="preserve">
+    <value>{0} app</value>
+  </data>
+  <data name="QuickTrumpetSummaryPlaybackFormat" xml:space="preserve">
+    <value>Uscita → {0}</value>
+  </data>
+  <data name="QuickTrumpetSummaryPlaybackCommsFormat" xml:space="preserve">
+    <value>Uscita chiamate → {0}</value>
+  </data>
+  <data name="QuickTrumpetSummaryRecordingFormat" xml:space="preserve">
+    <value>Microfono → {0}</value>
+  </data>
+  <data name="QuickTrumpetSummaryRecordingCommsFormat" xml:space="preserve">
+    <value>Microfono chiamate → {0}</value>
+  </data>
+  <data name="QuickTrumpetRolePlayback" xml:space="preserve">
+    <value>Uscita</value>
+  </data>
+  <data name="QuickTrumpetRolePlaybackComms" xml:space="preserve">
+    <value>Uscita chiamate</value>
+  </data>
+  <data name="QuickTrumpetRoleRecording" xml:space="preserve">
+    <value>Microfono</value>
+  </data>
+  <data name="QuickTrumpetRoleRecordingComms" xml:space="preserve">
+    <value>Microfono chiamate</value>
+  </data>
+  <data name="SettingsQuickTrumpetNextHotkey" xml:space="preserve">
+    <value>Preset successivo</value>
+  </data>
+  <data name="SettingsQuickTrumpetPreviousHotkey" xml:space="preserve">
+    <value>Preset precedente</value>
+  </data>
+  <data name="WebSettingsHotkeyNextPresetDesc" xml:space="preserve">
+    <value>Applica il preset QuickTrumpet successivo, ricominciando dall'inizio alla fine dell'elenco.</value>
+  </data>
+  <data name="WebSettingsHotkeyPreviousPresetDesc" xml:space="preserve">
+    <value>Applica il preset QuickTrumpet precedente, ricominciando dalla fine all'inizio dell'elenco.</value>
+  </data>
+  <data name="WebSettingsQtPresetsDesc" xml:space="preserve">
+    <value>Un preset può cambiare uscita e microfono predefiniti, impostare i volumi dei dispositivi e quelli delle app, in qualsiasi combinazione. Applicalo qui, con una scorciatoia o dalla CLI bt.</value>
+  </data>
+  <data name="WebSettingsQtNewPreset" xml:space="preserve">
+    <value>Nuovo preset</value>
+  </data>
+  <data name="WebSettingsQtNewPresetDesc" xml:space="preserve">
+    <value>Salva le voci selezionate qui sotto, così come sono adesso.</value>
+  </data>
+  <data name="WebSettingsQtWhatToSave" xml:space="preserve">
+    <value>Cosa salva questo preset</value>
+  </data>
+  <data name="WebSettingsQtNothingSelected" xml:space="preserve">
+    <value>Seleziona almeno un elemento da salvare.</value>
+  </data>
+  <data name="WebSettingsQtIncludeDefaults" xml:space="preserve">
+    <value>Dispositivi predefiniti</value>
+  </data>
+  <data name="WebSettingsQtIncludeDefaultsDesc" xml:space="preserve">
+    <value>Cambia l'uscita e il microfono usati da Windows, ad esempio altoparlanti + microfono da tavolo oppure cuffie + microfono delle cuffie.</value>
+  </data>
+  <data name="WebSettingsQtIncludeDevices" xml:space="preserve">
+    <value>Volumi dei dispositivi</value>
+  </data>
+  <data name="WebSettingsQtIncludeDevicesDesc" xml:space="preserve">
+    <value>Volume e muto dei dispositivi di uscita selezionati.</value>
+  </data>
+  <data name="WebSettingsQtIncludeApps" xml:space="preserve">
+    <value>Volumi delle app</value>
+  </data>
+  <data name="WebSettingsQtIncludeAppsDesc" xml:space="preserve">
+    <value>Volume e muto di ogni app nel mixer.</value>
+  </data>
+  <data name="WebSettingsQtAppsOpenFormat" xml:space="preserve">
+    <value>{0} app aperte ora</value>
+  </data>
+  <data name="WebSettingsQtDevicesCheckedFormat" xml:space="preserve">
+    <value>{0} di {1} selezionati</value>
+  </data>
+  <data name="WebSettingsQtChoose" xml:space="preserve">
+    <value>Scegli</value>
+  </data>
+  <data name="WebSettingsQtDontChange" xml:space="preserve">
+    <value>Non cambiare</value>
+  </data>
+  <data name="WebSettingsQtNotConnected" xml:space="preserve">
+    <value>Non connesso</value>
+  </data>
+  <data name="WebSettingsQtNoDevice" xml:space="preserve">
+    <value>Nessuno disponibile</value>
+  </data>
+  <data name="WebSettingsQtRouteApps" xml:space="preserve">
+    <value>Riporta le app sul loro dispositivo</value>
+  </data>
+  <data name="WebSettingsQtRouteAppsDesc" xml:space="preserve">
+    <value>Assegna ogni app all'uscita su cui stava riproducendo al momento del salvataggio, così non segue il cambio di dispositivo predefinito.</value>
+  </data>
+  <data name="WebSettingsQtUpdateFromCurrent" xml:space="preserve">
+    <value>Aggiorna con il mix attuale</value>
+  </data>
+  <data name="WebSettingsQtUpdateFromCurrentDesc" xml:space="preserve">
+    <value>Rilegge i volumi e i dispositivi predefiniti attuali per ciò che il preset contiene.</value>
+  </data>
+  <data name="WebSettingsQtUpdateConfirm" xml:space="preserve">
+    <value>Sovrascrivere i valori?</value>
+  </data>
+  <data name="WebSettingsQtUpdated" xml:space="preserve">
+    <value>Aggiornato</value>
+  </data>
+  <data name="WebSettingsQtAddDevice" xml:space="preserve">
+    <value>Aggiungi un dispositivo</value>
+  </data>
+  <data name="WebSettingsQtRemoveEntry" xml:space="preserve">
+    <value>Elimina</value>
+  </data>
+  <data name="WebSettingsQtMuteEntry" xml:space="preserve">
+    <value>Muto</value>
+  </data>
+  <data name="WebSettingsQtNoDeviceEntries" xml:space="preserve">
+    <value>Nessun volume di dispositivo salvato.</value>
+  </data>
+  <data name="WebSettingsQtNoAppEntries" xml:space="preserve">
+    <value>Nessun volume di app salvato.</value>
+  </data>
+  <data name="WebSettingsQtLastApplied" xml:space="preserve">
+    <value>Ultimo applicato</value>
+  </data>
+  <data name="WebSettingsQtCycleTitle" xml:space="preserve">
+    <value>Scorri i preset</value>
+  </data>
+  <data name="WebSettingsQtCycleDesc" xml:space="preserve">
+    <value>Una sola scorciatoia scorre i preset nell'ordine dell'elenco e poi ricomincia.</value>
+  </data>
+  <data name="WebSettingsQtNotificationTitle" xml:space="preserve">
+    <value>Conferma</value>
+  </data>
+  <data name="WebSettingsQtNotificationDuration" xml:space="preserve">
+    <value>Durata della notifica</value>
+  </data>
+  <data name="WebSettingsQtNotificationDurationDesc" xml:space="preserve">
+    <value>Per quanto tempo la conferma resta sullo schermo.</value>
+  </data>
+  <data name="SettingsTrayIconDeviceType" xml:space="preserve">
+    <value>Mostra il tipo di dispositivo di uscita</value>
+  </data>
+  <data name="SettingsTrayIconDeviceTypeDesc" xml:space="preserve">
+    <value>Icona a cuffie o monitor in base all'uscita predefinita (le cuffie con microfono appaiono come cuffie). Gli altoparlanti mantengono l'icona normale; non disponibile con l'icona originale.</value>
+  </data>
+  <data name="WebSettingsRequiresModernIcon" xml:space="preserve">
+    <value>Disattiva l'icona originale per mostrare il tipo di dispositivo.</value>
+  </data>
+  <data name="SettingsTrayIconAnimate" xml:space="preserve">
+    <value>Anima l'icona di notifica durante la riproduzione</value>
+  </data>
+  <data name="SettingsTrayIconAnimateDesc" xml:space="preserve">
+    <value>Disattiva per tenere ferma l'icona. Non disponibile con l'icona originale.</value>
+  </data>
+  <data name="MediaPopupNoMedia" xml:space="preserve">
+    <value>Nessun contenuto in riproduzione</value>
+  </data>
+  <data name="MediaPopupMuteTooltip" xml:space="preserve">
+    <value>Attiva/disattiva l'audio</value>
+  </data>
+  <data name="MediaPopupShuffleTooltip" xml:space="preserve">
+    <value>Riproduzione casuale</value>
+  </data>
+  <data name="MediaPopupRepeatTooltip" xml:space="preserve">
+    <value>Ripeti</value>
+  </data>
+  <data name="SettingsTickSound" xml:space="preserve">
+    <value>Suono dello scatto</value>
+  </data>
+  <data name="SettingsTickSoundDesc" xml:space="preserve">
+    <value>Viene riprodotto una volta quando lo scegli, così puoi sentirlo.</value>
+  </data>
+  <data name="SettingsTickSoundClassic" xml:space="preserve">
+    <value>Classico</value>
+  </data>
+  <data name="SettingsTickSoundCrystal" xml:space="preserve">
+    <value>Cristallo</value>
+  </data>
+  <data name="SettingsTickSoundLow" xml:space="preserve">
+    <value>Grave</value>
+  </data>
+  <data name="SettingsTickSoundMuffled" xml:space="preserve">
+    <value>Ovattato</value>
+  </data>
+  <data name="SettingsTickSoundSharp" xml:space="preserve">
+    <value>Secco</value>
+  </data>
+  <data name="WebSettingsLanguage" xml:space="preserve">
+    <value>Lingua</value>
+  </data>
+  <data name="WebSettingsLanguageDesc" xml:space="preserve">
+    <value>Ha effetto al prossimo avvio di BetterTrumpet.</value>
+  </data>
+  <data name="WebSettingsLanguageSystem" xml:space="preserve">
+    <value>Come Windows</value>
   </data>
 </root>

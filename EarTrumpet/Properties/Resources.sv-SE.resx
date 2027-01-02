@@ -136,7 +136,7 @@
     <value>Det ser inte ut som att du har några uppspelningsenheter.</value>
   </data>
   <data name="NoDeviceTrayText" xml:space="preserve">
-    <value>EarTrumpet: Inga uppspelningsenheter</value>
+    <value>BetterTrumpet: Inga uppspelningsenheter</value>
   </data>
   <data name="PlaybackDevicesText" xml:space="preserve">
     <value>Uppspelningsenheter</value>
@@ -238,7 +238,7 @@
     <value>Konfigurera genvägar och få hjälp</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
-    <value>EarTrumpet-inställningar</value>
+    <value>BetterTrumpet-inställningar</value>
   </data>
   <data name="ShortcutsPageText" xml:space="preserve">
     <value>Genvägar</value>
@@ -277,13 +277,13 @@
     <value>Stäng</value>
   </data>
   <data name="WelcomeDialogHeaderText" xml:space="preserve">
-    <value>Välkommen till EarTrumpet</value>
+    <value>Välkommen till BetterTrumpet</value>
   </data>
   <data name="CriticalFailureDialogHeaderText" xml:space="preserve">
-    <value>EarTrumpet kunde inte starta</value>
+    <value>BetterTrumpet kunde inte starta</value>
   </data>
   <data name="CriticalFailureFontLookupHelpText" xml:space="preserve">
-    <value>Ett trasigt teckensnitt på ditt system hindrar EarTrumpet från att starta.
+    <value>Ett trasigt teckensnitt på ditt system hindrar BetterTrumpet från att starta.
 
 Öppna [https://eartrumpet.app/jmp/fixfonts] nu?</value>
   </data>
@@ -399,13 +399,13 @@
     <value>Redigera</value>
   </data>
   <data name="EtaXmlFileText" xml:space="preserve">
-    <value>EarTrumpet XML-åtgärder</value>
+    <value>BetterTrumpet XML-åtgärder</value>
   </data>
   <data name="EventTrigger_AddText" xml:space="preserve">
-    <value>EarTrumpet startar eller slutar</value>
+    <value>BetterTrumpet startar eller slutar</value>
   </data>
   <data name="EventTrigger_LinkText" xml:space="preserve">
-    <value> EarTrumpet {Option}</value>
+    <value> BetterTrumpet {Option}</value>
   </data>
   <data name="EveryAppText" xml:space="preserve">
     <value>Alla appar</value>

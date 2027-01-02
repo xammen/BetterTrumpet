@@ -136,7 +136,7 @@
     <value>Det ser ikke ud til at du har nogen afspilningsenheder.</value>
   </data>
   <data name="NoDeviceTrayText" xml:space="preserve">
-    <value>EarTrumpet: Ingen afspilningsenheder</value>
+    <value>BetterTrumpet: Ingen afspilningsenheder</value>
   </data>
   <data name="PlaybackDevicesText" xml:space="preserve">
     <value>Afspilningsenheder</value>
@@ -238,7 +238,7 @@
     <value>Konfigurer genveje og få hjælp</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
-    <value>EarTrumpet Indstillinger</value>
+    <value>BetterTrumpet Indstillinger</value>
   </data>
   <data name="ShortcutsPageText" xml:space="preserve">
     <value>Genveje</value>
@@ -277,13 +277,13 @@
     <value>Luk</value>
   </data>
   <data name="WelcomeDialogHeaderText" xml:space="preserve">
-    <value>Velkommen til EarTrumpet</value>
+    <value>Velkommen til BetterTrumpet</value>
   </data>
   <data name="CriticalFailureDialogHeaderText" xml:space="preserve">
-    <value>EarTrumpet kunne ikke startes</value>
+    <value>BetterTrumpet kunne ikke startes</value>
   </data>
   <data name="CriticalFailureFontLookupHelpText" xml:space="preserve">
-    <value>En defekt skrifttype på dit system forhindrer EarTrumpet i at starte.
+    <value>En defekt skrifttype på dit system forhindrer BetterTrumpet i at starte.
 
 Åbn [https://eartrumpet.app/jmp/fixfonts] nu?</value>
   </data>
@@ -399,13 +399,13 @@
     <value>Redigér</value>
   </data>
   <data name="EtaXmlFileText" xml:space="preserve">
-    <value>EarTrumpet Handlinger XML</value>
+    <value>BetterTrumpet Handlinger XML</value>
   </data>
   <data name="EventTrigger_AddText" xml:space="preserve">
-    <value>EarTrumpet starter eller slutter</value>
+    <value>BetterTrumpet starter eller slutter</value>
   </data>
   <data name="EventTrigger_LinkText" xml:space="preserve">
-    <value> EarTrumpet {Option}</value>
+    <value> BetterTrumpet {Option}</value>
   </data>
   <data name="EveryAppText" xml:space="preserve">
     <value>Enhver app</value>

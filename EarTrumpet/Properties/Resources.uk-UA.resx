@@ -136,7 +136,7 @@
     <value>Здається, у вас немає пристроїв для відтворення.</value>
   </data>
   <data name="NoDeviceTrayText" xml:space="preserve">
-    <value>EarTrumpet: незнайдено пристроїв для відтворення</value>
+    <value>BetterTrumpet: незнайдено пристроїв для відтворення</value>
   </data>
   <data name="PlaybackDevicesText" xml:space="preserve">
     <value>Пристрої для відтворення</value>
@@ -238,7 +238,7 @@
     <value>Налаштувати сполучення клавіш та отримати допомогу</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
-    <value>EarTrumpet</value>
+    <value>BetterTrumpet</value>
   </data>
   <data name="ShortcutsPageText" xml:space="preserve">
     <value>Сполучення клавіш</value>
@@ -277,13 +277,13 @@
     <value>Закрити</value>
   </data>
   <data name="WelcomeDialogHeaderText" xml:space="preserve">
-    <value>Ласкаво просимо до EarTrumpet</value>
+    <value>Ласкаво просимо до BetterTrumpet</value>
   </data>
   <data name="CriticalFailureDialogHeaderText" xml:space="preserve">
-    <value>Неможливо запустити EarTrumpet</value>
+    <value>Неможливо запустити BetterTrumpet</value>
   </data>
   <data name="CriticalFailureFontLookupHelpText" xml:space="preserve">
-    <value>Пошкоджений шрифт не дозволяє запустити EarTrumpet.
+    <value>Пошкоджений шрифт не дозволяє запустити BetterTrumpet.
 
 Перейти за посиланням [https://eartrumpet.app/jmp/fixfonts]?</value>
   </data>
@@ -399,13 +399,13 @@
     <value>Редагувати</value>
   </data>
   <data name="EtaXmlFileText" xml:space="preserve">
-    <value>EarTrumpet Actions XML</value>
+    <value>BetterTrumpet Actions XML</value>
   </data>
   <data name="EventTrigger_AddText" xml:space="preserve">
-    <value>EarTrumpet запускається або закривається</value>
+    <value>BetterTrumpet запускається або закривається</value>
   </data>
   <data name="EventTrigger_LinkText" xml:space="preserve">
-    <value> EarTrumpet {Option}</value>
+    <value> BetterTrumpet {Option}</value>
   </data>
   <data name="EveryAppText" xml:space="preserve">
     <value>Кожна програма</value>

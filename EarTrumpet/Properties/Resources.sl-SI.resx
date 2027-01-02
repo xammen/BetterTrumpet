@@ -136,7 +136,7 @@
     <value>Videti je, da nimate predvajalnih naprav.</value>
   </data>
   <data name="NoDeviceTrayText" xml:space="preserve">
-    <value>EarTrumpet: ni predvajalnih naprav</value>
+    <value>BetterTrumpet: ni predvajalnih naprav</value>
   </data>
   <data name="PlaybackDevicesText" xml:space="preserve">
     <value>Predvajalne naprave</value>
@@ -238,7 +238,7 @@
     <value>Nastavitve bližnjic in pomoč</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
-    <value>Nastavitve za EarTrumpet</value>
+    <value>Nastavitve za BetterTrumpet</value>
   </data>
   <data name="ShortcutsPageText" xml:space="preserve">
     <value>Bližnjice</value>
@@ -277,13 +277,13 @@
     <value>Zapri</value>
   </data>
   <data name="WelcomeDialogHeaderText" xml:space="preserve">
-    <value>Pozdravljeni v EarTrumpet</value>
+    <value>Pozdravljeni v BetterTrumpet</value>
   </data>
   <data name="CriticalFailureDialogHeaderText" xml:space="preserve">
-    <value>Programa EarTrumpet ni bilo mogoče zagnati</value>
+    <value>Programa BetterTrumpet ni bilo mogoče zagnati</value>
   </data>
   <data name="CriticalFailureFontLookupHelpText" xml:space="preserve">
-    <value>Pokvarjena pisava na vašem sistemu preprečuje, da bi se EarTrumpet zagnal.
+    <value>Pokvarjena pisava na vašem sistemu preprečuje, da bi se BetterTrumpet zagnal.
 
 Ali želite zdaj odpreti [https://eartrumpet.app/jmp/fixfonts]?</value>
   </data>
@@ -404,10 +404,10 @@ Ali želite zdaj odpreti [https://eartrumpet.app/jmp/fixfonts]?</value>
     <value>Trumpet Dejanja XML</value>
   </data>
   <data name="EventTrigger_AddText" xml:space="preserve">
-    <value>EarTrumpet se začne ali konča</value>
+    <value>BetterTrumpet se začne ali konča</value>
   </data>
   <data name="EventTrigger_LinkText" xml:space="preserve">
-    <value> EarTrumpet {Option}</value>
+    <value> BetterTrumpet {Option}</value>
   </data>
   <data name="EveryAppText" xml:space="preserve">
     <value>Vsaka aplikacija</value>

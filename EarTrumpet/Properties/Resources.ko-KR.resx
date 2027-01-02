@@ -238,7 +238,7 @@
     <value>단축키 구성 및 도움 받기</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
-    <value>EarTrumpet 설정</value>
+    <value>BetterTrumpet 설정</value>
   </data>
   <data name="ShortcutsPageText" xml:space="preserve">
     <value>단축키</value>
@@ -280,10 +280,10 @@
     <value>이어트럼펫을 사용해주셔서 감사합니다.</value>
   </data>
   <data name="CriticalFailureDialogHeaderText" xml:space="preserve">
-    <value>EarTrumpet을 실행할 수 없습니다</value>
+    <value>BetterTrumpet을 실행할 수 없습니다</value>
   </data>
   <data name="CriticalFailureFontLookupHelpText" xml:space="preserve">
-    <value>시스템 글꼴이 손상되어 EarTrumpet을 실행할 수 없습니다.
+    <value>시스템 글꼴이 손상되어 BetterTrumpet을 실행할 수 없습니다.
 
 지금 [https://eartrumpet.app/jmp/fixfonts]를 여시겠습니까?</value>
   </data>
