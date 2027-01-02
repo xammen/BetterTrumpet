@@ -8,6 +8,7 @@ export type SettingKey =
   | "animateTrayIcon"
   | "showAppTooltips"
   | "mixerShowDefaultDeviceOnly"
+  | "rememberAppVolumes"
   | "useScrollWheelInTray"
   | "useGlobalMouseWheelHook"
   | "useLogarithmicVolume"

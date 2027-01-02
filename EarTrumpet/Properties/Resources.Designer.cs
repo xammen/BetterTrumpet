@@ -2728,6 +2728,15 @@ namespace EarTrumpet.Properties {
         public static string SettingsShowAppTooltips {
             get { return ResourceManager.GetString("SettingsShowAppTooltips", resourceCulture); }
         }
+        public static string SettingsAppVolumesTitle {
+            get { return ResourceManager.GetString("SettingsAppVolumesTitle", resourceCulture); }
+        }
+        public static string SettingsRememberAppVolumes {
+            get { return ResourceManager.GetString("SettingsRememberAppVolumes", resourceCulture); }
+        }
+        public static string SettingsRememberAppVolumesDesc {
+            get { return ResourceManager.GetString("SettingsRememberAppVolumesDesc", resourceCulture); }
+        }
         public static string SettingsVolumeScale {
             get { return ResourceManager.GetString("SettingsVolumeScale", resourceCulture); }
         }

@@ -1,5 +1,6 @@
 using EarTrumpet.CLI;
 using EarTrumpet.DataModel;
+using EarTrumpet.DataModel.Storage;
 using EarTrumpet.DataModel.WindowsAudio;
 using EarTrumpet.Diagnosis;
 using EarTrumpet.Extensibility;
@@ -63,6 +64,7 @@ namespace EarTrumpet
 
         public static AppSettings Settings { get; private set; }
         public static VolumeUndoService UndoService { get; } = new VolumeUndoService();
+        internal static AppVolumeMemory VolumeMemory { get; private set; }
 
         public void OpenMixerWindow()
         {
@@ -239,6 +241,11 @@ namespace EarTrumpet
             PackageName = PackageHelper.GetFamilyName(HasIdentity);
 
             Settings = new AppSettings();
+            VolumeMemory = new AppVolumeMemory(
+                new SettingsAppVolumeStore(StorageFactory.GetSettings()),
+                () => Settings.RememberAppVolumes,
+                new ProcessClaims(ProcessWatcherService.WatchProcess));
+            Exit += (_, __) => VolumeMemory.Flush(); // Writes are debounced; don't lose the last adjustment.
             _errorReporter = new ErrorReporter();
             UiLanguage.Apply(Settings.UiLanguage);
             CrashHandler.Initialize();

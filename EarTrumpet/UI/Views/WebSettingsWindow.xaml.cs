@@ -399,6 +399,9 @@ namespace EarTrumpet.UI.Views
                 case "showAppTooltips":
                     App.Settings.ShowAppTooltips = valueElement.GetBoolean();
                     break;
+                case "rememberAppVolumes":
+                    App.Settings.RememberAppVolumes = valueElement.GetBoolean();
+                    break;
                 case "useScrollWheelInTray":
                     App.Settings.UseScrollWheelInTray = valueElement.GetBoolean();
                     break;
@@ -776,6 +779,8 @@ namespace EarTrumpet.UI.Views
                     ["requiresModernIcon"] = R("WebSettingsRequiresModernIcon"),
                     ["trayAnimate"] = R("SettingsTrayIconAnimate"), ["trayAnimateDescription"] = R("SettingsTrayIconAnimateDesc"),
                     ["showAppTooltips"] = R("SettingsShowAppTooltips"), ["showAppTooltipsDescription"] = R("SettingsAppTooltipsDesc"),
+                    ["appVolumesTitle"] = R("SettingsAppVolumesTitle"),
+                    ["rememberAppVolumes"] = R("SettingsRememberAppVolumes"), ["rememberAppVolumesDescription"] = R("SettingsRememberAppVolumesDesc"),
                     ["hiddenApps"] = R("SettingsHiddenAppsTitle"), ["hiddenAppsDescription"] = R("SettingsHiddenAppsDesc"),
                     ["restoreAll"] = R("SettingsRestoreHiddenApps"), ["restoreAllDevices"] = R("WebSettingsRestoreAllDevices"),
                     ["restore"] = R("WebSettingsRestoreButton"),
@@ -915,6 +920,7 @@ namespace EarTrumpet.UI.Views
                     animateTrayIcon = App.Settings.AnimateTrayIcon,
                     showAppTooltips = App.Settings.ShowAppTooltips,
                     mixerShowDefaultDeviceOnly = App.Settings.MixerShowDefaultDeviceOnly,
+                    rememberAppVolumes = App.Settings.RememberAppVolumes,
                     useScrollWheelInTray = App.Settings.UseScrollWheelInTray,
                     useGlobalMouseWheelHook = App.Settings.UseGlobalMouseWheelHook,
                     useLogarithmicVolume = App.Settings.UseLogarithmicVolume,

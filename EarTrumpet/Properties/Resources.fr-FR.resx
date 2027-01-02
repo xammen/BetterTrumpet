@@ -1821,11 +1821,14 @@ Détails : {0}</value>
   <data name="SettingsClearSavedVolumes" xml:space="preserve">
     <value>Effacer les volumes enregistrés</value>
   </data>
+  <data name="SettingsAppVolumesTitle" xml:space="preserve">
+    <value>Volume des apps</value>
+  </data>
   <data name="SettingsRememberAppVolumes" xml:space="preserve">
-    <value>Mémoriser les volumes des applications</value>
+    <value>Mémoriser le volume des apps</value>
   </data>
   <data name="SettingsRememberAppVolumesDesc" xml:space="preserve">
-    <value>Restaurer automatiquement les niveaux de volume au redémarrage des applications</value>
+    <value>Quand une app redémarre, lui redonner le dernier volume réglé dans BetterTrumpet. Les règles d'app passent avant.</value>
   </data>
   <data name="SettingsRememberAppVolumesEnable" xml:space="preserve">
     <value>Mémoriser les niveaux de volume par application</value>

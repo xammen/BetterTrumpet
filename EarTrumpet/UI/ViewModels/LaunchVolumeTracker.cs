@@ -1,5 +1,5 @@
 using EarTrumpet.DataModel;
-using System.Collections.Generic;
+using EarTrumpet.Logic;
 using System.Diagnostics;
 
 namespace EarTrumpet.UI.ViewModels
@@ -22,37 +22,19 @@ namespace EarTrumpet.UI.ViewModels
     /// </summary>
     internal static class LaunchVolumeTracker
     {
-        private static readonly object s_lock = new object();
-        private static readonly HashSet<int> s_appliedProcessIds = new HashSet<int>();
+        private static readonly ProcessClaims s_appliedProcessIds = new ProcessClaims(ProcessWatcherService.WatchProcess);
 
         /// <summary>
         /// Returns true the first time it is called for a given process id, false after.
-        /// Registers a process watcher so the id is forgotten when the process exits;
-        /// that keeps the set bounded and lets Windows recycle the pid safely.
+        /// The id is forgotten when the process exits, which keeps the set bounded and lets
+        /// Windows recycle the pid safely.
         /// </summary>
         public static bool TryClaim(int processId)
         {
-            if (processId <= 0)
+            if (!s_appliedProcessIds.TryClaim(processId))
             {
                 return false;
             }
-
-            lock (s_lock)
-            {
-                if (!s_appliedProcessIds.Add(processId))
-                {
-                    return false;
-                }
-            }
-
-            // Fires on the watcher's background thread, hence the lock above.
-            ProcessWatcherService.WatchProcess(processId, quitProcessId =>
-            {
-                lock (s_lock)
-                {
-                    s_appliedProcessIds.Remove(quitProcessId);
-                }
-            });
 
             Trace.WriteLine($"LaunchVolumeTracker claimed pid {processId}");
             return true;
@@ -63,12 +45,6 @@ namespace EarTrumpet.UI.ViewModels
         /// Used when a rule is created or edited, so the new value takes effect on the
         /// running instance instead of waiting for the next restart.
         /// </summary>
-        public static void Release(int processId)
-        {
-            lock (s_lock)
-            {
-                s_appliedProcessIds.Remove(processId);
-            }
-        }
+        public static void Release(int processId) => s_appliedProcessIds.Release(processId);
     }
 }

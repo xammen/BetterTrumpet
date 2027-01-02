@@ -234,39 +234,58 @@ namespace EarTrumpet.DataModel.WindowsAudio.Internal
 
         void IMMNotificationClient.OnDeviceAdded(string pwstrDeviceId)
         {
-            TraceLine($"OnDeviceAdded {pwstrDeviceId}");
-
-            if (!TryFind(pwstrDeviceId, out IAudioDevice unused))
+            if (TryFind(pwstrDeviceId, out _))
             {
-                try
-                {
-                    var device = _enumerator.GetDevice(pwstrDeviceId);
-                    if (((IMMEndpoint)device).GetDataFlow() == Flow &&
-                        device.GetState() == DeviceState.ACTIVE)
-                    {
-                        var newDevice = new AudioDevice(this, device, _dispatcher);
+                return;
+            }
 
-                        _dispatcher.Invoke((Action)(() =>
+            try
+            {
+                var device = _enumerator.GetDevice(pwstrDeviceId);
+                if (((IMMEndpoint)device).GetDataFlow() != Flow)
+                {
+                    return;
+                }
+
+                TraceLine($"OnDeviceAdded {pwstrDeviceId}");
+
+                if (device.GetState() == DeviceState.ACTIVE)
+                {
+                    var newDevice = new AudioDevice(this, device, _dispatcher);
+                    bool added = false;
+
+                    _dispatcher.Invoke((Action)(() =>
+                    {
+                        // We must check again on the UI thread to avoid adding a duplicate device.
+                        if (!TryFind(pwstrDeviceId, out _))
                         {
-                            // We must check again on the UI thread to avoid adding a duplicate device.
-                            if (!TryFind(pwstrDeviceId, out IAudioDevice unused1))
-                            {
-                                Add(newDevice);
-                            }
-                        }));
+                            Add(newDevice);
+                            added = true;
+                        }
+                    }));
+
+                    if (!added)
+                    {
+                        // Release asynchronously so COM unregister calls do not run while OnDeviceAdded blocks on the UI thread.
+                        _dispatcher.BeginInvoke((Action)newDevice.Release);
                     }
                 }
-                catch (Exception ex)
-                {
-                    // We catch Exception here because IMMDevice::Activate can return E_POINTER/NullReferenceException, as well as other expcetions listed here:
-                    // https://docs.microsoft.com/en-us/dotnet/framework/interop/how-to-map-hresults-and-exceptions
-                    TraceLine($"{ex}");
-                }
+            }
+            catch (Exception ex)
+            {
+                // We catch Exception here because IMMDevice::Activate can return E_POINTER/NullReferenceException, as well as other expcetions listed here:
+                // https://docs.microsoft.com/en-us/dotnet/framework/interop/how-to-map-hresults-and-exceptions
+                TraceLine($"{ex}");
             }
         }
 
         void IMMNotificationClient.OnDeviceRemoved(string pwstrDeviceId)
         {
+            if (!TryFind(pwstrDeviceId, out _))
+            {
+                return;
+            }
+
             TraceLine($"OnDeviceRemoved {pwstrDeviceId}");
 
             _dispatcher.Invoke((Action)(() =>
@@ -293,6 +312,11 @@ namespace EarTrumpet.DataModel.WindowsAudio.Internal
 
         void IMMNotificationClient.OnDeviceStateChanged(string pwstrDeviceId, DeviceState dwNewState)
         {
+            if (!TryFind(pwstrDeviceId, out _) && !IsMatchingFlow(pwstrDeviceId))
+            {
+                return;
+            }
+
             TraceLine($"OnDeviceStateChanged {pwstrDeviceId} {dwNewState}");
             switch (dwNewState)
             {
@@ -307,6 +331,29 @@ namespace EarTrumpet.DataModel.WindowsAudio.Internal
                 default:
                     TraceLine($"Unknown DEVICE_STATE: {dwNewState}");
                     break;
+            }
+        }
+
+        private bool IsMatchingFlow(string deviceId)
+        {
+            if (string.IsNullOrEmpty(deviceId) || _enumerator == null)
+            {
+                return false;
+            }
+
+            try
+            {
+                var device = _enumerator.GetDevice(deviceId);
+                return ((IMMEndpoint)device).GetDataFlow() == Flow;
+            }
+            catch (Exception ex) when (ex.Is(HRESULT.ERROR_NOT_FOUND))
+            {
+                return false;
+            }
+            catch (Exception ex)
+            {
+                TraceLine($"{ex}");
+                return false;
             }
         }
 

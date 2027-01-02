@@ -3,6 +3,7 @@ using EarTrumpet.DataModel.Audio;
 using EarTrumpet.Extensions;
 using EarTrumpet.Interop;
 using EarTrumpet.Interop.MMDeviceAPI;
+using EarTrumpet.Logic;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -103,68 +104,160 @@ namespace EarTrumpet.DataModel.WindowsAudio.Internal
         private readonly IAppInfo _appInfo;
         private readonly Action<IAppInfo> _onAppStopped;
         private readonly AudioDeviceSessionChannelCollection _channels;
+        private readonly Action<AudioSessionDisconnectReason> _onDisconnected;
+        private readonly AppVolumeMemory _volumeMemory;
+        private readonly string _volumeMemoryKey;
         private float _volume;
         private AudioSessionState _state;
         private bool _isMuted;
-        private bool _isDisconnected;
+        private volatile bool _isDisconnected;
         private int _disconnectIssued;
         private bool _isMoved;
         private bool _moveOnInactive;
-        private bool _isRegistered;
+        private int _isRegistered;
+        private volatile bool _isReleased;
         private bool _automaticVolumeChangePending;
         private WeakReference<IAudioDevice> _parent;
 
-        public AudioDeviceSession(IAudioDevice parent, IAudioSessionControl session, Dispatcher foregroundDispatcher)
+        private bool IsActiveCallback => Volatile.Read(ref _isRegistered) == 1 && !_isDisconnected && !_isReleased;
+
+        public AudioDeviceSession(IAudioDevice parent, IAudioSessionControl session, Dispatcher foregroundDispatcher, Action<AudioSessionDisconnectReason> onDisconnected = null, AppVolumeMemory volumeMemory = null)
         {
+            _volumeMemory = volumeMemory;
             _dispatcher = foregroundDispatcher;
             _session = session;
-            _meter = (IAudioMeterInformation)_session;
-            _simpleVolume = (ISimpleAudioVolume)session;
-            _channels = new AudioDeviceSessionChannelCollection((IChannelAudioVolume)session, _dispatcher);
-            _state = _session.GetState();
-            GroupingParam = _session.GetGroupingParam();
-            _simpleVolume.GetMasterVolume(out _volume);
-            _isMuted = _simpleVolume.GetMute() != 0;
-            IsSystemSoundsSession = ((IAudioSessionControl2)_session).IsSystemSoundsSession() == HRESULT.S_OK;
-            ProcessId = ReadProcessId();
-            _parent = new WeakReference<IAudioDevice>(parent);
+            _onDisconnected = onDisconnected;
 
-            _appInfo = AppInformationFactory.CreateForProcess(ProcessId, trackProcess: true);
-            _onAppStopped = _ => DisconnectSession();
-            _appInfo.Stopped += _onAppStopped;
-
-            // NOTE: Ensure that the callbacks won't touch state that isn't initialized yet (i.e. _appInfo must be valid before the first callback)
-            _session.RegisterAudioSessionNotification(this);
-            _isRegistered = true;
-            ((IAudioSessionControl2)_session).GetSessionInstanceIdentifier(out _id);
-
-            Trace.WriteLine($"AudioDeviceSession Create {ExeName} {_id}");
-
-            ChooseIconPath(session.GetIconPath());
-            ChooseDisplayName(ReadSessionDisplayName());
-
-            if (parent.Parent != null)
+            try
             {
-                if (parent.Parent.Kind == AudioDeviceKind.Recording.ToString())
+                _meter = (IAudioMeterInformation)_session;
+                _simpleVolume = (ISimpleAudioVolume)session;
+                _channels = new AudioDeviceSessionChannelCollection((IChannelAudioVolume)session, _dispatcher);
+                _state = _session.GetState();
+                GroupingParam = _session.GetGroupingParam();
+                _simpleVolume.GetMasterVolume(out _volume);
+                _isMuted = _simpleVolume.GetMute() != 0;
+                IsSystemSoundsSession = ((IAudioSessionControl2)_session).IsSystemSoundsSession() == HRESULT.S_OK;
+                ProcessId = ReadProcessId();
+                _parent = new WeakReference<IAudioDevice>(parent);
+
+                _appInfo = AppInformationFactory.CreateForProcess(ProcessId, trackProcess: true);
+                // Never remember microphone or system-sound levels as application playback preferences.
+                if (_volumeMemory != null && !IsSystemSoundsSession && parent.Parent?.Kind == AudioDeviceKind.Playback.ToString())
+                {
+                    _volumeMemoryKey = AppVolumeMemory.CreateKey(_appInfo.IsDesktopApp,
+                        _appInfo.PackageInstallPath, _appInfo.SmallLogoPath, _appInfo.ExeName);
+                }
+
+                _onAppStopped = _ => DisconnectSession();
+                _appInfo.Stopped += _onAppStopped;
+
+                // Initialize all fields callbacks may observe before registering for COM notifications.
+                ((IAudioSessionControl2)_session).GetSessionInstanceIdentifier(out _id);
+
+                Trace.WriteLine($"AudioDeviceSession Create {ExeName} {_id}");
+
+                ChooseIconPath(session.GetIconPath());
+                ChooseDisplayName(ReadSessionDisplayName());
+
+                if (parent.Parent != null && parent.Parent.Kind == AudioDeviceKind.Recording.ToString())
                 {
                     _isDisconnected = IsSystemSoundsSession;
                 }
-                else
+
+                if (!_isDisconnected)
+                {
+                    Volatile.Write(ref _isRegistered, 1);
+                    try
+                    {
+                        _session.RegisterAudioSessionNotification(this);
+                    }
+                    catch
+                    {
+                        Volatile.Write(ref _isRegistered, 0);
+                        throw;
+                    }
+                }
+
+                if (!_isDisconnected && parent.Parent != null && parent.Parent.Kind != AudioDeviceKind.Recording.ToString())
                 {
                     SyncPersistedEndpoint(parent);
                 }
+            }
+            catch
+            {
+                _isReleased = true;
+                _isDisconnected = true;
+
+                if (_appInfo != null && _onAppStopped != null)
+                {
+                    _appInfo.Stopped -= _onAppStopped;
+                }
+
+                if (Volatile.Read(ref _isRegistered) == 1)
+                {
+                    // Never call UnregisterAudioSessionNotification synchronously inside a COM callback.
+                    _ = Task.Run(Release);
+                }
+                else
+                {
+                    GC.SuppressFinalize(this);
+                }
+
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// Applies the app's remembered volume when this is the first stream of a process that
+        /// started while we run (see AppVolumeMemory.TryRecallForLaunch). Called for every new
+        /// session object so each one claims its process, re-enumerated ones included.
+        /// Runs per leaf stream, before grouping/visibility filtering, so hidden apps are covered.
+        /// </summary>
+        internal void ApplyRememberedVolume(bool isNewStream)
+        {
+            if (_volumeMemoryKey == null || State == SessionState.Expired ||
+                !_volumeMemory.TryRecallForLaunch(_volumeMemoryKey, ProcessId, isNewStream, out var rememberedVolume))
+            {
+                return;
+            }
+
+            // App rules come first. The flyout applies Lock, Launch and folder defaults only when an
+            // app first appears, not when a new process joins an app already shown, so restoring
+            // here would leave that process at the remembered volume instead of the rule's.
+            if (App.Settings != null &&
+                (App.Settings.GetAppRule(ExeName)?.HasVolumeRule == true || App.Settings.TryGetFolderVolume(AppId, out _)))
+            {
+                Trace.WriteLine($"AudioDeviceSession RestoreRememberedVolume skipped, app rule {ExeName} pid={ProcessId}");
+                return;
+            }
+
+            try
+            {
+                Trace.WriteLine($"AudioDeviceSession RestoreRememberedVolume {ExeName} pid={ProcessId} volume={rememberedVolume}");
+                // Automatic context: no undo step, no re-save, mute state untouched.
+                SetVolumeScalar(rememberedVolume, AutomaticVolumeWriteContext.Id, updateMute: false);
+            }
+            catch (Exception ex)
+            {
+                // A failed restore must not drop the session from the mixer.
+                Trace.WriteLine($"AudioDeviceSession RestoreRememberedVolume failed {ExeName} {ex.Message}");
             }
         }
 
         internal void Release()
         {
+            _isReleased = true;
+
             // ProcessWatcherService holds the app info for as long as the process lives (our own
             // process: forever), so leaving this handler attached kept every released session alive.
-            _appInfo.Stopped -= _onAppStopped;
-
-            if (_isRegistered)
+            if (_appInfo != null && _onAppStopped != null)
             {
-                _isRegistered = false;
+                _appInfo.Stopped -= _onAppStopped;
+            }
+
+            if (Interlocked.Exchange(ref _isRegistered, 0) == 1)
+            {
                 try
                 {
                     _session.UnregisterAudioSessionNotification(this);
@@ -180,16 +273,16 @@ namespace EarTrumpet.DataModel.WindowsAudio.Internal
 
         ~AudioDeviceSession()
         {
-            try
+            if (Interlocked.Exchange(ref _isRegistered, 0) == 1)
             {
-                if (_isRegistered)
+                try
                 {
                     _session.UnregisterAudioSessionNotification(this);
                 }
-            }
-            catch (Exception ex)
-            {
-                Trace.WriteLine($"AudioDeviceSession dtor Failed: {ex}");
+                catch (Exception ex)
+                {
+                    Trace.WriteLine($"AudioDeviceSession dtor Failed: {ex}");
+                }
             }
         }
 
@@ -252,24 +345,43 @@ namespace EarTrumpet.DataModel.WindowsAudio.Internal
                 value = value.ToLogVolume();
             }
 
+            SetVolumeScalar(value, eventContext);
+        }
+
+        private void SetVolumeScalar(float value, Guid eventContext, bool updateMute = true)
+        {
             if (_volume == value)
             {
+                // A deliberate write of the current value is still user intent.
+                RememberIfUserWrite(value, eventContext);
                 return;
             }
 
             try
             {
-                _volume = value;
                 _simpleVolume.SetMasterVolume(value, ref eventContext);
+                _volume = value;
+                RememberIfUserWrite(value, eventContext);
             }
             catch (Exception ex) when (ex.Is(HRESULT.AUDCLNT_E_DEVICE_INVALIDATED))
             {
                 // Expected in some cases.
             }
 
-            SetMute(
-                App.Settings.UseLogarithmicVolume ? _volume <= (1 / 100f).ToLogVolume() : _volume.ToVolumeInt() == 0,
-                eventContext);
+            if (updateMute)
+            {
+                SetMute(
+                    App.Settings.UseLogarithmicVolume ? _volume <= (1 / 100f).ToLogVolume() : _volume.ToVolumeInt() == 0,
+                    eventContext);
+            }
+        }
+
+        private void RememberIfUserWrite(float value, Guid eventContext)
+        {
+            if (_volumeMemoryKey != null && eventContext == Guid.Empty)
+            {
+                _volumeMemory.Remember(_volumeMemoryKey, value);
+            }
         }
 
         private void SetMute(bool value, Guid eventContext)
@@ -383,8 +495,18 @@ namespace EarTrumpet.DataModel.WindowsAudio.Internal
                     var delay = Task.Delay(TimeSpan.FromMilliseconds(200));
                     delay.ContinueWith((_) =>
                     {
+                        if (!IsActiveCallback)
+                        {
+                            return;
+                        }
+
                         _dispatcher.BeginInvoke((Action)(() =>
                         {
+                            if (!IsActiveCallback)
+                            {
+                                return;
+                            }
+
                             if (_state == AudioSessionState.Active)
                             {
                                 _moveOnInactive = true;
@@ -424,30 +546,57 @@ namespace EarTrumpet.DataModel.WindowsAudio.Internal
             return null;
         }
 
-        private void DisconnectSession()
+        private void DisconnectSession(AudioSessionDisconnectReason? disconnectReason = null)
         {
-            if (Interlocked.Exchange(ref _disconnectIssued, 1) != 0)
+            if (_isReleased || Interlocked.Exchange(ref _disconnectIssued, 1) != 0)
             {
                 return;
             }
 
-            Trace.WriteLine($"AudioDeviceSession DisconnectSession {ExeName} {Id}");
+            if (disconnectReason.HasValue)
+            {
+                Trace.WriteLine($"AudioDeviceSession DisconnectSession {ExeName} {_id} reason={disconnectReason.Value}");
+            }
+            else
+            {
+                Trace.WriteLine($"AudioDeviceSession DisconnectSession {ExeName} {_id}");
+            }
 
             _isDisconnected = true;
             _dispatcher.BeginInvoke((Action)(() =>
             {
+                if (_isReleased)
+                {
+                    return;
+                }
+
                 RaisePropertyChanged(nameof(State));
             }));
+
+            if (disconnectReason.HasValue)
+            {
+                _onDisconnected?.Invoke(disconnectReason.Value);
+            }
         }
 
         void IAudioSessionEvents.OnSimpleVolumeChanged(float NewVolume, int NewMute, ref Guid EventContext)
         {
+            if (!IsActiveCallback)
+            {
+                return;
+            }
+
             _volume = NewVolume;
             _isMuted = NewMute != 0;
             var automatic = EventContext == AutomaticVolumeWriteContext.Id;
 
             _dispatcher.BeginInvoke((Action)(() =>
             {
+                if (!IsActiveCallback)
+                {
+                    return;
+                }
+
                 _automaticVolumeChangePending = automatic;
                 RaisePropertyChanged(nameof(Volume));
                 RaisePropertyChanged(nameof(IsMuted));
@@ -457,16 +606,31 @@ namespace EarTrumpet.DataModel.WindowsAudio.Internal
 
         void IAudioSessionEvents.OnGroupingParamChanged(ref Guid NewGroupingParam, ref Guid EventContext)
         {
+            if (!IsActiveCallback)
+            {
+                return;
+            }
+
             GroupingParam = NewGroupingParam;
-            Trace.WriteLine($"AudioDeviceSession OnGroupingParamChanged {ExeName} {Id}");
+            Trace.WriteLine($"AudioDeviceSession OnGroupingParamChanged {ExeName} {_id}");
             _dispatcher.BeginInvoke((Action)(() =>
             {
+                if (!IsActiveCallback)
+                {
+                    return;
+                }
+
                 RaisePropertyChanged(nameof(GroupingParam));
             }));
         }
 
         void IAudioSessionEvents.OnStateChanged(AudioSessionState NewState)
         {
+            if (!IsActiveCallback)
+            {
+                return;
+            }
+
             Trace.WriteLine($"AudioDeviceSession OnStateChanged {NewState} {ExeName} pid={ProcessId}");
 
             _state = NewState;
@@ -483,24 +647,52 @@ namespace EarTrumpet.DataModel.WindowsAudio.Internal
 
             _dispatcher.BeginInvoke((Action)(() =>
             {
+                if (!IsActiveCallback)
+                {
+                    return;
+                }
+
                 RaisePropertyChanged(nameof(State));
             }));
         }
 
         void IAudioSessionEvents.OnDisplayNameChanged(string NewDisplayName, ref Guid EventContext)
         {
+            if (!IsActiveCallback)
+            {
+                return;
+            }
+
             ChooseDisplayName(NewDisplayName);
 
             _dispatcher.BeginInvoke((Action)(() =>
             {
+                if (!IsActiveCallback)
+                {
+                    return;
+                }
+
                 RaisePropertyChanged(nameof(DisplayName));
             }));
         }
 
-        void IAudioSessionEvents.OnSessionDisconnected(AudioSessionDisconnectReason DisconnectReason) => DisconnectSession();
+        void IAudioSessionEvents.OnSessionDisconnected(AudioSessionDisconnectReason DisconnectReason)
+        {
+            if (!IsActiveCallback)
+            {
+                return;
+            }
+
+            DisconnectSession(DisconnectReason);
+        }
 
         void IAudioSessionEvents.OnChannelVolumeChanged(uint ChannelCount, IntPtr afNewChannelVolume, uint ChangedChannel, ref Guid EventContext)
         {
+            if (!IsActiveCallback)
+            {
+                return;
+            }
+
             var channelVolumesValues = new float[ChannelCount];
             Marshal.Copy(afNewChannelVolume, channelVolumesValues, 0, (int)ChannelCount);
 
@@ -512,9 +704,19 @@ namespace EarTrumpet.DataModel.WindowsAudio.Internal
 
         void IAudioSessionEvents.OnIconPathChanged(string NewIconPath, ref Guid EventContext)
         {
+            if (!IsActiveCallback)
+            {
+                return;
+            }
+
             ChooseIconPath(NewIconPath);
             _dispatcher.BeginInvoke((Action)(() =>
             {
+                if (!IsActiveCallback)
+                {
+                    return;
+                }
+
                 RaisePropertyChanged(nameof(IconPath));
             }));
         }
