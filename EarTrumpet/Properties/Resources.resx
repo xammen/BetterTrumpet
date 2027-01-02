@@ -1839,11 +1839,14 @@ Details: {0}</value>
   <data name="ColorLabelPreview" xml:space="preserve">
     <value>Preview</value>
   </data>
+  <data name="SettingsAppVolumesTitle" xml:space="preserve">
+    <value>App volumes</value>
+  </data>
   <data name="SettingsRememberAppVolumes" xml:space="preserve">
-    <value>Remember application volumes</value>
+    <value>Remember app volumes</value>
   </data>
   <data name="SettingsRememberAppVolumesDesc" xml:space="preserve">
-    <value>Automatically restore volume levels when applications restart</value>
+    <value>When an app starts again, restore the volume you last set for it in BetterTrumpet. App rules come first.</value>
   </data>
   <data name="SettingsRememberAppVolumesEnable" xml:space="preserve">
     <value>Remember volume levels per application</value>

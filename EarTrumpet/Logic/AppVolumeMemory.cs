@@ -15,17 +15,22 @@ namespace EarTrumpet.Logic
     /// <summary>
     /// Remembers user intent, independently of processes, sessions, endpoints and UI lifetime.
     /// Only deliberate volume writes belong here, never observed OS changes or temporary effects.
+    /// While disabled (the "Remember app volumes" setting) nothing is recorded or recalled.
     /// </summary>
     public sealed class AppVolumeMemory
     {
         private readonly IAppVolumeStore _store;
+        private readonly Func<bool> _isEnabled;
         private readonly ProcessClaims _launches;
 
-        public AppVolumeMemory(IAppVolumeStore store, ProcessClaims launches = null)
+        public AppVolumeMemory(IAppVolumeStore store, Func<bool> isEnabled = null, ProcessClaims launches = null)
         {
             _store = store ?? throw new ArgumentNullException(nameof(store));
+            _isEnabled = isEnabled;
             _launches = launches;
         }
+
+        public bool IsEnabled => _isEnabled?.Invoke() ?? true;
 
         public static string CreateKey(bool isDesktopApp, string executablePath, string appUserModelId, string exeName)
         {
@@ -46,7 +51,7 @@ namespace EarTrumpet.Logic
 
         public void Remember(string appKey, float volume)
         {
-            if (!string.IsNullOrWhiteSpace(appKey) && IsValid(volume))
+            if (!string.IsNullOrWhiteSpace(appKey) && IsValid(volume) && IsEnabled)
             {
                 _store.Write(appKey, volume);
             }
@@ -55,7 +60,7 @@ namespace EarTrumpet.Logic
         public bool TryRecall(string appKey, out float volume)
         {
             volume = 0;
-            return !string.IsNullOrWhiteSpace(appKey) &&
+            return !string.IsNullOrWhiteSpace(appKey) && IsEnabled &&
                    _store.TryRead(appKey, out volume) && IsValid(volume);
         }
 

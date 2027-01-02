@@ -382,6 +382,9 @@ namespace EarTrumpet.UI.Views
                 case "showAppTooltips":
                     App.Settings.ShowAppTooltips = valueElement.GetBoolean();
                     break;
+                case "rememberAppVolumes":
+                    App.Settings.RememberAppVolumes = valueElement.GetBoolean();
+                    break;
                 case "useScrollWheelInTray":
                     App.Settings.UseScrollWheelInTray = valueElement.GetBoolean();
                     break;
@@ -758,6 +761,8 @@ namespace EarTrumpet.UI.Views
                     ["trayDeviceType"] = R("SettingsTrayIconDeviceType"), ["trayDeviceTypeDescription"] = R("SettingsTrayIconDeviceTypeDesc"),
                     ["requiresModernIcon"] = R("WebSettingsRequiresModernIcon"),
                     ["showAppTooltips"] = R("SettingsShowAppTooltips"), ["showAppTooltipsDescription"] = R("SettingsAppTooltipsDesc"),
+                    ["appVolumesTitle"] = R("SettingsAppVolumesTitle"),
+                    ["rememberAppVolumes"] = R("SettingsRememberAppVolumes"), ["rememberAppVolumesDescription"] = R("SettingsRememberAppVolumesDesc"),
                     ["hiddenApps"] = R("SettingsHiddenAppsTitle"), ["hiddenAppsDescription"] = R("SettingsHiddenAppsDesc"),
                     ["restoreAll"] = R("SettingsRestoreHiddenApps"), ["restoreAllDevices"] = R("WebSettingsRestoreAllDevices"),
                     ["restore"] = R("WebSettingsRestoreButton"),
@@ -892,6 +897,7 @@ namespace EarTrumpet.UI.Views
                     useLegacyIcon = App.Settings.UseLegacyIcon,
                     trayIconShowsDeviceType = App.Settings.TrayIconShowsDeviceType,
                     showAppTooltips = App.Settings.ShowAppTooltips,
+                    rememberAppVolumes = App.Settings.RememberAppVolumes,
                     useScrollWheelInTray = App.Settings.UseScrollWheelInTray,
                     useGlobalMouseWheelHook = App.Settings.UseGlobalMouseWheelHook,
                     useLogarithmicVolume = App.Settings.UseLogarithmicVolume,

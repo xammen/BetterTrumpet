@@ -1346,6 +1346,13 @@ namespace EarTrumpet
             }
         }
 
+        // Off: AppVolumeMemory neither records slider changes nor restores volumes on app launch.
+        public bool RememberAppVolumes
+        {
+            get => _settings.Get("RememberAppVolumes", true);
+            set => _settings.Set("RememberAppVolumes", value);
+        }
+
         public bool HasShownFirstRun
         {
             get => _settings.HasKey("hasShownFirstRun");

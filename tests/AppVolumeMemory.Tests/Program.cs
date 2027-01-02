@@ -188,12 +188,29 @@ internal static class Program
             Check(!memory.TryRecallForLaunch("new-app", 500, isNewStream: true, out _));
             Check(!new ProcessClaims((_, __) => { }).TryClaim(0));
         });
+        Test("turned off, nothing is recorded or restored; turned back on, old values apply", () =>
+        {
+            var store = new MemorySettings();
+            var enabled = true;
+            var memory = new AppVolumeMemory(new SettingsAppVolumeStore(store, Timeout.InfiniteTimeSpan), () => enabled,
+                new ProcessClaims((_, __) => { }));
+            memory.Remember("game", 0.3f);
+            enabled = false;
+            memory.Remember("game", 0.9f);
+            memory.Flush();
+            Check(!memory.TryRecall("game", out _));
+            Check(!memory.TryRecallForLaunch("game", 600, isNewStream: true, out _));
+            enabled = true;
+            Check(memory.TryRecall("game", out var volume));
+            Equal(0.3f, volume);
+            Equal(1, store.Writes);
+        });
         Console.WriteLine(_passed + " tests passed.");
     }
 
     private static AppVolumeMemory Launches(ProcessExits exits) =>
         new AppVolumeMemory(new SettingsAppVolumeStore(new MemorySettings(), Timeout.InfiniteTimeSpan),
-            new ProcessClaims(exits.Watch));
+            launches: new ProcessClaims(exits.Watch));
 
     // Stands in for ProcessWatcherService: Exit(pid) runs the callbacks for that process.
     private sealed class ProcessExits

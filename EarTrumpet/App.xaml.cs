@@ -243,6 +243,7 @@ namespace EarTrumpet
             Settings = new AppSettings();
             VolumeMemory = new AppVolumeMemory(
                 new SettingsAppVolumeStore(StorageFactory.GetSettings()),
+                () => Settings.RememberAppVolumes,
                 new ProcessClaims(ProcessWatcherService.WatchProcess));
             Exit += (_, __) => VolumeMemory.Flush(); // Writes are debounced; don't lose the last adjustment.
             _errorReporter = new ErrorReporter();

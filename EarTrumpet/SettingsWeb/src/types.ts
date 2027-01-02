@@ -6,6 +6,7 @@ export type SettingKey =
   | "useLegacyIcon"
   | "trayIconShowsDeviceType"
   | "showAppTooltips"
+  | "rememberAppVolumes"
   | "useScrollWheelInTray"
   | "useGlobalMouseWheelHook"
   | "useLogarithmicVolume"

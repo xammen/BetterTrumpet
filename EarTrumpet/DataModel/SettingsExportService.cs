@@ -34,6 +34,7 @@ namespace EarTrumpet.DataModel
                 ["UseScrollWheelInTray"] = settings.UseScrollWheelInTray,
                 ["UseGlobalMouseWheelHook"] = settings.UseGlobalMouseWheelHook,
                 ["ShowAppTooltips"] = settings.ShowAppTooltips,
+                ["RememberAppVolumes"] = settings.RememberAppVolumes,
                 ["IsTelemetryEnabled"] = settings.IsTelemetryEnabled,
                 ["RunAtStartup"] = settings.RunAtStartup,
                 ["UiLanguage"] = settings.UiLanguage,
@@ -220,6 +221,7 @@ namespace EarTrumpet.DataModel
             TrySet(data, "UseScrollWheelInTray", (bool v) => settings.UseScrollWheelInTray = v);
             TrySet(data, "UseGlobalMouseWheelHook", (bool v) => settings.UseGlobalMouseWheelHook = v);
             TrySet(data, "ShowAppTooltips", (bool v) => settings.ShowAppTooltips = v);
+            TrySet(data, "RememberAppVolumes", (bool v) => settings.RememberAppVolumes = v);
             TrySet(data, "IsTelemetryEnabled", (bool v) => settings.IsTelemetryEnabled = v);
             // Skip RunAtStartup on import — security sensitive, user should set it themselves
 
