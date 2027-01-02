@@ -169,7 +169,7 @@ namespace EarTrumpet.DataModel.WindowsAudio.Internal
             }
         }
 
-        private bool CreateAndAddSession(IAudioSessionControl session, bool requestResyncOnInvalidated)
+        private bool CreateAndAddSession(IAudioSessionControl session, bool requestResyncOnInvalidated, bool isNewStream = false)
         {
             AudioDeviceSession newSession = null;
             try
@@ -179,11 +179,16 @@ namespace EarTrumpet.DataModel.WindowsAudio.Internal
                     throw new Exception("Device session parent is invalid but device is still notifying.");
                 }
 
-                newSession = new AudioDeviceSession(parent, session, _dispatcher, OnSessionDisconnected);
+                newSession = new AudioDeviceSession(parent, session, _dispatcher, OnSessionDisconnected, App.VolumeMemory);
                 if (_isReleased)
                 {
                     _ = Task.Run(newSession.Release);
                     return false;
+                }
+
+                if (isNewStream)
+                {
+                    newSession.RestoreRememberedVolume();
                 }
 
                 _dispatcher.BeginInvoke((Action)(() =>
@@ -241,7 +246,7 @@ namespace EarTrumpet.DataModel.WindowsAudio.Internal
                 return;
             }
 
-            CreateAndAddSession(NewSession, requestResyncOnInvalidated: true);
+            CreateAndAddSession(NewSession, requestResyncOnInvalidated: true, isNewStream: true);
         }
 
         private void OnSessionDisconnected(AudioSessionDisconnectReason reason)
