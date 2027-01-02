@@ -1788,6 +1788,9 @@ Details: {0}</value>
   <data name="ChangelogThanks" xml:space="preserve">
     <value>Over 30,000 downloads so far. Thank you!</value>
   </data>
+  <data name="ChangelogReadLetter" xml:space="preserve">
+    <value>Read my letter</value>
+  </data>
   <data name="ButterSmoothAnnouncement" xml:space="preserve">
     <value>A new app is out</value>
   </data>

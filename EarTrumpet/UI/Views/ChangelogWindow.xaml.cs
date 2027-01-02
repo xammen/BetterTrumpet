@@ -15,6 +15,7 @@ namespace EarTrumpet.UI.Views
     {
         private const string ChangelogUrl = "https://bettertrumpet.com/changelog";
         private const string ButterSmoothUrl = "https://buttersmooth.app";
+        private const string LetterUrl = "https://hiii.boo/letter";
 
         // Assets/buttersmooth-turn.jpg: one turn of the block, left to right, top to bottom.
         private const int TurnColumns = 10;
@@ -88,6 +89,8 @@ namespace EarTrumpet.UI.Views
             1.0 / TurnRows);
 
         private void OpenButterSmooth_Click(object sender, RoutedEventArgs e) => ProcessHelper.OpenWebLinkNoThrow(ButterSmoothUrl);
+
+        private void ReadLetter_Click(object sender, RoutedEventArgs e) => ProcessHelper.OpenWebLinkNoThrow(LetterUrl);
 
         private void ViewReleaseNotes_Click(object sender, RoutedEventArgs e) => ProcessHelper.OpenWebLinkNoThrow(ChangelogUrl);
 

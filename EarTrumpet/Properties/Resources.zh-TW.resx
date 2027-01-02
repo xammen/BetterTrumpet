@@ -1640,6 +1640,9 @@
   <data name="ChangelogThanks" xml:space="preserve">
     <value>下載量已超過 30,000 次，謝謝你！</value>
   </data>
+  <data name="ChangelogReadLetter" xml:space="preserve">
+    <value>讀讀我的信</value>
+  </data>
   <data name="ButterSmoothAnnouncement" xml:space="preserve">
     <value>新應用程式發布</value>
   </data>

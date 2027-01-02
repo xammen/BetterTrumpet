@@ -1722,6 +1722,9 @@ Détails : {0}</value>
   <data name="ChangelogThanks" xml:space="preserve">
     <value>Plus de 30 000 téléchargements. Merci à vous !</value>
   </data>
+  <data name="ChangelogReadLetter" xml:space="preserve">
+    <value>Lire ma lettre</value>
+  </data>
   <data name="ButterSmoothAnnouncement" xml:space="preserve">
     <value>Une nouvelle application est sortie</value>
   </data>

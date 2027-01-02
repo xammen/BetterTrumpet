@@ -3239,6 +3239,9 @@ namespace EarTrumpet.Properties {
         public static string ChangelogThanks {
             get { return ResourceManager.GetString("ChangelogThanks", resourceCulture); }
         }
+        public static string ChangelogReadLetter {
+            get { return ResourceManager.GetString("ChangelogReadLetter", resourceCulture); }
+        }
         public static string ButterSmoothAnnouncement {
             get { return ResourceManager.GetString("ButterSmoothAnnouncement", resourceCulture); }
         }
