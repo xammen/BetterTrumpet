@@ -127,7 +127,7 @@
     <value>Feedback senden</value>
   </data>
   <data name="FullWindowTitleText" xml:space="preserve">
-    <value>EarTrumpet Lautstärkemixer</value>
+    <value>BetterTrumpet Lautstärkemixer</value>
   </data>
   <data name="LegacyVolumeMixerText" xml:space="preserve">
     <value>Alter Lautstärkemixer</value>
@@ -193,7 +193,7 @@
     <value>Wiedergabegerät für diese App auswählen</value>
   </data>
   <data name="SettingsOpenEarTrumpetText" xml:space="preserve">
-    <value>EarTrumpet Flyout öffnen</value>
+    <value>BetterTrumpet Flyout öffnen</value>
   </data>
   <data name="SettingsUseLegacyEarTrumpetIcon" xml:space="preserve">
     <value>Altes EarTrumpet Symbol verwenden</value>
@@ -651,7 +651,7 @@ Möchten Sie [https://eartrumpet.app/jmp/fixfonts] öffnen?</value>
     <value>Mauseinstellungen</value>
   </data>
   <data name="SettingsUseScrollWheelInTray" xml:space="preserve">
-    <value>Benutze das Scrollrad um die Lautstärke zu ändern, während du mit dem Mausrad über das EarTrumpet-Symbol fährst</value>
+    <value>Benutze das Scrollrad um die Lautstärke zu ändern, während du mit dem Mausrad über das BetterTrumpet-Symbol fährst</value>
   </data>
   <data name="SettingsUseGlobalMouseWheelHook" xml:space="preserve">
     <value>Benutze das Scrollrad um Lautstärke zu ändern, während das Flyout geöffnet ist</value>
@@ -1215,7 +1215,7 @@ Möchten Sie [https://eartrumpet.app/jmp/fixfonts] öffnen?</value>
     <value>Einstellungen suchen</value>
   </data>
   <data name="WebSettingsClassicButton" xml:space="preserve">
-    <value>Klassische Einstellungen</value>
+    <value>Alte Einstellungen</value>
   </data>
   <data name="WebSettingsNoResults" xml:space="preserve">
     <value>Keine passenden Einstellungen gefunden.</value>

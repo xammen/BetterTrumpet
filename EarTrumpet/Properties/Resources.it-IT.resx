@@ -651,7 +651,7 @@ Aprire [https://eartrumpet.app/jmp/fixfonts] ora?</value>
     <value>Impostazioni mouse</value>
   </data>
   <data name="SettingsUseScrollWheelInTray" xml:space="preserve">
-    <value>Usa la rotella di scorrimento per cambiare volume al passaggio sull'icona di EarTrumpet</value>
+    <value>Usa la rotella di scorrimento per cambiare volume al passaggio sull'icona di BetterTrumpet</value>
   </data>
   <data name="SettingsUseGlobalMouseWheelHook" xml:space="preserve">
     <value>Usa la rotella di scorrimento per cambiare il volume mentre il riquadro a comparsa è aperto</value>

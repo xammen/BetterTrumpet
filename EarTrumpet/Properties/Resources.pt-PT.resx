@@ -651,7 +651,7 @@ Abrir [https://eartrumpet.app/jmp/fixfonts] agora?</value>
     <value>Definições do rato</value>
   </data>
   <data name="SettingsUseScrollWheelInTray" xml:space="preserve">
-    <value>Usar a roda do rato para alterar o volume enquanto pairar sobre o ícone do EarTrumpet</value>
+    <value>Usar a roda do rato para alterar o volume enquanto pairar sobre o ícone do BetterTrumpet</value>
   </data>
   <data name="SettingsUseGlobalMouseWheelHook" xml:space="preserve">
     <value>Usar a roda do rato para alterar o volume enquanto a lista de opções estiver aberta</value>

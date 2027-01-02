@@ -127,7 +127,7 @@
     <value>Enviar feedback</value>
   </data>
   <data name="FullWindowTitleText" xml:space="preserve">
-    <value>Mezclador de volumen EarTrumpet</value>
+    <value>Mezclador de volumen BetterTrumpet</value>
   </data>
   <data name="LegacyVolumeMixerText" xml:space="preserve">
     <value>Mezclador de volumen tradicional</value>
@@ -193,7 +193,7 @@
     <value>Asignar esta aplicación a un dispositivo de reproducción</value>
   </data>
   <data name="SettingsOpenEarTrumpetText" xml:space="preserve">
-    <value>Abrir menú flotante de EarTrumpet</value>
+    <value>Abrir menú flotante de BetterTrumpet</value>
   </data>
   <data name="SettingsUseLegacyEarTrumpetIcon" xml:space="preserve">
     <value>Usar icono tradicional de EarTrumpet</value>
@@ -651,7 +651,7 @@ Deseas abrir [https://eartrumpet.app/jmp/fixfonts] ahora?</value>
     <value>Ajustes del ratón</value>
   </data>
   <data name="SettingsUseScrollWheelInTray" xml:space="preserve">
-    <value>Usar la rueda de desplazamiento para cambiar el volumen al pasar por encima del icono de EarTrumpet</value>
+    <value>Usar la rueda de desplazamiento para cambiar el volumen al pasar por encima del icono de BetterTrumpet</value>
   </data>
   <data name="SettingsUseGlobalMouseWheelHook" xml:space="preserve">
     <value>Usar la rueda de desplazamiento para cambiar el volumen mientras el control flotante está abierto</value>

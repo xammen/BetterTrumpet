@@ -651,7 +651,7 @@ Mở [https://eartrumpet.app/jmp/fixfonts] ngay?</value>
     <value>Cài đặt chuột</value>
   </data>
   <data name="SettingsUseScrollWheelInTray" xml:space="preserve">
-    <value>Cuộn chuột để chỉnh âm lượng khi đưa con trỏ lên biểu tượng EarTrumpet</value>
+    <value>Cuộn chuột để chỉnh âm lượng khi đưa con trỏ lên biểu tượng BetterTrumpet</value>
   </data>
   <data name="SettingsUseGlobalMouseWheelHook" xml:space="preserve">
     <value>Cuộn chuột để chỉnh âm lượng khi phần menu mở rộng đang hiển thị</value>

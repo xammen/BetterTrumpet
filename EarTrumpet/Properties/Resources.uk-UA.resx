@@ -127,7 +127,7 @@
     <value>Надіслати відгук</value>
   </data>
   <data name="FullWindowTitleText" xml:space="preserve">
-    <value>Мікшер гучності EarTrumpet</value>
+    <value>Мікшер гучності BetterTrumpet</value>
   </data>
   <data name="LegacyVolumeMixerText" xml:space="preserve">
     <value>Мікшер гучності Legacy</value>
@@ -145,7 +145,7 @@
     <value>Пристрої для запису</value>
   </data>
   <data name="SettingsWindowText" xml:space="preserve">
-    <value>Налаштування/ Про нас EarTrumpet</value>
+    <value>Налаштування/ Про нас BetterTrumpet</value>
   </data>
   <data name="SoundsControlPanelText" xml:space="preserve">
     <value>Звук</value>
@@ -193,7 +193,7 @@
     <value>Застосувати цей додаток до пристрою для відтворення</value>
   </data>
   <data name="SettingsOpenEarTrumpetText" xml:space="preserve">
-    <value>Відкрити меню EarTrumpet</value>
+    <value>Відкрити меню BetterTrumpet</value>
   </data>
   <data name="SettingsUseLegacyEarTrumpetIcon" xml:space="preserve">
     <value>Використовувати значок legacy EarTrumpet</value>
@@ -651,7 +651,7 @@
     <value>Параметри миші</value>
   </data>
   <data name="SettingsUseScrollWheelInTray" xml:space="preserve">
-    <value>Використовувати колесо прокрутки для зміни гучності при наведенні на значок EarTrumpet</value>
+    <value>Використовувати колесо прокрутки для зміни гучності при наведенні на значок BetterTrumpet</value>
   </data>
   <data name="SettingsUseGlobalMouseWheelHook" xml:space="preserve">
     <value>Використовувати колесо прокрутки для зміни гучності при активному випадаючому вікні</value>

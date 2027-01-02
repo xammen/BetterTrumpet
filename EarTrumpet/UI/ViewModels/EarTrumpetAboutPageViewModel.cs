@@ -36,7 +36,7 @@ namespace EarTrumpet.UI.ViewModels
         /// <summary>
         /// Copyright line with a dynamic year so it never goes stale.
         /// </summary>
-        public string CopyrightText => $"© 2026 xmn";
+        public string CopyrightText => $"© 2027 xmn";
 
         public bool IsTelemetryEnabled
         {

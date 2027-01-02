@@ -17,7 +17,8 @@ namespace EarTrumpet.DataModel.AppInformation.Internal
 
         public SystemSoundsAppInfo()
         {
-            SmallLogoPath = Environment.ExpandEnvironmentVariables(Is64BitOperatingSystem() ? 
+            // The sysnative alias only exists for 32-bit processes.
+            SmallLogoPath = Environment.ExpandEnvironmentVariables(!Environment.Is64BitProcess && Is64BitOperatingSystem() ? 
                 @"%windir%\sysnative\audiosrv.dll,203" : @"%windir%\system32\audiosrv.dll,203");
         }
 

@@ -651,7 +651,7 @@ Otworzyć [https://eartrumpet.app/jmp/fixfonts] teraz?</value>
     <value>Ustawienia myszy</value>
   </data>
   <data name="SettingsUseScrollWheelInTray" xml:space="preserve">
-    <value>Użyj kółka przewijania, aby zmienić głośność, gdy kursor myszy znajduje się nad ikoną EarTrumpet</value>
+    <value>Użyj kółka przewijania, aby zmienić głośność, gdy kursor myszy znajduje się nad ikoną BetterTrumpet</value>
   </data>
   <data name="SettingsUseGlobalMouseWheelHook" xml:space="preserve">
     <value>Użyj koła przewijania, aby zmienić głośność, gdy otwarte są ustawienia w zasobniku systemowym</value>

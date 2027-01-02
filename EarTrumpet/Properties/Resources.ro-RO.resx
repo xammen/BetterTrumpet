@@ -651,7 +651,7 @@ Deschide [https://eartrumpet.app/jmp/fixfonts] acum?</value>
     <value>Setări mouse</value>
   </data>
   <data name="SettingsUseScrollWheelInTray" xml:space="preserve">
-    <value>Utilizați rotița de derulare pentru a schimba volumul în timp ce planați peste pictograma EarTrumpet</value>
+    <value>Utilizați rotița de derulare pentru a schimba volumul în timp ce planați peste pictograma BetterTrumpet</value>
   </data>
   <data name="SettingsUseGlobalMouseWheelHook" xml:space="preserve">
     <value>Utilizați rotița de derulare pentru a schimba volumul cât timp este deschis flyout-ul</value>

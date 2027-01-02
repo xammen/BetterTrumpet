@@ -193,7 +193,7 @@
     <value>Associar este aplicativo a um dispositivo de reprodução</value>
   </data>
   <data name="SettingsOpenEarTrumpetText" xml:space="preserve">
-    <value>Mostrar informações do EarTrumpet</value>
+    <value>Mostrar informações do BetterTrumpet</value>
   </data>
   <data name="SettingsUseLegacyEarTrumpetIcon" xml:space="preserve">
     <value>Usar o ícone antigo do EarTrumpet</value>
@@ -651,7 +651,7 @@ Deseja abrir [https://eartrumpet.app/jmp/fixfonts] agora?</value>
     <value>Configurações do Mouse</value>
   </data>
   <data name="SettingsUseScrollWheelInTray" xml:space="preserve">
-    <value>Use a roda de rolagem para alterar o volume enquanto estiver pairando sobre o ícone do EarTrumpet</value>
+    <value>Use a roda de rolagem para alterar o volume enquanto estiver pairando sobre o ícone do BetterTrumpet</value>
   </data>
   <data name="SettingsUseGlobalMouseWheelHook" xml:space="preserve">
     <value>Use a roda de rolagem para alterar o volume enquanto o submenu estiver aberto</value>
@@ -1221,7 +1221,7 @@ Deseja abrir [https://eartrumpet.app/jmp/fixfonts] agora?</value>
     <value>Procurar configurações</value>
   </data>
   <data name="WebSettingsClassicButton" xml:space="preserve">
-    <value>Configurações clássicas</value>
+    <value>Versão clássica</value>
   </data>
   <data name="WebSettingsNoResults" xml:space="preserve">
     <value>Nenhuma configuração corresponde à busca.</value>

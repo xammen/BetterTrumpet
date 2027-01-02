@@ -127,7 +127,7 @@
     <value>Отправить отзыв</value>
   </data>
   <data name="FullWindowTitleText" xml:space="preserve">
-    <value>Микшер громкости EarTrumpet</value>
+    <value>Микшер громкости BetterTrumpet</value>
   </data>
   <data name="LegacyVolumeMixerText" xml:space="preserve">
     <value>Старый микшер громкости Windows</value>
@@ -145,7 +145,7 @@
     <value>Записывающие устройства</value>
   </data>
   <data name="SettingsWindowText" xml:space="preserve">
-    <value>Параметры EarTrumpet / О приложении</value>
+    <value>Параметры BetterTrumpet / О приложении</value>
   </data>
   <data name="SoundsControlPanelText" xml:space="preserve">
     <value>Звуки</value>
@@ -193,7 +193,7 @@
     <value>Назначить приложению устройство воспроизведения</value>
   </data>
   <data name="SettingsOpenEarTrumpetText" xml:space="preserve">
-    <value>Открыть всплывающее окно EarTrumpet</value>
+    <value>Открыть всплывающее окно BetterTrumpet</value>
   </data>
   <data name="SettingsUseLegacyEarTrumpetIcon" xml:space="preserve">
     <value>Использовать старую иконку EarTrumpet</value>
@@ -651,7 +651,7 @@
     <value>Параметры мыши</value>
   </data>
   <data name="SettingsUseScrollWheelInTray" xml:space="preserve">
-    <value>Использовать колесо прокрутки для изменения громкости при наведении на иконку EarTrumpet</value>
+    <value>Использовать колесо прокрутки для изменения громкости при наведении на иконку BetterTrumpet</value>
   </data>
   <data name="SettingsUseGlobalMouseWheelHook" xml:space="preserve">
     <value>Использовать колесо прокрутки для изменения громкости при открытом всплывающем окне</value>

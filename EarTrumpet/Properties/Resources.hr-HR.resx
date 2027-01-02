@@ -651,7 +651,7 @@ Otvoriti [https://eartrumpet.app/jmp/fixfonts]?</value>
     <value>Postavke miša</value>
   </data>
   <data name="SettingsUseScrollWheelInTray" xml:space="preserve">
-    <value>Koristite kotačić miša za mijenjanje glasnoće prilikom držanja miša iznad EarTrumpet ikone</value>
+    <value>Koristite kotačić miša za mijenjanje glasnoće prilikom držanja miša iznad BetterTrumpet ikone</value>
   </data>
   <data name="SettingsUseGlobalMouseWheelHook" xml:space="preserve">
     <value>Koristite kotačić miša za mijenjanje glasnoće kada je otvorena potpaleta</value>

@@ -136,7 +136,8 @@ namespace EarTrumpet.UI.Controls
 
         private static string CanonicalizePath(string path)
         {
-            if (Path.GetDirectoryName(path).StartsWith(_systemPath, StringComparison.InvariantCultureIgnoreCase))
+            // The sysnative alias only exists for 32-bit processes.
+            if (!Environment.Is64BitProcess && Path.GetDirectoryName(path).StartsWith(_systemPath, StringComparison.InvariantCultureIgnoreCase))
             {
                 path = Path.Combine(_windowsPath, "sysnative", path.Substring(_systemPath.Length + 1));
             }

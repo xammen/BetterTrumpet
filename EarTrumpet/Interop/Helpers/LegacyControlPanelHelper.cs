@@ -10,9 +10,11 @@ namespace EarTrumpet.Interop.Helpers
         {
             try
             {
+                // The sysnative alias only exists for 32-bit processes.
+                var useSysnative = Environment.Is64BitOperatingSystem && !Environment.Is64BitProcess;
                 var rundllPath = Path.Combine(
                     Environment.GetEnvironmentVariable("SystemRoot"),
-                    (Environment.Is64BitOperatingSystem ? @"sysnative\rundll32.exe" : @"system32\rundll32.exe"));
+                    (useSysnative ? @"sysnative\rundll32.exe" : @"system32\rundll32.exe"));
 
                 using (Process.Start(rundllPath, $"shell32.dll,Control_RunDLL mmsys.cpl,,{panel}"))
                 { }

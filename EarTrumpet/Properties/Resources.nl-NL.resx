@@ -651,7 +651,7 @@ Wil je [https://eartrumpet.app/jmp/fixfonts] openen om het probleem op te lossen
     <value>Muisinstellingen</value>
   </data>
   <data name="SettingsUseScrollWheelInTray" xml:space="preserve">
-    <value>Gebruik het scrollwiel om volume te veranderen terwijl de muisaanwijzer boven het EarTrumpet-icoon staat</value>
+    <value>Gebruik het scrollwiel om volume te veranderen terwijl de muisaanwijzer boven het BetterTrumpet-icoon staat</value>
   </data>
   <data name="SettingsUseGlobalMouseWheelHook" xml:space="preserve">
     <value>Gebruik het scrollwiel om volume te veranderen wanneer uitklapmenu open is</value>
