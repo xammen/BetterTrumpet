@@ -105,7 +105,7 @@ namespace EarTrumpet.DataModel
             }
         }
 
-        private static string ReadName(IMMDevice device)
+        internal static string ReadName(IMMDevice device)
         {
             try
             {
