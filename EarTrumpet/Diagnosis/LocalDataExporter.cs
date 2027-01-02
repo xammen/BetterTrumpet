@@ -170,6 +170,7 @@ namespace EarTrumpet.Diagnosis
             if (includeLiveSnapshot)
             {
                 SafeSection(ret, "Windows audio snapshot", () => DumpDeviceManager(ret, WindowsAudioFactory.Create(AudioDeviceKind.Playback)));
+                SafeSection(ret, "Playback device topology", () => PlaybackTopologyDump.Append(ret));
             }
             else
             {
