@@ -122,13 +122,172 @@ jobs:
           }
           Write-Host "$file Status=$($signature.Status) Signer=$($signature.SignerCertificate.Subject)"
 
+      # x64 and arm64: the x86 steps above are unchanged. Each native build goes through the
+      # same build, check, sign, package and installer steps. Signing requests reuse the x86
+      # artifact configurations: app binaries upload as BetterTrumpet.exe + BetterTrumpet.dll at
+      # the artifact root, and each installer is staged under the x86 file name for signing.
+      - name: Build x64 and arm64
+        run: |
+          foreach ($arch in 'x64', 'arm64') {
+            dotnet build EarTrumpet\EarTrumpet.csproj -c Release -r "win-$arch" --self-contained "-p:Platform=$arch" "-p:OutputPath=..\Build\Release-$arch" -v:minimal
+            if ($LASTEXITCODE -ne 0) { throw "Release|$arch build failed" }
+          }
+
+      - name: Check x64 and arm64 build output
+        run: |
+          $version = '${{ steps.version.outputs.version }}'
+          foreach ($build in @{ Arch = 'x64'; Machine = 0x8664 }, @{ Arch = 'arm64'; Machine = 0xAA64 }) {
+            $dir = "Build\Release-$($build.Arch)"
+            $exe = (Get-Item "$dir\BetterTrumpet.exe").VersionInfo
+            if ($exe.FileVersion -ne $version) { throw "$dir\BetterTrumpet.exe FileVersion is $($exe.FileVersion), expected $version" }
+            foreach ($file in "$dir\coreclr.dll", "$dir\SettingsWeb\index.html") {
+              if (-not (Test-Path $file)) { throw "Missing $file" }
+            }
+            foreach ($file in "$dir\BetterTrumpet.exe", "$dir\coreclr.dll") {
+              $bytes = [IO.File]::ReadAllBytes((Resolve-Path $file).Path)
+              $machine = [BitConverter]::ToUInt16($bytes, [BitConverter]::ToInt32($bytes, 0x3C) + 4)
+              if ($machine -ne $build.Machine) { throw ('{0} PE machine is 0x{1:X4}, expected 0x{2:X4}' -f $file, $machine, $build.Machine) }
+            }
+          }
+
+      - name: Upload x64 app binaries for signing
+        id: upload-app-binaries-x64
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: BetterTrumpet-app-binaries-x64
+          if-no-files-found: error
+          path: |
+            Build/Release-x64/BetterTrumpet.exe
+            Build/Release-x64/BetterTrumpet.dll
+
+      - name: Sign x64 app binaries
+        uses: signpath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb # v3.3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: 95420f69-6d9a-45bb-ad35-3ea4cc5eb47e
+          project-slug: BetterTrumpet
+          signing-policy-slug: test-signing
+          artifact-configuration-slug: app-binaries
+          github-artifact-id: ${{ steps.upload-app-binaries-x64.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: Build\Release-x64
+
+      - name: Upload arm64 app binaries for signing
+        id: upload-app-binaries-arm64
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: BetterTrumpet-app-binaries-arm64
+          if-no-files-found: error
+          path: |
+            Build/Release-arm64/BetterTrumpet.exe
+            Build/Release-arm64/BetterTrumpet.dll
+
+      - name: Sign arm64 app binaries
+        uses: signpath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb # v3.3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: 95420f69-6d9a-45bb-ad35-3ea4cc5eb47e
+          project-slug: BetterTrumpet
+          signing-policy-slug: test-signing
+          artifact-configuration-slug: app-binaries
+          github-artifact-id: ${{ steps.upload-app-binaries-arm64.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: Build\Release-arm64
+
+      - name: Verify x64 and arm64 app binary signatures
+        run: |
+          foreach ($arch in 'x64', 'arm64') {
+            foreach ($file in "Build\Release-$arch\BetterTrumpet.exe", "Build\Release-$arch\BetterTrumpet.dll") {
+              $signature = Get-AuthenticodeSignature $file
+              $signed = [bool]$signature.SignerCertificate -and ($signature.Status -ne 'NotSigned')
+              if (-not $signed) {
+                throw "$file is not signed (Status=$($signature.Status))"
+              }
+              Write-Host "$file Status=$($signature.Status) Signer=$($signature.SignerCertificate.Subject)"
+            }
+          }
+
+      - name: Package x64 and arm64 portable zips
+        run: |
+          foreach ($arch in 'x64', 'arm64') {
+            powershell -ExecutionPolicy Bypass -File build-portable.ps1 -Arch $arch
+            if ($LASTEXITCODE -ne 0) { throw "build-portable.ps1 -Arch $arch failed" }
+          }
+
+      - name: Build x64 and arm64 installers
+        run: |
+          $version = '${{ steps.version.outputs.version }}'
+          foreach ($arch in 'x64', 'arm64') {
+            & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DArch=$arch" installer.iss
+            if ($LASTEXITCODE -ne 0) { throw "ISCC /DArch=$arch failed with exit code $LASTEXITCODE" }
+            # Staged under the x86 name so the "installer" artifact configuration matches as is.
+            New-Item -ItemType Directory -Force "signing\installer-$arch" | Out-Null
+            Copy-Item "dist\BetterTrumpet-$version-setup-$arch.exe" "signing\installer-$arch\BetterTrumpet-$version-setup.exe"
+          }
+
+      - name: Upload x64 installer for signing
+        id: upload-installer-x64
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: BetterTrumpet-installer-x64
+          if-no-files-found: error
+          path: signing/installer-x64/BetterTrumpet-${{ steps.version.outputs.version }}-setup.exe
+
+      - name: Sign x64 installer
+        uses: signpath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb # v3.3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: 95420f69-6d9a-45bb-ad35-3ea4cc5eb47e
+          project-slug: BetterTrumpet
+          signing-policy-slug: test-signing
+          artifact-configuration-slug: installer
+          github-artifact-id: ${{ steps.upload-installer-x64.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: signing\installer-x64-signed
+
+      - name: Upload arm64 installer for signing
+        id: upload-installer-arm64
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: BetterTrumpet-installer-arm64
+          if-no-files-found: error
+          path: signing/installer-arm64/BetterTrumpet-${{ steps.version.outputs.version }}-setup.exe
+
+      - name: Sign arm64 installer
+        uses: signpath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb # v3.3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: 95420f69-6d9a-45bb-ad35-3ea4cc5eb47e
+          project-slug: BetterTrumpet
+          signing-policy-slug: test-signing
+          artifact-configuration-slug: installer
+          github-artifact-id: ${{ steps.upload-installer-arm64.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: signing\installer-arm64-signed
+
+      - name: Verify x64 and arm64 installer signatures
+        run: |
+          $version = '${{ steps.version.outputs.version }}'
+          foreach ($arch in 'x64', 'arm64') {
+            $file = "dist\BetterTrumpet-$version-setup-$arch.exe"
+            Move-Item "signing\installer-$arch-signed\BetterTrumpet-$version-setup.exe" $file -Force
+            $signature = Get-AuthenticodeSignature $file
+            $signed = [bool]$signature.SignerCertificate -and ($signature.Status -ne 'NotSigned')
+            if (-not $signed) {
+              throw "$file is not signed (Status=$($signature.Status))"
+            }
+            Write-Host "$file Status=$($signature.Status) Signer=$($signature.SignerCertificate.Subject)"
+          }
+
       - name: Write checksums
         run: |
           $version = '${{ steps.version.outputs.version }}'
-          $files = "dist\BetterTrumpet-$version-setup.exe", "dist\BetterTrumpet-$version-portable.zip"
+          $files = "dist\BetterTrumpet-$version-setup.exe", "dist\BetterTrumpet-$version-portable.zip",
+            "dist\BetterTrumpet-$version-setup-x64.exe", "dist\BetterTrumpet-$version-portable-x64.zip",
+            "dist\BetterTrumpet-$version-setup-arm64.exe", "dist\BetterTrumpet-$version-portable-arm64.zip"
           $lines = @("BetterTrumpet $version - SHA256", '')
           foreach ($file in $files) {
-            $lines += '{0,-34}{1}' -f (Split-Path $file -Leaf), (Get-FileHash $file -Algorithm SHA256).Hash
+            $lines += '{0,-42}{1}' -f (Split-Path $file -Leaf), (Get-FileHash $file -Algorithm SHA256).Hash
           }
           $lines | Set-Content "release-checksums-$version.txt"
           Get-Content "release-checksums-$version.txt"
@@ -140,4 +299,8 @@ jobs:
           path: |
             dist/BetterTrumpet-${{ steps.version.outputs.version }}-setup.exe
             dist/BetterTrumpet-${{ steps.version.outputs.version }}-portable.zip
+            dist/BetterTrumpet-${{ steps.version.outputs.version }}-setup-x64.exe
+            dist/BetterTrumpet-${{ steps.version.outputs.version }}-portable-x64.zip
+            dist/BetterTrumpet-${{ steps.version.outputs.version }}-setup-arm64.exe
+            dist/BetterTrumpet-${{ steps.version.outputs.version }}-portable-arm64.zip
             release-checksums-${{ steps.version.outputs.version }}.txt
