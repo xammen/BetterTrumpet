@@ -3,12 +3,15 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:resx="clr-namespace:EarTrumpet.Properties"
         Title="{x:Static resx:Resources.ChangelogTitle}"
-        Width="480" Height="250"
+        Width="592"
+        SizeToContent="Height"
         WindowStartupLocation="CenterScreen"
         ResizeMode="NoResize"
         WindowStyle="None"
         AllowsTransparency="True"
         Background="Transparent"
+        FontFamily="Segoe UI Variable Text, Segoe UI"
+        UseLayoutRounding="True"
         KeyDown="Window_KeyDown">
 
     <Window.Resources>
@@ -16,69 +19,165 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/BetterTrumpet;component/UI/Controls/OnboardingComponents.xaml"/>
             </ResourceDictionary.MergedDictionaries>
+
+            <!-- ButterSmooth's own colours, kept inside its card. -->
+            <SolidColorBrush x:Key="ButterBrush" Color="#FFD96E"/>
+            <SolidColorBrush x:Key="ButterInkBrush" Color="#16130E"/>
+            <SolidColorBrush x:Key="ButterMilkBrush" Color="#FFF8E6"/>
+            <SolidColorBrush x:Key="ButterCardBrush" Color="#0D0C0B"/>
+
+            <!-- "ButterSmooth" set in Bricolage Grotesque ExtraBold (SIL OFL), as outlines. -->
+            <Geometry x:Key="ButterSmoothWordmark">F1M6.9,0L6.9,-66L35.4,-66Q41.6,-66 46.6,-65Q51.5,-63.9 55,-61.8Q58.5,-59.6 60.4,-56.3Q62.2,-52.9 62.2,-48.3Q62.2,-44.4 60.6,-41.5Q58.9,-38.6 55.4,-36.8Q51.9,-35 46.1,-34.4L46.1,-32.7Q55.7,-32.1 60.3,-28.1Q64.9,-24.1 64.9,-17.3Q64.9,-11.5 61.8,-7.7Q58.7,-3.9 52.7,-2Q46.7,0 37.9,0ZM22.3,-12.8L37.3,-12.8Q43.4,-12.8 46.3,-14.6Q49.2,-16.3 49.2,-20.1Q49.2,-24.3 45.7,-26.4Q42.2,-28.5 35,-28.5L22.3,-28.5ZM22.3,-38.3L32.8,-38.3Q39.9,-38.3 43.2,-40.3Q46.5,-42.2 46.5,-46.1Q46.5,-49.9 43.5,-51.7Q40.4,-53.4 34.2,-53.4L22.3,-53.4ZM90,1.4Q80.6,1.4 75.9,-5Q71.1,-11.3 71.1,-24.3L71.1,-52.8L87.3,-52.8L87.3,-26.4Q87.3,-19 89.5,-15.4Q91.7,-11.7 96.2,-11.7Q98.9,-11.7 100.9,-13.1Q102.8,-14.4 104.2,-16.9Q105.5,-19.3 106.2,-22.5Q106.8,-25.7 106.8,-29.5L106.8,-52.8L122.9,-52.8L122.9,-21.4L122.9,0L110.1,0L109.8,-16.3L107.8,-16.3Q106.3,-10.1 104.1,-6.2Q101.8,-2.2 98.4,-0.4Q95,1.4 90,1.4ZM152.4,1.3Q143.1,1.3 138.7,-3.7Q134.3,-8.6 134.3,-19.5L134.3,-40.2L126.8,-40.2L127.1,-52.7L132.5,-52.7Q135.7,-52.8 137.3,-53.7Q139,-54.6 139.4,-57.1L140.7,-64.5L149.8,-64.5L149.8,-52.8L162.5,-52.8L162.5,-39.7L149.8,-39.7L149.8,-20.2Q149.8,-16.8 151.5,-15.2Q153.1,-13.6 156.5,-13.6Q158.4,-13.6 160.1,-14Q161.8,-14.4 162.9,-15.1L162.9,-0.2Q159.7,0.8 157.1,1.1Q154.4,1.3 152.4,1.3ZM190.5,1.3Q181.2,1.3 176.8,-3.7Q172.4,-8.6 172.4,-19.5L172.4,-40.2L164.9,-40.2L165.2,-52.7L170.6,-52.7Q173.8,-52.8 175.5,-53.7Q177.1,-54.6 177.5,-57.1L178.8,-64.5L187.9,-64.5L187.9,-52.8L200.6,-52.8L200.6,-39.7L187.9,-39.7L187.9,-20.2Q187.9,-16.8 189.6,-15.2Q191.2,-13.6 194.6,-13.6Q196.5,-13.6 198.2,-14Q199.9,-14.4 201,-15.1L201,-0.2Q197.8,0.8 195.2,1.1Q192.5,1.3 190.5,1.3ZM231.9,1.4Q225.3,1.4 220.1,-0.4Q214.9,-2.1 211.3,-5.5Q207.6,-8.9 205.7,-13.9Q203.8,-18.9 203.8,-25.4Q203.8,-31.7 205.7,-37Q207.5,-42.3 211,-46.2Q214.4,-50 219.5,-52.1Q224.5,-54.2 230.8,-54.2Q237.2,-54.2 242.1,-52.2Q246.9,-50.1 250.1,-46.1Q253.2,-42.1 254.7,-36.4Q256.2,-30.6 255.7,-23.2L214.4,-22.9L214.4,-31.3L246.5,-31.6L240.8,-27.7Q241.5,-32.7 240.2,-35.9Q238.9,-39 236.4,-40.5Q233.9,-41.9 231,-41.9Q227.5,-41.9 224.9,-40Q222.2,-38.1 220.7,-34.5Q219.2,-30.9 219.2,-25.7Q219.2,-17.5 222.8,-13.8Q226.3,-10.1 231.8,-10.1Q234.5,-10.1 236.3,-10.9Q238.1,-11.6 239.3,-12.8Q240.4,-13.9 241.1,-15.3Q241.7,-16.7 242.1,-18L256.1,-15Q255.3,-11.3 253.6,-8.3Q251.8,-5.3 248.9,-3.1Q245.9,-0.9 241.8,0.3Q237.6,1.4 231.9,1.4ZM262,0L262,-24.5L262,-52.8L275.2,-52.8L275.5,-34.9L277.5,-34.9Q278.2,-41.9 280.2,-46.1Q282.1,-50.2 285.8,-52.1Q289.4,-54 294.8,-54Q295.6,-54 296.6,-54Q297.6,-53.9 298.9,-53.7L298.3,-36.5Q296.7,-37.3 294.9,-37.6Q293,-37.8 291.6,-37.8Q287.7,-37.8 284.9,-36.3Q282,-34.8 280.4,-31.7Q278.7,-28.6 278.2,-23.9L278.2,0ZM330,1.4Q323.6,1.4 318.4,0.2Q313.2,-1 309.4,-3.5Q305.6,-5.9 303.4,-9.7Q301.2,-13.5 300.8,-18.5L314.9,-23.2Q315.2,-19 317.3,-16.2Q319.4,-13.4 323,-12.1Q326.5,-10.7 330.9,-10.7Q335.1,-10.7 338,-11.8Q340.8,-12.8 342.3,-14.5Q343.7,-16.1 343.7,-18Q343.7,-20.2 341.8,-21.7Q339.9,-23.1 336.6,-24.2Q333.3,-25.2 328.9,-26.2Q323.9,-27.4 319.1,-28.8Q314.3,-30.2 310.4,-32.5Q306.5,-34.7 304.3,-38.3Q302,-41.8 302,-47.2Q302,-53.3 305.1,-57.8Q308.2,-62.3 314.2,-64.9Q320.2,-67.4 329,-67.4Q337.7,-67.4 343.8,-64.9Q349.9,-62.4 353.2,-58Q356.5,-53.5 356.8,-47.6L342.4,-43.5Q342.4,-46.4 341.5,-48.6Q340.5,-50.8 338.8,-52.3Q337.1,-53.7 334.6,-54.5Q332.1,-55.2 328.9,-55.2Q325.1,-55.2 322.5,-54.3Q319.8,-53.4 318.5,-52Q317.2,-50.5 317.2,-48.6Q317.2,-46.2 319.3,-44.7Q321.3,-43.1 324.9,-42.1Q328.4,-41 332.7,-40Q337,-39.1 341.6,-37.8Q346.2,-36.4 350.2,-34.2Q354.2,-32 356.7,-28.3Q359.1,-24.5 359.1,-18.8Q359.1,-12.7 355.9,-8.2Q352.6,-3.6 346.1,-1.1Q339.6,1.4 330,1.4ZM365.4,0L365.4,-34.1L365.4,-52.8L378.1,-52.8L378.3,-37.3L380.3,-37.3Q381.7,-43 384,-46.8Q386.3,-50.5 389.6,-52.4Q392.9,-54.2 397.3,-54.2Q401.9,-54.2 405,-52.3Q408,-50.3 409.8,-46.6Q411.6,-42.8 412.2,-37.3L413.9,-37.3Q415.5,-43.2 418.1,-47Q420.7,-50.7 424.3,-52.5Q427.9,-54.2 432.1,-54.2Q436.6,-54.2 440,-52.5Q443.3,-50.7 445.6,-47.3Q447.8,-43.8 448.9,-38.7Q450,-33.5 450,-26.7L450,0L433.8,0L433.8,-24.7Q433.8,-30 433,-33.5Q432.1,-37 430.3,-38.8Q428.5,-40.5 425.7,-40.5Q422.5,-40.5 420.3,-38.4Q418,-36.3 416.8,-32.6Q415.6,-28.8 415.6,-24.1L415.6,0L399.8,0L399.8,-24.4Q399.8,-29.9 398.9,-33.4Q397.9,-36.9 396.1,-38.7Q394.2,-40.5 391.4,-40.5Q388.2,-40.5 386,-38.4Q383.8,-36.3 382.7,-32.6Q381.5,-28.8 381.5,-24.1L381.5,0ZM482.5,1.4Q474.5,1.4 468.4,-1.7Q462.2,-4.8 458.7,-11Q455.2,-17.2 455.2,-26.5Q455.2,-35.8 458.7,-42Q462.2,-48.1 468.4,-51.2Q474.6,-54.2 482.6,-54.2Q490.6,-54.2 496.8,-51.1Q503,-48 506.5,-41.9Q510,-35.7 510,-26.4Q510,-16.9 506.4,-10.7Q502.8,-4.5 496.6,-1.6Q490.3,1.4 482.5,1.4ZM483,-10.3Q486.6,-10.3 489,-12Q491.4,-13.6 492.6,-17Q493.8,-20.4 493.8,-25.4Q493.8,-30.7 492.5,-34.4Q491.2,-38 488.7,-40Q486.1,-41.9 482.1,-41.9Q478.7,-41.9 476.3,-40.3Q473.8,-38.6 472.6,-35.2Q471.4,-31.8 471.4,-26.7Q471.4,-18.5 474.5,-14.4Q477.5,-10.3 483,-10.3ZM540.2,1.4Q532.2,1.4 526.1,-1.7Q519.9,-4.8 516.4,-11Q512.9,-17.2 512.9,-26.5Q512.9,-35.8 516.4,-42Q519.9,-48.1 526.1,-51.2Q532.3,-54.2 540.3,-54.2Q548.3,-54.2 554.5,-51.1Q560.7,-48 564.2,-41.9Q567.7,-35.7 567.7,-26.4Q567.7,-16.9 564.1,-10.7Q560.5,-4.5 554.3,-1.6Q548,1.4 540.2,1.4ZM540.7,-10.3Q544.3,-10.3 546.7,-12Q549.1,-13.6 550.3,-17Q551.5,-20.4 551.5,-25.4Q551.5,-30.7 550.2,-34.4Q548.9,-38 546.4,-40Q543.8,-41.9 539.8,-41.9Q536.4,-41.9 534,-40.3Q531.5,-38.6 530.3,-35.2Q529.1,-31.8 529.1,-26.7Q529.1,-18.5 532.1,-14.4Q535.2,-10.3 540.7,-10.3ZM594.2,1.3Q584.9,1.3 580.5,-3.7Q576.1,-8.6 576.1,-19.5L576.1,-40.2L568.6,-40.2L568.9,-52.7L574.3,-52.7Q577.5,-52.8 579.1,-53.7Q580.8,-54.6 581.2,-57.1L582.5,-64.5L591.6,-64.5L591.6,-52.8L604.3,-52.8L604.3,-39.7L591.6,-39.7L591.6,-20.2Q591.6,-16.8 593.3,-15.2Q594.9,-13.6 598.3,-13.6Q600.2,-13.6 601.9,-14Q603.6,-14.4 604.7,-15.1L604.7,-0.2Q601.5,0.8 598.9,1.1Q596.2,1.3 594.2,1.3ZM610.7,0L610.7,-33.6L610.7,-72L626.8,-72L626.8,-55.5Q626.8,-53.5 626.7,-51.4Q626.5,-49.2 626.2,-47Q625.8,-44.7 625.5,-42.4Q625.1,-40.1 624.6,-37.9L627,-37.9Q628.4,-42.8 630.5,-46.5Q632.6,-50.1 636,-52.2Q639.4,-54.2 644.7,-54.2Q654.1,-54.2 658.8,-47.7Q663.4,-41.1 663.4,-27.5L663.4,0L647.2,0L647.2,-24.8Q647.2,-32.9 644.9,-37Q642.5,-41 637.7,-41Q634,-41 631.6,-38.7Q629.2,-36.4 628,-32.6Q626.8,-28.7 626.8,-24L626.8,0Z</Geometry>
+
+            <Style x:Key="ChangelogButton" TargetType="Button">
+                <Setter Property="Background" Value="#26262E"/>
+                <Setter Property="Foreground" Value="{StaticResource OnboardingText}"/>
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Padding" Value="20,9,20,10"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Border CornerRadius="6" Background="{TemplateBinding Background}"/>
+                                <Border x:Name="Veil" CornerRadius="6" Background="White" Opacity="0"/>
+                                <ContentPresenter Margin="{TemplateBinding Padding}"
+                                                  HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"/>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Veil" Property="Opacity" Value="0.14"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="Veil" Property="Opacity" Value="0.05"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
         </ResourceDictionary>
     </Window.Resources>
 
-    <Border Background="{StaticResource OnboardingBg}"
-            CornerRadius="8"
-            BorderBrush="{StaticResource OnboardingBorder}"
-            BorderThickness="1">
-        <Border.Effect>
-            <DropShadowEffect BlurRadius="20" ShadowDepth="0" Opacity="0.5" Color="Black"/>
-        </Border.Effect>
+    <Grid Margin="24">
+        <!-- The shadow sits on an empty border: an effect on the content would blur the text. -->
+        <Border Background="{StaticResource OnboardingBg}" CornerRadius="12">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="24" ShadowDepth="4" Direction="270" Opacity="0.5" Color="Black"/>
+            </Border.Effect>
+        </Border>
 
-        <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="*"/>
-                <RowDefinition Height="Auto"/>
-            </Grid.RowDefinitions>
+        <Border Background="{StaticResource OnboardingBg}"
+                CornerRadius="12"
+                BorderBrush="{StaticResource OnboardingBorder}"
+                BorderThickness="1"
+                MouseLeftButtonDown="Window_MouseLeftButtonDown">
+            <StackPanel Margin="23,20,23,21">
+                <DockPanel>
+                    <Image Source="pack://application:,,,/BetterTrumpet;component/Assets/icon.png"
+                           Width="44" Height="44"
+                           Margin="0,2,16,0"
+                           VerticalAlignment="Top"
+                           RenderOptions.BitmapScalingMode="HighQuality"/>
+                    <StackPanel>
+                        <TextBlock Text="{x:Static resx:Resources.ChangelogTitle}"
+                                   FontFamily="Segoe UI Variable Display, Segoe UI"
+                                   FontSize="20"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource OnboardingText}"/>
+                        <TextBlock x:Name="VersionMessage"
+                                   Margin="0,4,0,0"
+                                   FontSize="14"
+                                   LineHeight="20"
+                                   Foreground="{StaticResource OnboardingTextMuted}"
+                                   TextWrapping="Wrap"/>
+                        <TextBlock Text="{x:Static resx:Resources.ChangelogThanks}"
+                                   FontSize="14"
+                                   LineHeight="20"
+                                   Foreground="{StaticResource OnboardingText}"
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
+                </DockPanel>
 
-            <Grid Margin="32,32,32,20" MouseLeftButtonDown="Header_MouseLeftButtonDown">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="44"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
+                <Border x:Name="ButterSmoothCard"
+                        Margin="0,18,0,0"
+                        Background="{StaticResource ButterCardBrush}"
+                        CornerRadius="10">
+                    <Grid>
+                        <!-- 1120 x 560 picture shown at 496 x 248, its top 16 cut off. The turning block is a sprite sheet
+                             laid over the same spot, so both share one coordinate space. -->
+                        <Grid Width="496" Height="232" HorizontalAlignment="Left" VerticalAlignment="Top">
+                            <Grid.Clip>
+                                <RectangleGeometry Rect="0,0,496,280" RadiusX="10" RadiusY="10"/>
+                            </Grid.Clip>
+                            <Viewbox Height="248" Margin="0,-16,0,0" VerticalAlignment="Top">
+                                <Canvas Width="1120" Height="560">
+                                    <Image Source="pack://application:,,,/BetterTrumpet;component/Assets/buttersmooth-hero.jpg"
+                                           Width="1120" Height="560"
+                                           RenderOptions.BitmapScalingMode="HighQuality"/>
+                                    <Rectangle x:Name="ButterTurn"
+                                               Canvas.Left="224" Canvas.Top="128"
+                                               Width="368" Height="416"
+                                               Visibility="Collapsed"
+                                               RenderOptions.BitmapScalingMode="HighQuality"/>
+                                </Canvas>
+                            </Viewbox>
+                            <Rectangle>
+                                <Rectangle.Fill>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Color="#000D0C0B" Offset="0.84"/>
+                                        <GradientStop Color="#FF0D0C0B" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Rectangle.Fill>
+                            </Rectangle>
+                        </Grid>
 
-                <Grid Width="36" Height="36" VerticalAlignment="Top">
-                    <Ellipse Fill="#223B9EFF"/>
-                    <Path Data="M 10,18 L 15.5,23.5 L 26,13"
-                          Stroke="{StaticResource OnboardingAccent}"
-                          StrokeThickness="2.2"
-                          StrokeStartLineCap="Round"
-                          StrokeEndLineCap="Round"
-                          StrokeLineJoin="Round"/>
-                </Grid>
+                        <StackPanel Margin="24,230,24,20">
+                            <TextBlock Text="{x:Static resx:Resources.ButterSmoothAnnouncement}"
+                                       FontSize="14"
+                                       Foreground="{StaticResource ButterBrush}"/>
+                            <Path Data="{StaticResource ButterSmoothWordmark}"
+                                  Fill="{StaticResource ButterMilkBrush}"
+                                  Stretch="Uniform"
+                                  Height="32"
+                                  Margin="0,8,0,0"
+                                  HorizontalAlignment="Left"
+                                  AutomationProperties.Name="ButterSmooth"/>
+                            <TextBlock Text="{x:Static resx:Resources.ButterSmoothDescription}"
+                                       Margin="0,14,0,0"
+                                       FontSize="14"
+                                       LineHeight="21"
+                                       Foreground="#C9C4B8"
+                                       TextWrapping="Wrap"/>
+                            <Button Content="{x:Static resx:Resources.ButterSmoothOpenSite}"
+                                    Style="{StaticResource ChangelogButton}"
+                                    Background="{StaticResource ButterBrush}"
+                                    Foreground="{StaticResource ButterInkBrush}"
+                                    HorizontalAlignment="Left"
+                                    Margin="0,18,0,0"
+                                    Click="OpenButterSmooth_Click"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
 
-                <StackPanel Grid.Column="1" Margin="12,1,0,0">
-                    <TextBlock Text="{x:Static resx:Resources.ChangelogTitle}"
-                               FontSize="20"
-                               FontWeight="SemiBold"
-                               Foreground="{StaticResource OnboardingText}"
-                               Margin="0,0,0,8"/>
-
-                    <TextBlock x:Name="VersionMessage"
-                               FontSize="14"
-                               Foreground="{StaticResource OnboardingTextMuted}"
-                               TextWrapping="Wrap"
-                               LineHeight="21"/>
-                </StackPanel>
-            </Grid>
-
-            <StackPanel Grid.Row="1"
-                        Margin="24,0,24,24"
-                        HorizontalAlignment="Right"
-                        Orientation="Horizontal">
-                <Button Content="{x:Static resx:Resources.ChangelogViewReleaseNotes}"
-                        Style="{StaticResource OnboardingGhostButton}"
-                        Margin="0,0,8,0"
-                        Click="ViewReleaseNotes_Click"/>
-
-                <Button Content="{x:Static resx:Resources.ChangelogContinue}"
-                        Style="{StaticResource OnboardingPrimaryButton}"
-                        MinWidth="88"
-                        IsDefault="True"
-                        Click="Continue_Click"/>
+                <DockPanel Margin="0,18,0,0" LastChildFill="False">
+                    <Button DockPanel.Dock="Right"
+                            Content="{x:Static resx:Resources.ChangelogContinue}"
+                            Style="{StaticResource ChangelogButton}"
+                            MinWidth="88"
+                            IsDefault="True"
+                            Click="Continue_Click"/>
+                    <Button DockPanel.Dock="Right"
+                            Content="{x:Static resx:Resources.ChangelogViewReleaseNotes}"
+                            Style="{StaticResource ChangelogButton}"
+                            Background="Transparent"
+                            Foreground="{StaticResource OnboardingTextMuted}"
+                            Margin="0,0,8,0"
+                            Click="ViewReleaseNotes_Click"/>
+                </DockPanel>
             </StackPanel>
-        </Grid>
-    </Border>
+        </Border>
+    </Grid>
 </Window>

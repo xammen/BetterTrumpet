@@ -3236,6 +3236,18 @@ namespace EarTrumpet.Properties {
         public static string ChangelogSubtitle {
             get { return ResourceManager.GetString("ChangelogSubtitle", resourceCulture); }
         }
+        public static string ChangelogThanks {
+            get { return ResourceManager.GetString("ChangelogThanks", resourceCulture); }
+        }
+        public static string ButterSmoothAnnouncement {
+            get { return ResourceManager.GetString("ButterSmoothAnnouncement", resourceCulture); }
+        }
+        public static string ButterSmoothDescription {
+            get { return ResourceManager.GetString("ButterSmoothDescription", resourceCulture); }
+        }
+        public static string ButterSmoothOpenSite {
+            get { return ResourceManager.GetString("ButterSmoothOpenSite", resourceCulture); }
+        }
         public static string ChangelogViewReleaseNotes {
             get { return ResourceManager.GetString("ChangelogViewReleaseNotes", resourceCulture); }
         }

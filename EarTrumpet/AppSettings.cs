@@ -1604,6 +1604,13 @@ namespace EarTrumpet
             set => _settings.Set("LastSeenVersion", value);
         }
 
+        // The ButterSmooth card in the post-update window shows once per install.
+        public bool HasSeenButterSmooth
+        {
+            get => _settings.Get("HasSeenButterSmooth", false);
+            set => _settings.Set("HasSeenButterSmooth", value);
+        }
+
         // Extended theme colors (Window Background, Text, Accent Glow)
         public System.Windows.Media.Color WindowBackgroundColor
         {

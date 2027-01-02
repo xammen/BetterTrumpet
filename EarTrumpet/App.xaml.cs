@@ -701,8 +701,7 @@ namespace EarTrumpet
         private void ShowChangelogManually()
         {
             Trace.WriteLine($"App ShowChangelogManually");
-            var window = new UI.Views.ChangelogWindow();
-            window.Show();
+            new UI.Views.ChangelogWindow(showButterSmooth: true).Show();
         }
 
         private void OpenGitHubRepo()
@@ -723,8 +722,7 @@ namespace EarTrumpet
             // Hold Shift at startup to force changelog display
             if (Keyboard.IsKeyDown(Key.LeftShift))
             {
-                var window = new UI.Views.ChangelogWindow();
-                window.Show();
+                ShowChangelogManually();
                 return;
             }
 
@@ -740,8 +738,12 @@ namespace EarTrumpet
             if (lastSeen != currentVersion)
             {
                 Settings.LastSeenVersion = currentVersion;
-                var window = new UI.Views.ChangelogWindow();
-                window.Show();
+                var showButterSmooth = !Settings.HasSeenButterSmooth && UI.Views.ChangelogWindow.CanRunButterSmooth();
+                if (showButterSmooth)
+                {
+                    Settings.HasSeenButterSmooth = true;
+                }
+                new UI.Views.ChangelogWindow(showButterSmooth).Show();
             }
         }
 

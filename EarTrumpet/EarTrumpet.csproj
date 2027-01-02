@@ -112,6 +112,8 @@
     <Resource Include="Assets\Welcome.gif" />
     <Resource Include="Assets\TrayPin.gif" />
     <Resource Include="Assets\icon.png" />
+    <Resource Include="Assets\buttersmooth-hero.jpg" />
+    <Resource Include="Assets\buttersmooth-turn.jpg" />
   </ItemGroup>
 
   <!-- Orphaned XAML: SearchBox.xaml references a non-existent VM

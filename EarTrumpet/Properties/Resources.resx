@@ -1785,6 +1785,18 @@ Details: {0}</value>
   <data name="ChangelogSubtitle" xml:space="preserve">
     <value>Version {0} is now installed.</value>
   </data>
+  <data name="ChangelogThanks" xml:space="preserve">
+    <value>Over 30,000 downloads so far. Thank you!</value>
+  </data>
+  <data name="ButterSmoothAnnouncement" xml:space="preserve">
+    <value>A new app is out</value>
+  </data>
+  <data name="ButterSmoothDescription" xml:space="preserve">
+    <value>A new bar for Windows 11, plus the Start menu, Alt+Tab, your music, your mail and your day. Free and open source, from the maker of BetterTrumpet.</value>
+  </data>
+  <data name="ButterSmoothOpenSite" xml:space="preserve">
+    <value>Take a look</value>
+  </data>
   <data name="ChangelogViewReleaseNotes" xml:space="preserve">
     <value>See what's new</value>
   </data>

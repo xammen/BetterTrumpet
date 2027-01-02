@@ -1637,6 +1637,18 @@
   <data name="ChangelogSubtitle" xml:space="preserve">
     <value>版本 {0} 已安裝。</value>
   </data>
+  <data name="ChangelogThanks" xml:space="preserve">
+    <value>下載量已超過 30,000 次，謝謝你！</value>
+  </data>
+  <data name="ButterSmoothAnnouncement" xml:space="preserve">
+    <value>新應用程式發布</value>
+  </data>
+  <data name="ButterSmoothDescription" xml:space="preserve">
+    <value>適用於 Windows 11 的全新工作列，還有開始功能表、Alt+Tab、音樂、郵件和日程。免費開源，由 BetterTrumpet 的作者開發。</value>
+  </data>
+  <data name="ButterSmoothOpenSite" xml:space="preserve">
+    <value>去看看</value>
+  </data>
   <data name="ChangelogViewReleaseNotes" xml:space="preserve">
     <value>查看最新動態</value>
   </data>
