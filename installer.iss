@@ -31,8 +31,8 @@
 ; refuses that case (OtherModeInstallExists) instead of leaving two uninstallers behind.
 AppId=BetterTrumpet
 AppName=BetterTrumpet
-AppVersion=3.5.3
-AppVerName=BetterTrumpet 3.5.3
+AppVersion=3.6.0
+AppVerName=BetterTrumpet 3.6.0
 AppPublisher=xammen
 AppPublisherURL=https://bettertrumpet.hiii.boo
 AppSupportURL=https://github.com/xammen/BetterTrumpet/issues
@@ -41,7 +41,7 @@ DefaultDirName={autopf}\BetterTrumpet
 DefaultGroupName=BetterTrumpet
 UninstallDisplayIcon={app}\BetterTrumpet.exe
 OutputDir=dist
-OutputBaseFilename=BetterTrumpet-3.5.3-setup{#ArchSuffix}
+OutputBaseFilename=BetterTrumpet-3.6.0-setup{#ArchSuffix}
 Compression=lzma2/ultra64
 SolidCompression=yes
 ArchitecturesAllowed={#ArchAllowed}
@@ -58,11 +58,11 @@ DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog
 LicenseFile=LICENSE
-VersionInfoVersion=3.5.3.0
+VersionInfoVersion=3.6.0.0
 VersionInfoCompany=BetterTrumpet
 VersionInfoDescription=BetterTrumpet - Windows Volume Control
 VersionInfoProductName=BetterTrumpet
-VersionInfoProductVersion=3.5.3
+VersionInfoProductVersion=3.6.0
 MinVersion=10.0.17134
 
 [Languages]

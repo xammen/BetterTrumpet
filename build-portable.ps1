@@ -4,7 +4,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$Version = '3.5.3'
+$Version = '3.6.0'
 
 switch ($Arch) {
     'x86'   { $src = 'Build\Release';        $suffix = '' }
