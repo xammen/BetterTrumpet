@@ -165,7 +165,7 @@ Details in [PRIVACY.md](PRIVACY.md).
 
 ## Build from source
 
-You need the .NET 8 SDK and Node.js (npm builds the settings UI during the build). Releases ship x86, x64 and arm64 builds.
+You need the .NET 8 SDK and Node.js (npm builds the settings UI during the build). Releases ship x86 and x64 builds. CI also builds arm64, which nobody has run on real hardware yet.
 
 ```powershell
 git clone https://github.com/xammen/BetterTrumpet
