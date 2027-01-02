@@ -1043,6 +1043,18 @@ namespace EarTrumpet.Properties {
             }
         }
 
+        public static string MixerShowDefaultDeviceOnly {
+            get {
+                return ResourceManager.GetString("MixerShowDefaultDeviceOnly", resourceCulture);
+            }
+        }
+
+        public static string MixerShowDefaultDeviceOnlyDesc {
+            get {
+                return ResourceManager.GetString("MixerShowDefaultDeviceOnlyDesc", resourceCulture);
+            }
+        }
+
         public static string HiddenAppsOnDeviceTooltip {
             get {
                 return ResourceManager.GetString("HiddenAppsOnDeviceTooltip", resourceCulture);

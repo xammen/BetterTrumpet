@@ -2,7 +2,10 @@ using EarTrumpet.DataModel;
 using EarTrumpet.Logic;
 using EarTrumpet.UI.Helpers;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Collections.Specialized;
+using System.Linq;
 using System.Windows;
 using System.Windows.Input;
 
@@ -12,27 +15,109 @@ namespace EarTrumpet.UI.ViewModels
     {
         public static readonly int SmallDeviceCountLimit = WindowSizePolicy.SmallDeviceCountLimit;
 
-        public ObservableCollection<DeviceViewModel> AllDevices => _mainViewModel.VisibleDevices;
+        // The devices this window shows. Owned by the window: the shared VisibleDevices
+        // collection is never modified here.
+        public ObservableCollection<DeviceViewModel> Devices { get; } = new ObservableCollection<DeviceViewModel>();
         public ModalDialogViewModel Dialog { get; }
         public ICommand DisplaySettingsChanged { get; }
-        public bool IsManyDevicesMode => AllDevices.Count > SmallDeviceCountLimit;
+        public bool IsManyDevicesMode => Devices.Count > SmallDeviceCountLimit;
+
+        public bool ShowDefaultDeviceOnly
+        {
+            get => _settings.MixerShowDefaultDeviceOnly;
+            set => _settings.MixerShowDefaultDeviceOnly = value;
+        }
 
         private readonly DeviceCollectionViewModel _mainViewModel;
+        private readonly AppSettings _settings;
         private WindowViewState _state;
 
-        public FullWindowViewModel(DeviceCollectionViewModel mainViewModel)
+        public FullWindowViewModel(DeviceCollectionViewModel mainViewModel, AppSettings settings)
         {
             Dialog = new ModalDialogViewModel();
             _mainViewModel = mainViewModel;
+            _settings = settings;
             _mainViewModel.OnFullWindowOpened();
-            _mainViewModel.VisibleDevices.CollectionChanged += OnDevicesChanged;
+
+            Devices.CollectionChanged += (_, __) => RaisePropertyChanged(nameof(IsManyDevicesMode));
+            _mainViewModel.AllDevices.CollectionChanged += OnSourceDevicesChanged;
+            _mainViewModel.VisibleDevices.CollectionChanged += OnSourceDevicesChanged;
+            _mainViewModel.DefaultChanged += OnDefaultDeviceChanged;
+            _settings.MixerShowDefaultDeviceOnlyChanged += OnShowDefaultDeviceOnlyChanged;
+            SyncDevices();
 
             DisplaySettingsChanged = new RelayCommand(() => Dialog.IsVisible = false);
         }
 
-        private void OnDevicesChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        // The view model lives as long as its window, but the collections and events it
+        // listens to live as long as the app: the window calls this when it closes.
+        public void Detach()
         {
-            RaisePropertyChanged(nameof(IsManyDevicesMode));
+            _mainViewModel.AllDevices.CollectionChanged -= OnSourceDevicesChanged;
+            _mainViewModel.VisibleDevices.CollectionChanged -= OnSourceDevicesChanged;
+            _mainViewModel.DefaultChanged -= OnDefaultDeviceChanged;
+            _settings.MixerShowDefaultDeviceOnlyChanged -= OnShowDefaultDeviceOnlyChanged;
+        }
+
+        private void OnSourceDevicesChanged(object sender, NotifyCollectionChangedEventArgs e) => SyncDevices();
+
+        private void OnDefaultDeviceChanged(object sender, DeviceViewModel e) => SyncDevices();
+
+        private void OnShowDefaultDeviceOnlyChanged()
+        {
+            RaisePropertyChanged(nameof(ShowDefaultDeviceOnly));
+            SyncDevices();
+        }
+
+        private List<DeviceViewModel> GetWantedDevices()
+        {
+            if (!_settings.MixerShowDefaultDeviceOnly)
+            {
+                return _mainViewModel.VisibleDevices.ToList();
+            }
+
+            // Resolve the default by id among the live devices: a device that disconnects and
+            // comes back is a new object with the same id, and Default can briefly point at
+            // the removed one. A hidden default still shows: it is the one the user asked for.
+            var defaultId = _mainViewModel.Default?.Id;
+            var device = defaultId == null ? null : _mainViewModel.AllDevices.FirstOrDefault(d => d.Id == defaultId);
+            return device == null ? new List<DeviceViewModel>() : new List<DeviceViewModel> { device };
+        }
+
+        // Brings Devices to the wanted list with the fewest changes, so device views that
+        // stay are not rebuilt.
+        private void SyncDevices()
+        {
+            var wanted = GetWantedDevices();
+
+            var removedAny = false;
+            for (var i = Devices.Count - 1; i >= 0; i--)
+            {
+                if (!wanted.Contains(Devices[i]))
+                {
+                    Devices.RemoveAt(i);
+                    removedAny = true;
+                }
+            }
+
+            for (var i = 0; i < wanted.Count; i++)
+            {
+                var index = Devices.IndexOf(wanted[i]);
+                if (index < 0)
+                {
+                    Devices.Insert(i, wanted[i]);
+                }
+                else if (index != i)
+                {
+                    Devices.Move(index, i);
+                }
+            }
+
+            if (removedAny)
+            {
+                // The popup may belong to a device that is no longer shown.
+                Dialog.IsVisible = false;
+            }
         }
 
         public void OpenPopup(object vm, FrameworkElement container)

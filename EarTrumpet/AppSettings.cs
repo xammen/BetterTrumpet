@@ -2000,6 +2000,25 @@ namespace EarTrumpet
             set => _settings.Set("MixerWindowHeight", value);
         }
 
+        public event Action MixerShowDefaultDeviceOnlyChanged;
+
+        // #103: the Volume Mixer window shows only the current default playback device
+        // and follows it. Independent of the flyout's IsExpanded.
+        public bool MixerShowDefaultDeviceOnly
+        {
+            get => _settings.Get("MixerShowDefaultDeviceOnly", false);
+            set
+            {
+                if (value == MixerShowDefaultDeviceOnly)
+                {
+                    return;
+                }
+
+                _settings.Set("MixerShowDefaultDeviceOnly", value);
+                MixerShowDefaultDeviceOnlyChanged?.Invoke();
+            }
+        }
+
         public bool NotifyOnDefaultDeviceChange
         {
             get => _settings.Get("NotifyOnDefaultDeviceChange", false);

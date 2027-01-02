@@ -68,6 +68,17 @@ namespace EarTrumpet.UI.Views
                 Closed += (_, __) => deviceManager.DefaultChanged -= onDefaultChanged;
             }
 
+            // The Volume Mixer window has its own "default device only" toggle.
+            Action onMixerDefaultOnlyChanged = () =>
+            {
+                if (_isInitialized)
+                {
+                    Dispatcher.BeginInvoke(new Action(PostState));
+                }
+            };
+            App.Settings.MixerShowDefaultDeviceOnlyChanged += onMixerDefaultOnlyChanged;
+            Closed += (_, __) => App.Settings.MixerShowDefaultDeviceOnlyChanged -= onMixerDefaultOnlyChanged;
+
             Loaded += async (_, __) => await InitializeWebViewAsync();
             Loaded += (_, __) => StartSplashPulse();
             Closed += (_, __) =>
@@ -378,6 +389,9 @@ namespace EarTrumpet.UI.Views
                     break;
                 case "trayIconShowsDeviceType":
                     App.Settings.TrayIconShowsDeviceType = valueElement.GetBoolean();
+                    break;
+                case "mixerShowDefaultDeviceOnly":
+                    App.Settings.MixerShowDefaultDeviceOnly = valueElement.GetBoolean();
                     break;
                 case "showAppTooltips":
                     App.Settings.ShowAppTooltips = valueElement.GetBoolean();
@@ -762,6 +776,9 @@ namespace EarTrumpet.UI.Views
                     ["restoreAll"] = R("SettingsRestoreHiddenApps"), ["restoreAllDevices"] = R("WebSettingsRestoreAllDevices"),
                     ["restore"] = R("WebSettingsRestoreButton"),
                     ["hiddenDevices"] = R("WebSettingsHiddenDevices"),
+                    ["mixerWindowTitle"] = R("FullWindowTitleText"),
+                    ["mixerDefaultDeviceOnly"] = R("MixerShowDefaultDeviceOnly"),
+                    ["mixerDefaultDeviceOnlyDescription"] = R("MixerShowDefaultDeviceOnlyDesc"),
                     ["scrollWheelTitle"] = R("SettingsScrollWheel"), ["scrollWheelDescription"] = R("SettingsScrollWheelDesc"),
                     ["useScrollWheelInTray"] = R("SettingsUseScrollWheelInTray"), ["useScrollWheelInTrayDescription"] = R("SettingsScrollWheelTrayTip"),
                     ["useGlobalMouseWheelHook"] = R("SettingsUseGlobalMouseWheelHook"), ["useGlobalMouseWheelHookDescription"] = R("SettingsScrollWheelGlobalTip"),
@@ -892,6 +909,7 @@ namespace EarTrumpet.UI.Views
                     useLegacyIcon = App.Settings.UseLegacyIcon,
                     trayIconShowsDeviceType = App.Settings.TrayIconShowsDeviceType,
                     showAppTooltips = App.Settings.ShowAppTooltips,
+                    mixerShowDefaultDeviceOnly = App.Settings.MixerShowDefaultDeviceOnly,
                     useScrollWheelInTray = App.Settings.UseScrollWheelInTray,
                     useGlobalMouseWheelHook = App.Settings.UseGlobalMouseWheelHook,
                     useLogarithmicVolume = App.Settings.UseLogarithmicVolume,

@@ -156,6 +156,12 @@
   <data name="FullWindowTitleText" xml:space="preserve">
     <value>Mélangeur de volume BetterTrumpet</value>
   </data>
+  <data name="MixerShowDefaultDeviceOnly" xml:space="preserve">
+    <value>Afficher uniquement le périphérique de lecture par défaut</value>
+  </data>
+  <data name="MixerShowDefaultDeviceOnlyDesc" xml:space="preserve">
+    <value>La fenêtre du mélangeur affiche le périphérique par défaut de Windows et change avec lui.</value>
+  </data>
   <data name="LegacyVolumeMixerText" xml:space="preserve">
     <value>Mélangeur de volume classique</value>
   </data>

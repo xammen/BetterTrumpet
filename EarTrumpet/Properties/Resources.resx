@@ -162,6 +162,12 @@
   <data name="FullWindowTitleText" xml:space="preserve">
     <value>Volume Mixer</value>
   </data>
+  <data name="MixerShowDefaultDeviceOnly" xml:space="preserve">
+    <value>Show only the default playback device</value>
+  </data>
+  <data name="MixerShowDefaultDeviceOnlyDesc" xml:space="preserve">
+    <value>The Volume Mixer window shows the Windows default device and switches with it.</value>
+  </data>
   <data name="LegacyVolumeMixerText" xml:space="preserve">
     <value>Volume Mixer</value>
   </data>

@@ -29,6 +29,48 @@
         <DataTemplate DataType="{x:Type vm:DeviceViewModel}">
             <views:DeviceView Width="{StaticResource WindowAndItemSize}" Device="{Binding}" />
         </DataTemplate>
+        <!-- Caption button look (CaptionButtonStyle), as a toggle that the keyboard can reach. -->
+        <Style x:Key="CaptionToggleButtonStyle" TargetType="ToggleButton">
+            <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True" />
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Content" Value="&#xE7F5;" />
+            <Setter Property="Width" Value="46" />
+            <Setter Property="Height" Value="31" />
+            <Setter Property="Margin" Value="0,1,0,0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Theme:Brush.Foreground" Value="Text" />
+            <Setter Property="BorderBrush" Value="{x:Null}" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource Windows10FocusVisualStyle}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border Margin="0,-1,0,0"
+                                Background="{TemplateBinding Background}"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter Margin="2"
+                                              HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              RecognizesAccessKey="True" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsChecked" Value="True">
+                    <Setter Property="Theme:Brush.Foreground" Value="Theme=SystemAccent, HighContrast=HotTrack" />
+                </Trigger>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Theme:Brush.Background" Value="Theme={Theme}ListLow, HighContrast=Highlight" />
+                    <Setter Property="Theme:Brush.Foreground" Value="Theme=ApplicationText{Theme}Theme, HighContrast=HighlightText" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Theme:Brush.Background" Value="Theme={Theme}ListMedium, HighContrast=Highlight" />
+                    <Setter Property="Theme:Brush.Foreground" Value="Theme=ApplicationText{Theme}Theme, HighContrast=HighlightText" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
     </Window.Resources>
     <Grid>
         <Border Name="AcrylicBackgroundActive" Theme:Brush.Background="AcrylicBackground" />
@@ -143,10 +185,18 @@
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <TextBlock Padding="12,8,12,8"
                                Text="{Binding ElementName=WindowRoot, Path=Title}"
                                TextAlignment="Left" />
+                    <ToggleButton x:Name="DefaultDeviceOnlyButton"
+                                  Grid.Column="1"
+                                  AutomationProperties.HelpText="{x:Static resx:Resources.MixerShowDefaultDeviceOnlyDesc}"
+                                  AutomationProperties.Name="{x:Static resx:Resources.MixerShowDefaultDeviceOnly}"
+                                  IsChecked="{Binding ShowDefaultDeviceOnly, Mode=TwoWay}"
+                                  Style="{StaticResource CaptionToggleButtonStyle}"
+                                  ToolTip="{x:Static resx:Resources.MixerShowDefaultDeviceOnly}" />
                     <Button x:Name="CloseButton"
                             Grid.Column="2"
                             Style="{StaticResource CloseButtonStyle}" />
@@ -164,7 +214,7 @@
                                 <Style TargetType="Border">
                                     <Setter Property="Visibility" Value="Collapsed" />
                                     <Style.Triggers>
-                                        <DataTrigger Binding="{Binding AllDevices.Count}" Value="0">
+                                        <DataTrigger Binding="{Binding Devices.Count}" Value="0">
                                             <Setter Property="Visibility" Value="Visible" />
                                         </DataTrigger>
                                     </Style.Triggers>
@@ -180,7 +230,7 @@
                             <Grid.Style>
                                 <Style TargetType="Grid">
                                     <Style.Triggers>
-                                        <DataTrigger Binding="{Binding AllDevices.Count}" Value="0">
+                                        <DataTrigger Binding="{Binding Devices.Count}" Value="0">
                                             <Setter Property="Visibility" Value="Collapsed" />
                                         </DataTrigger>
                                     </Style.Triggers>
@@ -190,7 +240,7 @@
                                 <RowDefinition Height="*" />
                                 <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
-                            <ItemsControl IsTabStop="False" ItemsSource="{Binding AllDevices}">
+                            <ItemsControl IsTabStop="False" ItemsSource="{Binding Devices}">
                                 <ItemsControl.ItemsPanel>
                                     <ItemsPanelTemplate>
                                         <StackPanel Orientation="Horizontal" />

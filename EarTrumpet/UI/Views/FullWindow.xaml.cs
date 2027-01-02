@@ -12,12 +12,18 @@ namespace EarTrumpet.UI.Views
     {
         private readonly double _windowAndItemSize;
         private bool _restoredUserSize;
+        private bool _wasManyDevicesMode;
         private FullWindowViewModel ViewModel => (FullWindowViewModel)DataContext;
 
         public FullWindow()
         {
             Trace.WriteLine("FullWindow .ctor");
-            Closed += (_, __) => Trace.WriteLine("FullWindow Closed");
+            Closed += (_, __) =>
+            {
+                Trace.WriteLine("FullWindow Closed");
+                ViewModel.Devices.CollectionChanged -= OnDevicesChanged;
+                ViewModel.Detach();
+            };
 
             _windowAndItemSize = (double)App.Current.Resources["WindowAndItemSize"];
 
@@ -40,10 +46,11 @@ namespace EarTrumpet.UI.Views
                     App.Settings.FullMixerWindowPlacement = placement;
                 }
 
-                if (WindowSizePolicy.ShouldRestoreUserSize(ViewModel.AllDevices.Count))
+                // Only a many-devices size is the user's: with few devices (or only the
+                // default device shown) the window sizes itself, and the saved size is kept.
+                if (WindowSizePolicy.ShouldRestoreUserSize(ViewModel.Devices.Count))
                 {
-                    App.Settings.MixerWindowWidth = Width;
-                    App.Settings.MixerWindowHeight = Height;
+                    SaveUserSize();
                 }
             };
 
@@ -53,21 +60,38 @@ namespace EarTrumpet.UI.Views
             ContentRendered += (_, __) =>
             {
                 // Update the size as devices change:
-                ViewModel.AllDevices.CollectionChanged += OnDevicesChanged;
+                ViewModel.Devices.CollectionChanged += OnDevicesChanged;
                 OnDevicesChanged(null, null);
             };
         }
 
+        private void SaveUserSize()
+        {
+            if (WindowSizePolicy.TryNormalize(ActualWidth, ActualHeight, out var width, out var height))
+            {
+                App.Settings.MixerWindowWidth = width;
+                App.Settings.MixerWindowHeight = height;
+            }
+        }
+
         private void OnDevicesChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            if (ViewModel.AllDevices.Count == FullWindowViewModel.SmallDeviceCountLimit + 1 && e != null && e.Action == System.Collections.Specialized.NotifyCollectionChangedAction.Add)
+            if (_wasManyDevicesMode && !ViewModel.IsManyDevicesMode)
+            {
+                // Leaving the resizable layout (a device left, or "show only the default
+                // device" was turned on): keep the user's size for when it comes back.
+                SaveUserSize();
+            }
+            _wasManyDevicesMode = ViewModel.IsManyDevicesMode;
+
+            if (ViewModel.Devices.Count == FullWindowViewModel.SmallDeviceCountLimit + 1 && e != null && e.Action == System.Collections.Specialized.NotifyCollectionChangedAction.Add)
             {
                 // We're growing from auto-size to fixed-size, we need to make space for the padding at the bottom.
                 MaxWidth = FullWindowViewModel.SmallDeviceCountLimit * _windowAndItemSize;
                 UpdateLayout();
             }
 
-            if (ViewModel.AllDevices.Count == 0)
+            if (ViewModel.Devices.Count == 0)
             {
                 // No devices panel with auto layout.
                 MaxWidth = double.PositiveInfinity;
@@ -79,14 +103,14 @@ namespace EarTrumpet.UI.Views
                 MinHeight = 200;
                 // Don't let the user expand past the last device.
                 MaxWidth = 2 /* Window borders */ + 
-                    ViewModel.AllDevices.Count * _windowAndItemSize;
+                    ViewModel.Devices.Count * _windowAndItemSize;
             }
 
             SizeToContent = ViewModel.IsManyDevicesMode ? SizeToContent.Manual : SizeToContent.WidthAndHeight;
             ResizeMode = ViewModel.IsManyDevicesMode ? ResizeMode.CanResize : ResizeMode.NoResize;
             this.RemoveWindowStyle(User32.WS_MAXIMIZEBOX);
 
-            if (WindowSizePolicy.ShouldRestoreUserSize(ViewModel.AllDevices.Count))
+            if (WindowSizePolicy.ShouldRestoreUserSize(ViewModel.Devices.Count))
             {
                 if (!_restoredUserSize &&
                     WindowSizePolicy.TryNormalize(App.Settings.MixerWindowWidth, App.Settings.MixerWindowHeight, out var width, out var height))
