@@ -5,6 +5,7 @@ export type SettingKey =
   | "uiLanguage"
   | "useLegacyIcon"
   | "trayIconShowsDeviceType"
+  | "animateTrayIcon"
   | "showAppTooltips"
   | "useScrollWheelInTray"
   | "useGlobalMouseWheelHook"

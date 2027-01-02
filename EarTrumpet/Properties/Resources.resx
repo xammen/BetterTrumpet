@@ -2322,6 +2322,12 @@ Details: {0}</value>
   <data name="WebSettingsRequiresModernIcon" xml:space="preserve">
     <value>Turn off the original icon to show the device type.</value>
   </data>
+  <data name="SettingsTrayIconAnimate" xml:space="preserve">
+    <value>Animate the tray icon while sound is playing</value>
+  </data>
+  <data name="SettingsTrayIconAnimateDesc" xml:space="preserve">
+    <value>Turn off to keep the icon still. Not available with the original icon.</value>
+  </data>
   <data name="MediaPopupNoMedia" xml:space="preserve">
     <value>No media playing</value>
   </data>

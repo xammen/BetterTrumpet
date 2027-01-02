@@ -171,6 +171,12 @@ namespace EarTrumpet.UI.ViewModels
             set => _settings.TrayIconShowsDeviceType = value;
         }
 
+        public bool AnimateTrayIcon
+        {
+            get => _settings.AnimateTrayIcon;
+            set => _settings.AnimateTrayIcon = value;
+        }
+
         private double? _pendingWindowBackgroundOpacity;
 
         public double PendingWindowBackgroundOpacity
