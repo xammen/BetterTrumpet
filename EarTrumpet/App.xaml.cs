@@ -241,7 +241,9 @@ namespace EarTrumpet
             PackageName = PackageHelper.GetFamilyName(HasIdentity);
 
             Settings = new AppSettings();
-            VolumeMemory = new AppVolumeMemory(new SettingsAppVolumeStore(StorageFactory.GetSettings()));
+            VolumeMemory = new AppVolumeMemory(
+                new SettingsAppVolumeStore(StorageFactory.GetSettings()),
+                new ProcessClaims(ProcessWatcherService.WatchProcess));
             Exit += (_, __) => VolumeMemory.Flush(); // Writes are debounced; don't lose the last adjustment.
             _errorReporter = new ErrorReporter();
             UiLanguage.Apply(Settings.UiLanguage);

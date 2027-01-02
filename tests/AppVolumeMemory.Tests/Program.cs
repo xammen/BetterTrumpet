@@ -147,7 +147,67 @@ internal static class Program
                 if (Directory.Exists(directory)) Directory.Delete(directory, true);
             }
         });
+        Test("only the first stream of a process launched while running is restored", () =>
+        {
+            var exits = new ProcessExits();
+            var memory = Launches(exits);
+            memory.Remember("game", 0.3f);
+            // Running at startup, or re-enumerated after a Bluetooth reconnect: not a launch,
+            // and its process stays claimed so its next stream is not one either.
+            Check(!memory.TryRecallForLaunch("game", 100, isNewStream: false, out _));
+            Check(!memory.TryRecallForLaunch("game", 100, isNewStream: true, out _));
+            // A new match is a new process.
+            Check(memory.TryRecallForLaunch("game", 200, isNewStream: true, out var volume));
+            Equal(0.3f, volume);
+            // Its second stream, or the same stream on another device, is not a launch.
+            Check(!memory.TryRecallForLaunch("game", 200, isNewStream: true, out _));
+        });
+        Test("a process id counts as a launch again once that process exits", () =>
+        {
+            var exits = new ProcessExits();
+            var memory = Launches(exits);
+            memory.Remember("game", 0.3f);
+            Check(memory.TryRecallForLaunch("game", 300, isNewStream: true, out _));
+            exits.Exit(300);
+            Check(memory.TryRecallForLaunch("game", 300, isNewStream: true, out _));
+        });
+        Test("streams without a key (microphone, system sounds) don't claim their process", () =>
+        {
+            var memory = Launches(new ProcessExits());
+            memory.Remember("voice-chat", 0.6f);
+            // The app opens its microphone first, then its playback stream.
+            Check(!memory.TryRecallForLaunch(null, 400, isNewStream: true, out _));
+            Check(memory.TryRecallForLaunch("voice-chat", 400, isNewStream: true, out var volume));
+            Equal(0.6f, volume);
+        });
+        Test("an app with nothing remembered is left alone but still claimed", () =>
+        {
+            var memory = Launches(new ProcessExits());
+            Check(!memory.TryRecallForLaunch("new-app", 500, isNewStream: true, out _));
+            memory.Remember("new-app", 0.5f);
+            Check(!memory.TryRecallForLaunch("new-app", 500, isNewStream: true, out _));
+            Check(!new ProcessClaims((_, __) => { }).TryClaim(0));
+        });
         Console.WriteLine(_passed + " tests passed.");
+    }
+
+    private static AppVolumeMemory Launches(ProcessExits exits) =>
+        new AppVolumeMemory(new SettingsAppVolumeStore(new MemorySettings(), Timeout.InfiniteTimeSpan),
+            new ProcessClaims(exits.Watch));
+
+    // Stands in for ProcessWatcherService: Exit(pid) runs the callbacks for that process.
+    private sealed class ProcessExits
+    {
+        private readonly Dictionary<int, List<Action<int>>> _callbacks = new Dictionary<int, List<Action<int>>>();
+        public void Watch(int processId, Action<int> onExit)
+        {
+            if (!_callbacks.TryGetValue(processId, out var list)) _callbacks[processId] = list = new List<Action<int>>();
+            list.Add(onExit);
+        }
+        public void Exit(int processId)
+        {
+            if (_callbacks.Remove(processId, out var list)) foreach (var callback in list) callback(processId);
+        }
     }
 
     private static string Desktop(string path) => AppVolumeMemory.CreateKey(true, path, null, "game");

@@ -19,10 +19,12 @@ namespace EarTrumpet.Logic
     public sealed class AppVolumeMemory
     {
         private readonly IAppVolumeStore _store;
+        private readonly ProcessClaims _launches;
 
-        public AppVolumeMemory(IAppVolumeStore store)
+        public AppVolumeMemory(IAppVolumeStore store, ProcessClaims launches = null)
         {
             _store = store ?? throw new ArgumentNullException(nameof(store));
+            _launches = launches;
         }
 
         public static string CreateKey(bool isDesktopApp, string executablePath, string appUserModelId, string exeName)
@@ -55,6 +57,24 @@ namespace EarTrumpet.Logic
             volume = 0;
             return !string.IsNullOrWhiteSpace(appKey) &&
                    _store.TryRead(appKey, out volume) && IsValid(volume);
+        }
+
+        /// <summary>
+        /// Recalls the volume for a stream only when it is the first one seen from a process that
+        /// started while we run. Every stream with a key claims its process, the ones that are not
+        /// new included (enumerated at startup, re-enumerated after a device reconnect), so a running
+        /// app keeps whatever volume it has, for example one set in the Windows mixer.
+        /// </summary>
+        public bool TryRecallForLaunch(string appKey, int processId, bool isNewStream, out float volume)
+        {
+            volume = 0;
+            if (string.IsNullOrWhiteSpace(appKey))
+            {
+                return false;
+            }
+
+            var isFirstForProcess = _launches?.TryClaim(processId) ?? true;
+            return isNewStream && isFirstForProcess && TryRecall(appKey, out volume);
         }
 
         public void Flush() => _store.Flush();

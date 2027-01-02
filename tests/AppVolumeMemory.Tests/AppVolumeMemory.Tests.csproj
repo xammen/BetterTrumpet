@@ -8,6 +8,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../../EarTrumpet/Logic/AppVolumeMemory.cs" Link="AppVolumeMemory.cs" />
+    <Compile Include="../../EarTrumpet/Logic/ProcessClaims.cs" Link="ProcessClaims.cs" />
     <Compile Include="../../EarTrumpet/DataModel/Storage/ISettingsBag.cs" Link="ISettingsBag.cs" />
     <Compile Include="../../EarTrumpet/DataModel/Storage/SettingsAppVolumeStore.cs" Link="SettingsAppVolumeStore.cs" />
     <Compile Include="../../EarTrumpet/DataModel/Storage/Internal/JsonFileSettingsBag.cs" Link="JsonFileSettingsBag.cs" />

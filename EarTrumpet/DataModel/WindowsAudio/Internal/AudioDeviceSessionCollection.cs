@@ -169,6 +169,8 @@ namespace EarTrumpet.DataModel.WindowsAudio.Internal
             }
         }
 
+        // isNewStream: Windows announced the session (OnSessionCreated). Enumerated sessions, at
+        // startup or by a resync after a reconnect, are existing streams and never restore a volume.
         private bool CreateAndAddSession(IAudioSessionControl session, bool requestResyncOnInvalidated, bool isNewStream = false)
         {
             AudioDeviceSession newSession = null;
@@ -186,10 +188,7 @@ namespace EarTrumpet.DataModel.WindowsAudio.Internal
                     return false;
                 }
 
-                if (isNewStream)
-                {
-                    newSession.RestoreRememberedVolume();
-                }
+                newSession.ApplyRememberedVolume(isNewStream);
 
                 _dispatcher.BeginInvoke((Action)(() =>
                 {

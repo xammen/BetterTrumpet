@@ -209,18 +209,30 @@ namespace EarTrumpet.DataModel.WindowsAudio.Internal
         }
 
         /// <summary>
-        /// Applies the app's remembered volume. Only for streams the app creates while we run:
-        /// sessions enumerated at startup already carry a volume the user may have set elsewhere.
-        /// Runs per leaf stream, before grouping/visibility filtering, so streams that join an
-        /// existing app group (or hidden apps) are covered too.
+        /// Applies the app's remembered volume when this is the first stream of a process that
+        /// started while we run (see AppVolumeMemory.TryRecallForLaunch). Called for every new
+        /// session object so each one claims its process, re-enumerated ones included.
+        /// Runs per leaf stream, before grouping/visibility filtering, so hidden apps are covered,
+        /// and before the UI applies app rules, so Lock, Launch and folder defaults still win.
         /// </summary>
-        internal void RestoreRememberedVolume()
+        internal void ApplyRememberedVolume(bool isNewStream)
         {
-            if (_volumeMemoryKey != null && State != SessionState.Expired &&
-                _volumeMemory.TryRecall(_volumeMemoryKey, out var rememberedVolume))
+            if (_volumeMemoryKey == null || State == SessionState.Expired ||
+                !_volumeMemory.TryRecallForLaunch(_volumeMemoryKey, ProcessId, isNewStream, out var rememberedVolume))
             {
+                return;
+            }
+
+            try
+            {
+                Trace.WriteLine($"AudioDeviceSession RestoreRememberedVolume {ExeName} pid={ProcessId} volume={rememberedVolume}");
                 // Automatic context: no undo step, no re-save, mute state untouched.
                 SetVolumeScalar(rememberedVolume, AutomaticVolumeWriteContext.Id, updateMute: false);
+            }
+            catch (Exception ex)
+            {
+                // A failed restore must not drop the session from the mixer.
+                Trace.WriteLine($"AudioDeviceSession RestoreRememberedVolume failed {ExeName} {ex.Message}");
             }
         }
 
