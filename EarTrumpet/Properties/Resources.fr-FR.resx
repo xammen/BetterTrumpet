@@ -2328,6 +2328,12 @@ Détails : {0}</value>
   <data name="WebSettingsRequiresModernIcon" xml:space="preserve">
     <value>Désactivez l'icône d'origine pour afficher le type de sortie.</value>
   </data>
+  <data name="SettingsTrayIconAnimate" xml:space="preserve">
+    <value>Animer l'icône pendant la lecture du son</value>
+  </data>
+  <data name="SettingsTrayIconAnimateDesc" xml:space="preserve">
+    <value>Désactivez pour garder l'icône immobile. Indisponible avec l'icône d'origine.</value>
+  </data>
   <data name="MediaPopupNoMedia" xml:space="preserve">
     <value>Aucun média en lecture</value>
   </data>

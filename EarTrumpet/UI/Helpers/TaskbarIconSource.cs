@@ -52,7 +52,8 @@ namespace EarTrumpet.UI.Helpers
             _settings = settings;
 
             _settings.UseLegacyIconChanged += (_, __) => OnLegacyIconChanged();
-            _settings.TrayIconShowsDeviceTypeChanged += OnDeviceTypeIconChanged;
+            _settings.TrayIconShowsDeviceTypeChanged += OnIconSettingChanged;
+            _settings.AnimateTrayIconChanged += OnIconSettingChanged;
             collection.TrayPropertyChanged += OnTrayPropertyChanged;
 
             InitializeAnimation();
@@ -127,10 +128,11 @@ namespace EarTrumpet.UI.Helpers
         // headphones, monitor equalizer). A muted headphones/monitor stays static with its slash.
         private bool CanAnimate =>
             _volumeIconGenerator != null &&
+            _settings.AnimateTrayIcon &&
             !_settings.UseLegacyIcon &&
             !(UsesDeviceGlyph && _kind == IconKind.Muted);
 
-        private void OnDeviceTypeIconChanged()
+        private void OnIconSettingChanged()
         {
             try
             {
@@ -139,7 +141,7 @@ namespace EarTrumpet.UI.Helpers
             }
             catch (Exception ex)
             {
-                Trace.WriteLine($"TaskbarIconSource OnDeviceTypeIconChanged error: {ex.Message}");
+                Trace.WriteLine($"TaskbarIconSource OnIconSettingChanged error: {ex.Message}");
             }
         }
 

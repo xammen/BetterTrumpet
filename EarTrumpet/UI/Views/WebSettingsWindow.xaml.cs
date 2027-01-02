@@ -393,6 +393,9 @@ namespace EarTrumpet.UI.Views
                 case "mixerShowDefaultDeviceOnly":
                     App.Settings.MixerShowDefaultDeviceOnly = valueElement.GetBoolean();
                     break;
+                case "animateTrayIcon":
+                    App.Settings.AnimateTrayIcon = valueElement.GetBoolean();
+                    break;
                 case "showAppTooltips":
                     App.Settings.ShowAppTooltips = valueElement.GetBoolean();
                     break;
@@ -771,6 +774,7 @@ namespace EarTrumpet.UI.Views
                     ["trayDescription"] = R("SettingsTrayIconDesc"), ["useLegacyIcon"] = R("SettingsUseLegacyEarTrumpetIcon"),
                     ["trayDeviceType"] = R("SettingsTrayIconDeviceType"), ["trayDeviceTypeDescription"] = R("SettingsTrayIconDeviceTypeDesc"),
                     ["requiresModernIcon"] = R("WebSettingsRequiresModernIcon"),
+                    ["trayAnimate"] = R("SettingsTrayIconAnimate"), ["trayAnimateDescription"] = R("SettingsTrayIconAnimateDesc"),
                     ["showAppTooltips"] = R("SettingsShowAppTooltips"), ["showAppTooltipsDescription"] = R("SettingsAppTooltipsDesc"),
                     ["hiddenApps"] = R("SettingsHiddenAppsTitle"), ["hiddenAppsDescription"] = R("SettingsHiddenAppsDesc"),
                     ["restoreAll"] = R("SettingsRestoreHiddenApps"), ["restoreAllDevices"] = R("WebSettingsRestoreAllDevices"),
@@ -908,6 +912,7 @@ namespace EarTrumpet.UI.Views
                     uiLanguage = App.Settings.UiLanguage,
                     useLegacyIcon = App.Settings.UseLegacyIcon,
                     trayIconShowsDeviceType = App.Settings.TrayIconShowsDeviceType,
+                    animateTrayIcon = App.Settings.AnimateTrayIcon,
                     showAppTooltips = App.Settings.ShowAppTooltips,
                     mixerShowDefaultDeviceOnly = App.Settings.MixerShowDefaultDeviceOnly,
                     useScrollWheelInTray = App.Settings.UseScrollWheelInTray,

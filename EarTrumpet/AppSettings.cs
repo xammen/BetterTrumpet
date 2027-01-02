@@ -1334,6 +1334,19 @@ namespace EarTrumpet
             }
         }
 
+        public event Action AnimateTrayIconChanged;
+
+        // #94: off keeps the tray icon still while media plays. On by default.
+        public bool AnimateTrayIcon
+        {
+            get => _settings.Get("AnimateTrayIcon", true);
+            set
+            {
+                _settings.Set("AnimateTrayIcon", value);
+                AnimateTrayIconChanged?.Invoke();
+            }
+        }
+
         public event Action AppTooltipsChanged;
 
         public bool ShowAppTooltips

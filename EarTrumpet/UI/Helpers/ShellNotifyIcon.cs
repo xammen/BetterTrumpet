@@ -50,11 +50,16 @@ namespace EarTrumpet.UI.Helpers
         }
 
         private const int WM_CALLBACKMOUSEMSG = User32.WM_USER + 1024;
+        private static readonly int[] s_registrationRetryDelaysMs = { 500, 1000, 2000, 4000, 8000, 15000, 15000, 15000 };
 
         private readonly Win32Window _window;
+        private readonly Dispatcher _dispatcher;
         private readonly DispatcherTimer _invalidationTimer;
+        private readonly DispatcherTimer _retryTimer;
         private bool _isCreated;
         private bool _isVisible;
+        private bool _needsSetVersion;
+        private int _retryAttempt;
         private bool _isListeningForInput;
         private bool _isContextMenuOpen;
         private string _text;
@@ -82,10 +87,14 @@ namespace EarTrumpet.UI.Helpers
             IconSource.Changed += (_) => Update();
             _window = new Win32Window();
             _window.Initialize(WndProc);
-            _invalidationTimer = new DispatcherTimer(TimeSpan.FromMilliseconds(500), DispatcherPriority.Normal, (_, __) => OnDelayedIconCheckForUpdate(), Dispatcher.CurrentDispatcher);
+            _dispatcher = Dispatcher.CurrentDispatcher;
+            _invalidationTimer = new DispatcherTimer(TimeSpan.FromMilliseconds(500), DispatcherPriority.Normal, (_, __) => OnDelayedIconCheckForUpdate(), _dispatcher);
+            _retryTimer = new DispatcherTimer(DispatcherPriority.Normal, _dispatcher);
+            _retryTimer.Tick += (_, __) => OnRegistrationRetryTick();
 
             Themes.Manager.Current.PropertyChanged += (_, __) => ScheduleDelayedIconInvalidation();
             Microsoft.Win32.SystemEvents.DisplaySettingsChanged += (_, __) => ScheduleDelayedIconInvalidation();
+            Microsoft.Win32.SystemEvents.PowerModeChanged += OnPowerModeChanged;
         }
 
         public void SetFocus()
@@ -144,44 +153,105 @@ namespace EarTrumpet.UI.Helpers
             };
         }
 
-        private void Update()
+        private void Update() => Update(isRetry: false);
+
+        // Only the retry timer registers the icon while a retry is pending. Icon frames (20 fps
+        // while media plays) and tooltip changes leave the shell alone until then, so a dead or
+        // hung shell is not hit, and the log not written, once per frame.
+        private void Update(bool isRetry)
         {
             var data = MakeData();
-            if (_isVisible)
+            if (!_isVisible)
             {
+                StopRegistrationRetry();
+                _needsSetVersion = false;
                 if (_isCreated)
                 {
-                    if (!Shell32.Shell_NotifyIconW(Shell32.NotifyIconMessage.NIM_MODIFY, ref data))
+                    if (!Shell32.Shell_NotifyIconW(Shell32.NotifyIconMessage.NIM_DELETE, ref data))
                     {
-                        // Modification will fail when the shell restarts, or if message processing times out
-                        Trace.WriteLine($"ShellNotifyIcon Update NIM_MODIFY Failed: {(uint)Marshal.GetLastWin32Error()}");
-                        _isCreated = false;
-                        Update();
+                        Trace.WriteLine($"ShellNotifyIcon Update NIM_DELETE Failed: {(uint)Marshal.GetLastWin32Error()}");
                     }
+                    _isCreated = false;
                 }
-                else
-                {
-                    if (!Shell32.Shell_NotifyIconW(Shell32.NotifyIconMessage.NIM_ADD, ref data))
-                    {
-                        Trace.WriteLine($"ShellNotifyIcon Update NIM_ADD Failed {(uint)Marshal.GetLastWin32Error()}");
-                    }
+                return;
+            }
 
-                    _isCreated = true;
-                    data.uTimeoutOrVersion = Shell32.NOTIFYICON_VERSION_4;
-                    if (!Shell32.Shell_NotifyIconW(Shell32.NotifyIconMessage.NIM_SETVERSION, ref data))
-                    {
-                        Trace.WriteLine($"ShellNotifyIcon Update NIM_SETVERSION Failed: {(uint)Marshal.GetLastWin32Error()}");
-                    }
-                }
-            }
-            else if (_isCreated)
+            if (_isCreated)
             {
-                if (!Shell32.Shell_NotifyIconW(Shell32.NotifyIconMessage.NIM_DELETE, ref data))
+                if (!Shell32.Shell_NotifyIconW(Shell32.NotifyIconMessage.NIM_MODIFY, ref data))
                 {
-                    Trace.WriteLine($"ShellNotifyIcon Update NIM_DELETE Failed: {(uint)Marshal.GetLastWin32Error()}");
+                    // Modification will fail when the shell restarts, or if message processing times out
+                    Trace.WriteLine($"ShellNotifyIcon Update NIM_MODIFY Failed: {(uint)Marshal.GetLastWin32Error()}");
+                    _isCreated = false;
+                    _needsSetVersion = false;
+                    ScheduleRegistrationRetry(isRetry);
+                    return;
                 }
-                _isCreated = false;
+
+                if (!_needsSetVersion)
+                {
+                    StopRegistrationRetry();
+                    return;
+                }
             }
+            else
+            {
+                if (_retryTimer.IsEnabled && !isRetry)
+                {
+                    return;
+                }
+
+                if (!TryAddIcon(ref data))
+                {
+                    ScheduleRegistrationRetry(isRetry);
+                    return;
+                }
+
+                _isCreated = true;
+                _needsSetVersion = true;
+            }
+
+            if (_retryTimer.IsEnabled && !isRetry)
+            {
+                return;
+            }
+
+            data.uTimeoutOrVersion = Shell32.NOTIFYICON_VERSION_4;
+            if (!Shell32.Shell_NotifyIconW(Shell32.NotifyIconMessage.NIM_SETVERSION, ref data))
+            {
+                Trace.WriteLine($"ShellNotifyIcon Update NIM_SETVERSION Failed: {(uint)Marshal.GetLastWin32Error()}");
+                ScheduleRegistrationRetry(isRetry);
+                return;
+            }
+
+            if (_retryAttempt > 0)
+            {
+                Trace.WriteLine($"ShellNotifyIcon Registered (attempt={_retryAttempt})");
+            }
+
+            _needsSetVersion = false;
+            StopRegistrationRetry();
+        }
+
+        private bool TryAddIcon(ref NOTIFYICONDATAW data)
+        {
+            if (Shell32.Shell_NotifyIconW(Shell32.NotifyIconMessage.NIM_ADD, ref data))
+            {
+                return true;
+            }
+
+            var addError = (uint)Marshal.GetLastWin32Error();
+
+            // A NIM_ADD or NIM_MODIFY that timed out can still have reached the shell. A shell that
+            // refuses a second NIM_ADD for an icon it already has still takes NIM_MODIFY for it.
+            if (Shell32.Shell_NotifyIconW(Shell32.NotifyIconMessage.NIM_MODIFY, ref data))
+            {
+                Trace.WriteLine($"ShellNotifyIcon Update NIM_ADD Failed: {addError}, the shell already has the icon, NIM_MODIFY took it over");
+                return true;
+            }
+
+            Trace.WriteLine($"ShellNotifyIcon Update NIM_ADD Failed: {addError} (attempt={_retryAttempt})");
+            return false;
         }
 
         private void WndProc(System.Windows.Forms.Message msg)
@@ -190,8 +260,17 @@ namespace EarTrumpet.UI.Helpers
             {
                 CallbackMsgWndProc(msg);
             }
-            else if (msg.Msg == Shell32.WM_TASKBARCREATED ||
-                    (msg.Msg == User32.WM_SETTINGCHANGE && (int)msg.WParam == User32.SPI_SETWORKAREA))
+            else if (msg.Msg == Shell32.WM_TASKBARCREATED)
+            {
+                // Explorer broadcasts this once its new taskbar takes icons: register at once.
+                Trace.WriteLine("ShellNotifyIcon WM_TASKBARCREATED");
+                _isCreated = false;
+                _needsSetVersion = false;
+                StopRegistrationRetry();
+                Update();
+                ScheduleDelayedIconInvalidation();
+            }
+            else if (msg.Msg == User32.WM_SETTINGCHANGE && (int)msg.WParam == User32.SPI_SETWORKAREA)
             {
                 ScheduleDelayedIconInvalidation();
             }
@@ -203,6 +282,18 @@ namespace EarTrumpet.UI.Helpers
                 {
                     Scrolled?.Invoke(this, wheelDelta);
                 }
+            }
+        }
+
+        private void OnPowerModeChanged(object sender, Microsoft.Win32.PowerModeChangedEventArgs e)
+        {
+            if (e.Mode == Microsoft.Win32.PowerModes.Resume)
+            {
+                _dispatcher.BeginInvoke((Action)(() =>
+                {
+                    Trace.WriteLine("ShellNotifyIcon PowerModeChanged Resume");
+                    ScheduleDelayedIconInvalidation();
+                }));
             }
         }
 
@@ -300,6 +391,42 @@ namespace EarTrumpet.UI.Helpers
             }
 
             return isInBounds;
+        }
+
+        private void ScheduleRegistrationRetry(bool isRetry)
+        {
+            if (_retryTimer.IsEnabled)
+            {
+                return;
+            }
+
+            if (_retryAttempt >= s_registrationRetryDelaysMs.Length)
+            {
+                if (isRetry)
+                {
+                    // No timer stays behind. The next icon or tooltip change starts a new round.
+                    Trace.WriteLine($"ShellNotifyIcon Registration retry exhausted after {_retryAttempt} attempts");
+                    return;
+                }
+
+                _retryAttempt = 0;
+            }
+
+            _retryTimer.Interval = TimeSpan.FromMilliseconds(s_registrationRetryDelaysMs[_retryAttempt]);
+            _retryAttempt++;
+            _retryTimer.Start();
+        }
+
+        private void StopRegistrationRetry()
+        {
+            _retryTimer.Stop();
+            _retryAttempt = 0;
+        }
+
+        private void OnRegistrationRetryTick()
+        {
+            _retryTimer.Stop();
+            Update(isRetry: true);
         }
 
         private void ScheduleDelayedIconInvalidation()

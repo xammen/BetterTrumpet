@@ -3554,6 +3554,12 @@ namespace EarTrumpet.Properties {
         public static string WebSettingsRequiresModernIcon {
             get { return ResourceManager.GetString("WebSettingsRequiresModernIcon", resourceCulture); }
         }
+        public static string SettingsTrayIconAnimate {
+            get { return ResourceManager.GetString("SettingsTrayIconAnimate", resourceCulture); }
+        }
+        public static string SettingsTrayIconAnimateDesc {
+            get { return ResourceManager.GetString("SettingsTrayIconAnimateDesc", resourceCulture); }
+        }
         public static string WebSettingsHealthGdi {
             get { return ResourceManager.GetString("WebSettingsHealthGdi", resourceCulture); }
         }
